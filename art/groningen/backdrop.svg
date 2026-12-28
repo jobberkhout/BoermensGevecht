@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" data-rig="static">
+  <title>Groningen: klei, bieten, een kerkje op een wierde, de suikerfabriek en de stad met zijn toren</title>
+
+  <!--
+    A faction's half of the backdrop. It is drawn for the left side of the screen and mirrored when the
+    faction plays on the right. There is no sky in it. The skyline thins out before the middle (x = 960);
+    the ground runs on to x = 1100, because the other half fades in over the stretch from 860 to 1060.
+
+    Flat, on purpose: a church with a saddle roof on its mound, the sugar factory with
+    its plume, and the town on the canal with d'Olle Grieze, the one thing that stands above it. Mirrored, the
+    stretch from x = 662 to 818 lies under the sun of the shared sky, so nothing there reaches above y = 260.
+  -->
+  <g id="scene" transform="translate(0 0)">
+    <!-- Land as flat as a table, and a row of trees far off. -->
+    <path fill="#c9dcb6" d="M0 566 L1100 560 L1100 600 L0 600 Z"/>
+    <path fill="#b3cda6" d="M0 566 q14 -10 28 -2 q14 -9 26 -1 q16 -10 30 0 q14 -8 26 0 q16 -9 30 0 q14 -9 28 0 q14 -8 26 0 q16 -10 30 0 q14 -8 26 0 q16 -9 30 -1 L330 568 L0 570 Z"/>
+    <path fill="#dcd9a0" d="M40 598 L110 576 L300 574 L270 598 Z"/>
+    <path fill="#c6b498" d="M300 598 L326 575 L470 573 L480 598 Z"/>
+    <path fill="none" stroke="#b5a184" stroke-width="2" d="M322 597 L346 575 M350 597 L370 575 M380 597 L394 574 M410 597 L418 574 M440 597 L443 574"/>
+
+    <!-- The sugar factory: silos, a chimney, and a plume that travels. -->
+    <path fill="#eceadf" d="M556 352 Q548 330 566 322 Q572 300 598 304 Q612 284 640 294 Q668 276 694 292 Q726 280 746 300 Q774 300 772 316 Q740 322 706 318 Q680 334 648 326 Q616 342 592 338 Q576 356 556 352 Z" fill-opacity="0.85"/>
+    <path fill="#d2ae9e" d="M542 556 L546 356 H560 L564 556 Z"/>
+    <path fill="#eadfce" d="M545 366 h16 l0.4 8 h-16.8 Z M544 356 h18 v-5 h-18 Z"/>
+    <path fill="#dde2e2" d="M484 556 V430 Q505 414 526 430 V556 Z"/>
+    <path fill="#cbd3d4" d="M514 556 V423 Q521 426 526 430 V556 Z"/>
+    <path fill="#e2b9b4" d="M484 430 Q505 412 526 430 L526 436 L484 436 Z"/>
+    <path fill="#d2ae9e" d="M526 556 V508 L540 498 V508 L554 498 V508 L568 498 V508 L582 498 V556 Z"/>
+    <path fill="#f0e8cf" d="M532 520 h7 v12 h-7 Z M546 520 h7 v12 h-7 Z M560 520 h7 v12 h-7 Z M572 520 h6 v12 h-6 Z"/>
+
+    <!-- The town, low along the canal. -->
+    <path fill="#d6b3a2" d="M596 556 V494 H616 V556 Z M596 494 L606 478 L616 494 Z"/>
+    <path fill="#eef0ea" d="M600 502 h4 v8 h-4 Z M608 502 h4 v8 h-4 Z M600 517 h4 v8 h-4 Z M608 517 h4 v8 h-4 Z M600 532 h4 v8 h-4 Z M608 532 h4 v8 h-4 Z M600 547 h4 v8 h-4 Z M608 547 h4 v8 h-4 Z"/>
+    <path fill="#cfa896" d="M617 556 V506 H637 V556 Z M617 506 v-5 h4.4 v-6 h3.6 v-6 h4 v6 h3.6 v6 h4.4 v5 Z"/>
+    <path fill="#eef0ea" d="M621 514 h4 v8 h-4 Z M629 514 h4 v8 h-4 Z M621 529 h4 v8 h-4 Z M629 529 h4 v8 h-4 Z M621 544 h4 v8 h-4 Z M629 544 h4 v8 h-4 Z"/>
+    <path fill="#dcc0b0" d="M638 556 V502 H662 V556 Z M638 502 L642 490 L658 490 L662 502 Z"/>
+    <path fill="#eef0ea" d="M642.8 510 h4.8 v8 h-4.8 Z M652.4 510 h4.8 v8 h-4.8 Z M642.8 525 h4.8 v8 h-4.8 Z M652.4 525 h4.8 v8 h-4.8 Z M642.8 540 h4.8 v8 h-4.8 Z M652.4 540 h4.8 v8 h-4.8 Z"/>
+    <path fill="#c9b2a4" d="M663 556 V512 H683 V556 Z M663 512 L673 496 L683 512 Z"/>
+    <path fill="#eef0ea" d="M667 520 h4 v8 h-4 Z M675 520 h4 v8 h-4 Z M667 535 h4 v8 h-4 Z M675 535 h4 v8 h-4 Z"/>
+    <path fill="#d9cbb9" d="M684 556 V506 H704 V556 Z M684 506 v-5 h4.4 v-6 h3.6 v-6 h4 v6 h3.6 v6 h4.4 v5 Z"/>
+    <path fill="#eef0ea" d="M688 514 h4 v8 h-4 Z M696 514 h4 v8 h-4 Z M688 529 h4 v8 h-4 Z M696 529 h4 v8 h-4 Z M688 544 h4 v8 h-4 Z M696 544 h4 v8 h-4 Z"/>
+    <path fill="#d6b3a2" d="M705 556 V494 H733 V556 Z M705 494 L709 482 L729 482 L733 494 Z"/>
+    <path fill="#eef0ea" d="M710.6 502 h5.6 v8 h-5.6 Z M721.8 502 h5.6 v8 h-5.6 Z M710.6 517 h5.6 v8 h-5.6 Z M721.8 517 h5.6 v8 h-5.6 Z M710.6 532 h5.6 v8 h-5.6 Z M721.8 532 h5.6 v8 h-5.6 Z M710.6 547 h5.6 v8 h-5.6 Z M721.8 547 h5.6 v8 h-5.6 Z"/>
+    <path fill="#cfa896" d="M734 556 V502 H754 V556 Z M734 502 L744 486 L754 502 Z"/>
+    <path fill="#eef0ea" d="M738 510 h4 v8 h-4 Z M746 510 h4 v8 h-4 Z M738 525 h4 v8 h-4 Z M746 525 h4 v8 h-4 Z M738 540 h4 v8 h-4 Z M746 540 h4 v8 h-4 Z"/>
+    <path fill="#dcc0b0" d="M755 556 V494 H783 V556 Z M755 494 v-5 h6.16 v-6 h5.04 v-6 h5.6 v6 h5.04 v6 h6.16 v5 Z"/>
+    <path fill="#eef0ea" d="M760.6 502 h5.6 v8 h-5.6 Z M771.8 502 h5.6 v8 h-5.6 Z M760.6 517 h5.6 v8 h-5.6 Z M771.8 517 h5.6 v8 h-5.6 Z M760.6 532 h5.6 v8 h-5.6 Z M771.8 532 h5.6 v8 h-5.6 Z M760.6 547 h5.6 v8 h-5.6 Z M771.8 547 h5.6 v8 h-5.6 Z"/>
+    <path fill="#c9b2a4" d="M784 556 V502 H808 V556 Z M784 502 L788 490 L804 490 L808 502 Z"/>
+    <path fill="#eef0ea" d="M788.8 510 h4.8 v8 h-4.8 Z M798.4 510 h4.8 v8 h-4.8 Z M788.8 525 h4.8 v8 h-4.8 Z M798.4 525 h4.8 v8 h-4.8 Z M788.8 540 h4.8 v8 h-4.8 Z M798.4 540 h4.8 v8 h-4.8 Z"/>
+    <path fill="#d9cbb9" d="M809 556 V494 H829 V556 Z M809 494 L819 478 L829 494 Z"/>
+    <path fill="#eef0ea" d="M813 502 h4 v8 h-4 Z M821 502 h4 v8 h-4 Z M813 517 h4 v8 h-4 Z M821 517 h4 v8 h-4 Z M813 532 h4 v8 h-4 Z M821 532 h4 v8 h-4 Z M813 547 h4 v8 h-4 Z M821 547 h4 v8 h-4 Z"/>
+    <path fill="#d6b3a2" d="M830 556 V512 H850 V556 Z M830 512 v-5 h4.4 v-6 h3.6 v-6 h4 v6 h3.6 v6 h4.4 v5 Z"/>
+    <path fill="#eef0ea" d="M834 520 h4 v8 h-4 Z M842 520 h4 v8 h-4 Z M834 535 h4 v8 h-4 Z M842 535 h4 v8 h-4 Z"/>
+
+    <!-- The other tower, slim and yellow. -->
+    <path fill="#e3d6b0" d="M632 556 V444 H652 V556 Z"/>
+    <path fill="#d8c898" d="M629 444 H655 V438 H629 Z M635 438 V416 H649 V438 Z"/>
+    <path fill="#b2c3bd" d="M633 416 Q634 402 642 398 Q650 402 651 416 Z"/>
+    <path fill="none" stroke="#b2c3bd" stroke-width="2.4" stroke-linecap="round" d="M642 398 V382"/>
+    <!-- d'Olle Grieze: two square storeys, an eight-sided one, a spire, and a little horse on top. -->
+    <path fill="#c4c5c1" d="M848 556 V424 H896 V556 Z"/>
+    <path fill="#b4b6b3" d="M882 556 V424 H896 V556 Z"/>
+    <path fill="#d2d3ce" d="M845 424 H899 V417 H845 Z"/>
+    <path fill="#c4c5c1" d="M853 417 V346 H891 V417 Z"/>
+    <path fill="#b4b6b3" d="M880 417 V346 H891 V417 Z"/>
+    <path fill="#d2d3ce" d="M850 346 H894 V340 H850 Z"/>
+    <path fill="#c9cac5" d="M860 340 V300 L864 296 H880 L884 300 V340 Z"/>
+    <path fill="#aebdb4" d="M858 300 Q860 286 866 282 V274 H878 V282 Q884 286 886 300 Z"/>
+    <path fill="#aebdb4" d="M867 274 L872 246 L877 274 Z"/>
+    <path fill="none" stroke="#aebdb4" stroke-width="1.8" stroke-linecap="round" d="M872 248 V236"/>
+    <path fill="#d9c27a" d="M866 236 q1 -5 5 -4 l4 0 l3 -4 l2 3 l-2 2 v5 h-1.6 v-3 h-6 v3 h-1.6 v-3 Z"/>
+    <path fill="#a7aaa8" d="M860 440 q4 -8 8 0 v50 h-8 Z M875 440 q4 -8 8 0 v50 h-8 Z M860 360 q4 -8 8 0 v40 h-8 Z M875 360 q4 -8 8 0 v40 h-8 Z M867 308 q4 -7 8 0 v24 h-8 Z"/>
+    <path fill="#cfa896" d="M900 556 V516 L914 502 L928 516 V556 Z"/>
+    <path fill="#d9cbb9" d="M930 556 V526 H952 V556 Z M930 526 L941 514 L952 526 Z"/>
+    <path fill="#eef0ea" d="M908 522 h5 v8 h-5 Z M917 522 h5 v8 h-5 Z M908 538 h5 v8 h-5 Z M917 538 h5 v8 h-5 Z M936 534 h4 v7 h-4 Z M943 534 h4 v7 h-4 Z"/>
+
+    <!-- The canal, and a barge of beets that takes its time. -->
+    <path fill="#c3b9a4" d="M440 556 H1100 V562 H440 Z"/>
+    <rect fill="#bcd3da" x="440" y="562" width="660" height="24"/>
+    <path fill="none" stroke="#d5e5ea" stroke-width="2.4" stroke-linecap="round" d="M500 574 h30 M620 578 h40 M770 571 h34 M880 579 h40 M980 572 h44 M1060 580 h26"/>
+    <path fill="#e6decb" d="M668 566 Q676 552 690 554 Q700 546 714 553 Q730 549 738 566 Z"/>
+    <path fill="#a7bf97" d="M676 558 q3 -6 7 -2 Z M694 552 q4 -7 8 -1 Z M716 554 q4 -6 8 0 Z"/>
+    <path fill="#8d9fb0" d="M646 566 H764 L756 580 H654 Z"/>
+    <path fill="#dfe5e4" d="M744 566 V552 H760 V566 Z"/>
+    <path fill="#a9b8c6" d="M646 566 H764 L763 569 H647 Z"/>
+    <path fill="#c0cfae" d="M440 586 H1100 V600 H440 Z"/>
+
+    <!-- The church on its wierde: the mound came first, then the saddle roof. -->
+    <path fill="#a9cd96" d="M318 598 Q350 556 420 554 Q486 556 516 598 Z"/>
+    <path fill="#d9a994" d="M384 556 V480 H414 V556 Z"/>
+    <path fill="#b9938a" d="M381 481 L399 456 L417 481 Z"/>
+    <path fill="#d9a994" d="M414 556 V520 H470 V556 Z"/>
+    <path fill="#a9b1ba" d="M412 521 L420 500 L464 500 L472 521 Z"/>
+    <path fill="#f0e6d2" d="M392 492 h5 v10 h-5 Z M402 492 h5 v10 h-5 Z M424 530 q4 -7 8 0 v14 h-8 Z M438 530 q4 -7 8 0 v14 h-8 Z M452 530 q4 -7 8 0 v14 h-8 Z"/>
+    <path fill="none" stroke="#a9b1ba" stroke-width="2" stroke-linecap="round" d="M399 456 V444 M395 448 H403"/>
+
+    <!-- A few trees, bent by the wind for generations. -->
+    <path fill="#b3a28a" d="M297 598 L298 558 L302 558 L303 598 Z"/><ellipse fill="#9fc598" cx="300" cy="541.2" rx="14.88" ry="30"/><path fill="#8bb585" d="M286.8 550.8 Q300 574.8 313.2 550.8 Q300 561.6 286.8 550.8 Z"/><path fill="#b3a28a" d="M533 598 L534 568 L538 568 L539 598 Z"/><ellipse fill="#9fc598" cx="536" cy="555.4" rx="11.16" ry="22.5"/><path fill="#8bb585" d="M526.1 562.6 Q536 580.6 545.9 562.6 Q536 570.7 526.1 562.6 Z"/><path fill="#b3a28a" d="M959 598 L960 564 L964 564 L965 598 Z"/><ellipse fill="#9fc598" cx="962" cy="550" rx="12.4" ry="25"/><path fill="#8bb585" d="M951 558 Q962 578 973 558 Q962 567 951 558 Z"/><path fill="#b3a28a" d="M997 598 L998 570 L1002 570 L1003 598 Z"/><ellipse fill="#9fc598" cx="1000" cy="558.1" rx="10.54" ry="21.25"/><path fill="#8bb585" d="M990.65 564.9 Q1000 581.9 1009.35 564.9 Q1000 572.55 990.65 564.9 Z"/>
+
+    <!-- The ground: verge, a clay road, and a field of beets in front. -->
+    <rect fill="#a5cf8b" y="598" width="1100" height="42"/>
+    <rect fill="#d3c3a8" y="638" width="1100" height="104"/>
+    <rect fill="#c9b99c" y="742" width="1100" height="338"/>
+    <path fill="none" stroke="#2b1b16" stroke-opacity="0.28" stroke-width="3" d="M0 638 L1100 638 M0 742 L1100 742"/>
+    <path fill="#8fbf78" d="M60 628 q4 -12 8 0 q4 -14 8 0 Z M250 616 q4 -12 8 0 q4 -14 8 0 Z M480 630 q4 -12 8 0 q4 -14 8 0 Z M700 612 q4 -10 8 0 Z M860 626 q4 -12 8 0 q4 -14 8 0 Z M1010 614 q4 -10 8 0 Z"/>
+    <!-- tyre tracks with clay in them, and a beet that fell off somebody's cart -->
+    <path fill="none" stroke="#bba888" stroke-width="8" stroke-linecap="round" stroke-dasharray="14 9" d="M0 674 L1092 674 M6 716 L1092 716"/>
+    <path fill="#b09a78" d="M150 694 a9 4 0 1 0 18 0 a9 4 0 1 0 -18 0 Z M560 656 a8 3.6 0 1 0 16 0 a8 3.6 0 1 0 -16 0 Z M820 698 a10 4 0 1 0 20 0 a10 4 0 1 0 -20 0 Z"/>
+    <path fill="#ece2c6" d="M690 730 q8 -9 18 -4 q9 3 16 4 q-7 4 -16 5 q-12 4 -18 -5 Z"/>
+    <path fill="#9cc489" d="M691 728 q-9 -9 -15 -5 q3 7 14 9 Z M690 731 q-10 1 -13 6 q8 2 15 -3 Z"/>
+    <path fill="#b9a88c" fill-opacity="0.5" d="M0 760 H1100 V770 H0 Z"/>
+    <path fill="#b9a88c" fill-opacity="0.5" d="M0 812 H1100 V826 H0 Z"/>
+    <path fill="#b9a88c" fill-opacity="0.5" d="M0 878 H1100 V896 H0 Z"/>
+    <path fill="#b9a88c" fill-opacity="0.5" d="M0 952 H1100 V974 H0 Z"/>
+    <path fill="#b9a88c" fill-opacity="0.5" d="M0 1036 H1100 V1062 H0 Z"/>
+    <path fill="#8dbb74" d="M-10 786 q-9 -3 -13 -13 q9 1 13 10 q-2 -14 1 -20 q5 8 2 20 q5 -9 14 -9 q-5 10 -13 12 Z M64 786 q-9 -3 -13 -13 q9 1 13 10 q-2 -14 1 -20 q5 8 2 20 q5 -9 14 -9 q-5 10 -13 12 Z M138 786 q-9 -3 -13 -13 q9 1 13 10 q-2 -14 1 -20 q5 8 2 20 q5 -9 14 -9 q-5 10 -13 12 Z M212 786 q-9 -3 -13 -13 q9 1 13 10 q-2 -14 1 -20 q5 8 2 20 q5 -9 14 -9 q-5 10 -13 12 Z M286 786 q-9 -3 -13 -13 q9 1 13 10 q-2 -14 1 -20 q5 8 2 20 q5 -9 14 -9 q-5 10 -13 12 Z M360 786 q-9 -3 -13 -13 q9 1 13 10 q-2 -14 1 -20 q5 8 2 20 q5 -9 14 -9 q-5 10 -13 12 Z M434 786 q-9 -3 -13 -13 q9 1 13 10 q-2 -14 1 -20 q5 8 2 20 q5 -9 14 -9 q-5 10 -13 12 Z M508 786 q-9 -3 -13 -13 q9 1 13 10 q-2 -14 1 -20 q5 8 2 20 q5 -9 14 -9 q-5 10 -13 12 Z M582 786 q-9 -3 -13 -13 q9 1 13 10 q-2 -14 1 -20 q5 8 2 20 q5 -9 14 -9 q-5 10 -13 12 Z M656 786 q-9 -3 -13 -13 q9 1 13 10 q-2 -14 1 -20 q5 8 2 20 q5 -9 14 -9 q-5 10 -13 12 Z M730 786 q-9 -3 -13 -13 q9 1 13 10 q-2 -14 1 -20 q5 8 2 20 q5 -9 14 -9 q-5 10 -13 12 Z M804 786 q-9 -3 -13 -13 q9 1 13 10 q-2 -14 1 -20 q5 8 2 20 q5 -9 14 -9 q-5 10 -13 12 Z M878 786 q-9 -3 -13 -13 q9 1 13 10 q-2 -14 1 -20 q5 8 2 20 q5 -9 14 -9 q-5 10 -13 12 Z M952 786 q-9 -3 -13 -13 q9 1 13 10 q-2 -14 1 -20 q5 8 2 20 q5 -9 14 -9 q-5 10 -13 12 Z M1026 786 q-9 -3 -13 -13 q9 1 13 10 q-2 -14 1 -20 q5 8 2 20 q5 -9 14 -9 q-5 10 -13 12 Z"/>
+    <path fill="none" stroke="#b7a184" stroke-width="4" stroke-opacity="0.55" d="M0 791 L1100 791"/>
+    <path fill="#8dbb74" d="M38 846 q-12.15 -4.05 -17.55 -17.55 q12.15 1.35 17.55 13.5 q-2.7 -18.9 1.35 -27 q6.75 10.8 2.7 27 q6.75 -12.15 18.9 -12.15 q-6.75 13.5 -17.55 16.2 Z M134 846 q-12.15 -4.05 -17.55 -17.55 q12.15 1.35 17.55 13.5 q-2.7 -18.9 1.35 -27 q6.75 10.8 2.7 27 q6.75 -12.15 18.9 -12.15 q-6.75 13.5 -17.55 16.2 Z M230 846 q-12.15 -4.05 -17.55 -17.55 q12.15 1.35 17.55 13.5 q-2.7 -18.9 1.35 -27 q6.75 10.8 2.7 27 q6.75 -12.15 18.9 -12.15 q-6.75 13.5 -17.55 16.2 Z M326 846 q-12.15 -4.05 -17.55 -17.55 q12.15 1.35 17.55 13.5 q-2.7 -18.9 1.35 -27 q6.75 10.8 2.7 27 q6.75 -12.15 18.9 -12.15 q-6.75 13.5 -17.55 16.2 Z M422 846 q-12.15 -4.05 -17.55 -17.55 q12.15 1.35 17.55 13.5 q-2.7 -18.9 1.35 -27 q6.75 10.8 2.7 27 q6.75 -12.15 18.9 -12.15 q-6.75 13.5 -17.55 16.2 Z M518 846 q-12.15 -4.05 -17.55 -17.55 q12.15 1.35 17.55 13.5 q-2.7 -18.9 1.35 -27 q6.75 10.8 2.7 27 q6.75 -12.15 18.9 -12.15 q-6.75 13.5 -17.55 16.2 Z M614 846 q-12.15 -4.05 -17.55 -17.55 q12.15 1.35 17.55 13.5 q-2.7 -18.9 1.35 -27 q6.75 10.8 2.7 27 q6.75 -12.15 18.9 -12.15 q-6.75 13.5 -17.55 16.2 Z M710 846 q-12.15 -4.05 -17.55 -17.55 q12.15 1.35 17.55 13.5 q-2.7 -18.9 1.35 -27 q6.75 10.8 2.7 27 q6.75 -12.15 18.9 -12.15 q-6.75 13.5 -17.55 16.2 Z M806 846 q-12.15 -4.05 -17.55 -17.55 q12.15 1.35 17.55 13.5 q-2.7 -18.9 1.35 -27 q6.75 10.8 2.7 27 q6.75 -12.15 18.9 -12.15 q-6.75 13.5 -17.55 16.2 Z M902 846 q-12.15 -4.05 -17.55 -17.55 q12.15 1.35 17.55 13.5 q-2.7 -18.9 1.35 -27 q6.75 10.8 2.7 27 q6.75 -12.15 18.9 -12.15 q-6.75 13.5 -17.55 16.2 Z M998 846 q-12.15 -4.05 -17.55 -17.55 q12.15 1.35 17.55 13.5 q-2.7 -18.9 1.35 -27 q6.75 10.8 2.7 27 q6.75 -12.15 18.9 -12.15 q-6.75 13.5 -17.55 16.2 Z"/>
+    <path fill="none" stroke="#b7a184" stroke-width="5.4" stroke-opacity="0.55" d="M0 851 L1100 851"/>
+    <path fill="#8dbb74" d="M-10 916 q-15.3 -5.1 -22.1 -22.1 q15.3 1.7 22.1 17 q-3.4 -23.8 1.7 -34 q8.5 13.6 3.4 34 q8.5 -15.3 23.8 -15.3 q-8.5 17 -22.1 20.4 Z M108 916 q-15.3 -5.1 -22.1 -22.1 q15.3 1.7 22.1 17 q-3.4 -23.8 1.7 -34 q8.5 13.6 3.4 34 q8.5 -15.3 23.8 -15.3 q-8.5 17 -22.1 20.4 Z M226 916 q-15.3 -5.1 -22.1 -22.1 q15.3 1.7 22.1 17 q-3.4 -23.8 1.7 -34 q8.5 13.6 3.4 34 q8.5 -15.3 23.8 -15.3 q-8.5 17 -22.1 20.4 Z M344 916 q-15.3 -5.1 -22.1 -22.1 q15.3 1.7 22.1 17 q-3.4 -23.8 1.7 -34 q8.5 13.6 3.4 34 q8.5 -15.3 23.8 -15.3 q-8.5 17 -22.1 20.4 Z M462 916 q-15.3 -5.1 -22.1 -22.1 q15.3 1.7 22.1 17 q-3.4 -23.8 1.7 -34 q8.5 13.6 3.4 34 q8.5 -15.3 23.8 -15.3 q-8.5 17 -22.1 20.4 Z M580 916 q-15.3 -5.1 -22.1 -22.1 q15.3 1.7 22.1 17 q-3.4 -23.8 1.7 -34 q8.5 13.6 3.4 34 q8.5 -15.3 23.8 -15.3 q-8.5 17 -22.1 20.4 Z M698 916 q-15.3 -5.1 -22.1 -22.1 q15.3 1.7 22.1 17 q-3.4 -23.8 1.7 -34 q8.5 13.6 3.4 34 q8.5 -15.3 23.8 -15.3 q-8.5 17 -22.1 20.4 Z M816 916 q-15.3 -5.1 -22.1 -22.1 q15.3 1.7 22.1 17 q-3.4 -23.8 1.7 -34 q8.5 13.6 3.4 34 q8.5 -15.3 23.8 -15.3 q-8.5 17 -22.1 20.4 Z M934 916 q-15.3 -5.1 -22.1 -22.1 q15.3 1.7 22.1 17 q-3.4 -23.8 1.7 -34 q8.5 13.6 3.4 34 q8.5 -15.3 23.8 -15.3 q-8.5 17 -22.1 20.4 Z M1052 916 q-15.3 -5.1 -22.1 -22.1 q15.3 1.7 22.1 17 q-3.4 -23.8 1.7 -34 q8.5 13.6 3.4 34 q8.5 -15.3 23.8 -15.3 q-8.5 17 -22.1 20.4 Z"/>
+    <path fill="none" stroke="#b7a184" stroke-width="6.8" stroke-opacity="0.55" d="M0 921 L1100 921"/>
+    <path fill="#8dbb74" d="M60 996 q-18.45 -6.15 -26.65 -26.65 q18.45 2.05 26.65 20.5 q-4.1 -28.7 2.05 -41 q10.25 16.4 4.1 41 q10.25 -18.45 28.7 -18.45 q-10.25 20.5 -26.65 24.6 Z M200 996 q-18.45 -6.15 -26.65 -26.65 q18.45 2.05 26.65 20.5 q-4.1 -28.7 2.05 -41 q10.25 16.4 4.1 41 q10.25 -18.45 28.7 -18.45 q-10.25 20.5 -26.65 24.6 Z M340 996 q-18.45 -6.15 -26.65 -26.65 q18.45 2.05 26.65 20.5 q-4.1 -28.7 2.05 -41 q10.25 16.4 4.1 41 q10.25 -18.45 28.7 -18.45 q-10.25 20.5 -26.65 24.6 Z M480 996 q-18.45 -6.15 -26.65 -26.65 q18.45 2.05 26.65 20.5 q-4.1 -28.7 2.05 -41 q10.25 16.4 4.1 41 q10.25 -18.45 28.7 -18.45 q-10.25 20.5 -26.65 24.6 Z M620 996 q-18.45 -6.15 -26.65 -26.65 q18.45 2.05 26.65 20.5 q-4.1 -28.7 2.05 -41 q10.25 16.4 4.1 41 q10.25 -18.45 28.7 -18.45 q-10.25 20.5 -26.65 24.6 Z M760 996 q-18.45 -6.15 -26.65 -26.65 q18.45 2.05 26.65 20.5 q-4.1 -28.7 2.05 -41 q10.25 16.4 4.1 41 q10.25 -18.45 28.7 -18.45 q-10.25 20.5 -26.65 24.6 Z M900 996 q-18.45 -6.15 -26.65 -26.65 q18.45 2.05 26.65 20.5 q-4.1 -28.7 2.05 -41 q10.25 16.4 4.1 41 q10.25 -18.45 28.7 -18.45 q-10.25 20.5 -26.65 24.6 Z M1040 996 q-18.45 -6.15 -26.65 -26.65 q18.45 2.05 26.65 20.5 q-4.1 -28.7 2.05 -41 q10.25 16.4 4.1 41 q10.25 -18.45 28.7 -18.45 q-10.25 20.5 -26.65 24.6 Z"/>
+    <path fill="none" stroke="#b7a184" stroke-width="8.2" stroke-opacity="0.55" d="M0 1001 L1100 1001"/>
+  </g>
+</svg>

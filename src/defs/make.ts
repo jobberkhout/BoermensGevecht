@@ -118,7 +118,7 @@ export interface EraLook {
 export type Perk = Pick<
   UnitDef,
   | 'vault' | 'charge' | 'sticky' | 'soup' | 'returns' | 'bounce' | 'regrows' | 'feeds' | 'drum' | 'peel' | 'party' | 'keys' | 'sparks' | 'tempo' | 'sauce' | 'earns' | 'lift'
-  | 'squat' | 'respawn' | 'giant' | 'mud' | 'promote' | 'hold' | 'haircut' | 'crowd' | 'timeslot' | 'shoulder'
+  | 'squat' | 'respawn' | 'giant' | 'mud' | 'promote' | 'hold' | 'haircut' | 'crowd' | 'timeslot' | 'shoulder' | 'clay' | 'snack' | 'prop'
 > & {
   /** It shrugs enemy specials off, as super units do: De Poetsrobot. */
   immune?: true;

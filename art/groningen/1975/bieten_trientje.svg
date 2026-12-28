@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-54 -134 112 140" data-rig="humanoid">
+  <title>Bieten-Trientje: een hoofddoek, laarzen en een kist suikerbieten op haar heup</title>
+  <style>
+    .o { stroke: #2b1b16; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+    .t { stroke: #2b1b16; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+    .n { stroke: none; }
+  </style>
+
+  <g id="hips" transform="translate(0 -38)"/>
+
+  <!-- The crate on her hip, full to the brim. Joint where it rests on her hip. -->
+  <g id="crate" data-parent="torso" transform="translate(-20 -50)">
+    <g>
+      <g transform="translate(-14 -16) rotate(-20) scale(1)">
+        <path class="o" style="stroke-width:2" fill="#5aa648" d="M-5 -6 Q-9 -14 -4 -16 L0 -9 L4 -16 Q9 -14 5 -6 Z"/>
+        <path class="o" style="stroke-width:2" fill="#efe6cb" d="M-8 -5 Q0 -10 8 -5 Q9 3 3 9 Q1.4 12 0 15 Q-1.4 12 -3 9 Q-9 3 -8 -5 Z"/>
+        <path class="n" fill="#d6c79c" d="M2 -5 Q7 -4 6 0 Q5 6 1 11 Q3 3 2 -5 Z"/>
+      </g><g transform="translate(8 -17) rotate(16) scale(1)">
+        <path class="o" style="stroke-width:2" fill="#5aa648" d="M-5 -6 Q-9 -14 -4 -16 L0 -9 L4 -16 Q9 -14 5 -6 Z"/>
+        <path class="o" style="stroke-width:2" fill="#efe6cb" d="M-8 -5 Q0 -10 8 -5 Q9 3 3 9 Q1.4 12 0 15 Q-1.4 12 -3 9 Q-9 3 -8 -5 Z"/>
+        <path class="n" fill="#d6c79c" d="M2 -5 Q7 -4 6 0 Q5 6 1 11 Q3 3 2 -5 Z"/>
+      </g><g transform="translate(-3 -19) rotate(2) scale(1)">
+        <path class="o" style="stroke-width:2" fill="#5aa648" d="M-5 -6 Q-9 -14 -4 -16 L0 -9 L4 -16 Q9 -14 5 -6 Z"/>
+        <path class="o" style="stroke-width:2" fill="#efe6cb" d="M-8 -5 Q0 -10 8 -5 Q9 3 3 9 Q1.4 12 0 15 Q-1.4 12 -3 9 Q-9 3 -8 -5 Z"/>
+        <path class="n" fill="#d6c79c" d="M2 -5 Q7 -4 6 0 Q5 6 1 11 Q3 3 2 -5 Z"/>
+      </g>
+      <path class="o" fill="#b98a4e" d="M-27 -12 L16 -12 L14 13 L-25 13 Z"/>
+      <path class="t" style="stroke:#8a6236" d="M-26 -4 L15.4 -4 M-25.6 4.6 L14.8 4.6"/>
+      <path class="n" fill="#cfa365" d="M-25.4 -10.6 L14.6 -10.6 L14.4 -7 L-25 -7 Z"/>
+      <path class="o" style="stroke-width:2" fill="#a37840" d="M-27.6 -13 L-22.6 -13 L-20.8 14 L-25.6 14 Z M11.6 -13 L16.6 -13 L14.6 14 L9.8 14 Z"/>
+    </g>
+  </g>
+
+  <!-- Her far arm, round the crate. -->
+  <g id="arm_back" data-parent="torso" transform="translate(-10 -72)">
+    <path class="o" fill="#5b7f52" d="M-6 -3 Q-16 6 -17 17 L-6 20 Q-3 10 6 1 Z"/>
+    <path class="o" fill="#e8b48e" d="M-17 16 L-6 19 L-7 27 L-17 25 Z"/>
+    <circle class="o" fill="#e8b48e" cx="-12" cy="27" r="5.4"/>
+  </g>
+
+  <!-- Green rubber boots. -->
+  <g id="leg_back" data-parent="hips" transform="translate(-6 -38)">
+    <path class="o" fill="#c98f6a" d="M-6 -3 L6 -3 L5.4 16 L-5.4 16 Z"/>
+    <path class="o" fill="#2f5a3a" d="M-8 14 L8 14 L7.4 28 Q15 29 17 34 L17 38 L-8 38 Z"/>
+    <path class="n" fill="#6d5140" d="M-7 35 L16 35 L16 37 L-7 37 Z"/>
+  </g>
+  <g id="leg_front" data-parent="hips" transform="translate(6 -38)">
+    <path class="o" fill="#e8b48e" d="M-6 -3 L6 -3 L5.4 16 L-5.4 16 Z"/>
+    <path class="o" fill="#3d7a4c" d="M-8 14 L8 14 L7.4 28 Q15 29 17 34 L17 38 L-8 38 Z"/>
+    <path class="n" fill="#5c9c6a" d="M-5 16.4 L-1.6 16.4 L-2 31 L-5 31 Z"/>
+    <path class="n" fill="#7a5c46" d="M-7 34.6 L16 34.6 L16 37 L-7 37 Z M2 30 Q7 27 11 32 Q6 33 2 32 Z"/>
+  </g>
+
+  <!-- A coat dress with an apron that has done its share. -->
+  <g id="torso" data-parent="hips" transform="translate(0 -40)">
+    <path class="o" fill="#6d9a62" d="M-18 14 Q-22 -4 -17 -18 Q-17 -36 0 -37 Q15 -37 16 -20 Q21 -4 20 14 Z"/>
+    <path class="n" fill="#85b279" d="M-13 -28 Q-8 -34 0 -34 Q-8 -28 -10 -10 L-15 -8 Q-15 -20 -13 -28 Z"/>
+    <path class="o" fill="#f3efe2" d="M-7 -20 L13 -20 L14 -8 Q20 0 18.4 12 L-11 12 Q-12 0 -7 -8 Z"/>
+    <path class="t" style="stroke:#c9c2ac" d="M-8 -8 L14 -8"/>
+    <path class="t" style="stroke:#d63a2f;stroke-width:2" d="M-10.6 7 L18.6 7"/>
+    <path class="n" fill="#a08468" d="M2 -3 Q8 -6 11 -1 Q8 4 3 2 Z"/>
+    <path class="t" style="stroke-width:2.6;stroke:#f3efe2" d="M-6 -20 L-7 -34 M12 -20 L11 -34"/>
+    <circle class="n" fill="#f3efe2" cx="3" cy="-27" r="1.7"/>
+  </g>
+
+  <g id="head" data-parent="torso" transform="translate(1 -76)">
+    <rect class="o" fill="#cf9a74" x="-4.5" y="-6" width="10" height="9" rx="2"/>
+    <ellipse class="o" fill="#efc19c" cx="2" cy="-21" rx="17.5" ry="17"/>
+    <!-- red cheeks: it is November -->
+    <ellipse class="n" fill="#e0604a" fill-opacity="0.6" cx="5" cy="-14" rx="4.6" ry="3.2"/>
+    <ellipse class="n" fill="#e0604a" fill-opacity="0.6" cx="18" cy="-14" rx="2.2" ry="2.8"/>
+    <!-- a lock of hair, and the headscarf with dots, knotted under her chin -->
+    <path class="o" style="stroke-width:2" fill="#c9742e" d="M8 -36 Q18 -38 19 -28 Q13 -31 5 -30 Z"/>
+    <path class="o" fill="#c8323c" d="M-2 -2 Q-21 -8 -18.6 -26 Q-15 -43 3 -42 Q15 -41 18 -32 Q6 -34 -2 -26 Q-5 -14 4 -4.6 Z"/>
+    <path class="n" fill="#df5a60" d="M-14 -28 Q-10 -38 1 -38.6 Q-7 -34 -9 -24 Z"/>
+    <circle class="n" fill="#ffffff" cx="-13" cy="-20" r="1.7"/>
+    <circle class="n" fill="#ffffff" cx="-8" cy="-32" r="1.7"/>
+    <circle class="n" fill="#ffffff" cx="1" cy="-37" r="1.7"/>
+    <circle class="n" fill="#ffffff" cx="-9" cy="-11" r="1.7"/>
+    <circle class="n" fill="#ffffff" cx="10" cy="-36" r="1.5"/>
+    <path class="o" style="stroke-width:2" fill="#c8323c" d="M2 -4 Q8 -7 11 -2 Q7 1 3 -1 Q3 5 -2 6 Q-3 1 0 -3 Z"/>
+    <!-- a look that aims -->
+    <circle class="n" fill="#2b1b16" cx="10" cy="-20.4" r="1.9"/>
+    <circle class="n" fill="#2b1b16" cx="17.6" cy="-20.4" r="1.7"/>
+    <path class="t" style="stroke-width:2.2" d="M6 -25.6 L12.6 -24.4 M15.4 -24.6 L20 -26"/>
+    <path class="o" fill="#efc19c" d="M18.6 -19 Q24.6 -16 19 -13"/>
+    <path class="t" style="stroke-width:2" d="M7 -9.4 Q12 -6.4 17 -9.6"/>
+  </g>
+
+  <!-- The beet in her hand. Joint in her hand. -->
+  <g id="beet" data-parent="arm_front" transform="translate(31 -57)">
+    <g transform="translate(2 -3) rotate(-62) scale(1.05)">
+        <path class="o" style="stroke-width:2" fill="#5aa648" d="M-5 -6 Q-9 -14 -4 -16 L0 -9 L4 -16 Q9 -14 5 -6 Z"/>
+        <path class="o" style="stroke-width:2" fill="#efe6cb" d="M-8 -5 Q0 -10 8 -5 Q9 3 3 9 Q1.4 12 0 15 Q-1.4 12 -3 9 Q-9 3 -8 -5 Z"/>
+        <path class="n" fill="#d6c79c" d="M2 -5 Q7 -4 6 0 Q5 6 1 11 Q3 3 2 -5 Z"/>
+      </g>
+  </g>
+
+  <!-- Her throwing arm, sleeve rolled up. -->
+  <g id="arm_front" data-parent="torso" transform="translate(10 -72)">
+    <path class="o" fill="#6d9a62" d="M-6 -4 Q-7 5 -2 10 L7 13 L11 4 Q4 -5 -6 -4 Z"/>
+    <path class="o" fill="#efc19c" d="M5 12 L9 4 L22 11 L18 19 Z"/>
+    <circle class="o" fill="#efc19c" cx="21" cy="15" r="5.6"/>
+    <circle data-mount="hand" fill="none" cx="23" cy="13" r="1"/>
+  </g>
+</svg>

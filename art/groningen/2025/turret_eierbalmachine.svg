@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-112 -134 224 138" data-rig="static">
+  <title>De Eierbalmachine: gekocht met subsidie. Een bediener vult hem met eieren, een meneer van de provincie houdt de cheque vast</title>
+  <style>
+    .o { stroke: #2b1b16; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+    .t { stroke: #2b1b16; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+    .n { stroke: none; }
+  </style>
+
+  <!-- The gentleman from the province: grey suit, chain of office drawn in light, a smile for the photo. Joint at his feet. -->
+  <g id="p_body" transform="translate(-86 0)">
+    <path class="o" fill="#23262e" d="M-10 0 L-10 -5 L1 -5 L1 0 Z M2 0 L2 -5 L13 -5 L13 0 Z"/>
+    <path class="o" fill="#454c5c" d="M-9 -40 L11 -40 L11 -4 L3 -4 L1 -28 L-1 -4 L-9 -4 Z"/>
+    <path class="o" fill="#5d667a" d="M-14 -34 Q-18 -60 -11 -72 Q0 -78 12 -72 Q19 -58 15 -34 Z"/>
+    <path class="n" fill="#7a8499" d="M-12 -37 Q-15 -58 -10 -69 Q-6 -58 -6 -37 Z"/>
+    <path class="o" style="stroke-width:2" fill="#ffffff" d="M-2 -76 L11 -73 L6 -58 Z"/>
+    <path class="o" style="stroke-width:1.8" fill="#1f8a4c" d="M4 -74 L8 -73 L8 -60 L5.6 -57 L3.4 -61 Z"/>
+  </g>
+  <g id="p_head" data-parent="p_body" transform="translate(-84 -76)">
+    <rect class="o" fill="#d9a07a" x="-5" y="-4" width="10" height="6" rx="2"/>
+    <circle class="o" fill="#efc19c" cx="0" cy="-12" r="12.5"/>
+    <path class="o" fill="#efc19c" d="M11.4 -14 Q17.6 -11 11.8 -7.6"/>
+    <path class="o" fill="#e4e0d8" d="M-13 -10 Q-16 -26 0 -27 Q12 -27 13 -19 Q4 -23 -4 -20 Q-8 -17 -8 -10 Q-11 -7 -13 -10 Z"/>
+    <circle class="n" fill="#2b1b16" cx="6.6" cy="-13.4" r="1.5"/>
+    <path class="t" style="stroke-width:1.8" d="M3.4 -17.4 L9.4 -17.6"/>
+    <path class="o" style="stroke-width:1.8" fill="#ffffff" d="M2.6 -7.4 Q8 -1.4 13 -7.4 Z"/>
+  </g>
+  <!-- The cheque, as big as he could get it. Joint at his hands. -->
+  <g id="cheque" data-parent="p_body" transform="translate(-84 -44)">
+    <g transform="rotate(-5)">
+      <rect class="o" fill="#f7f3e2" x="-26" y="-16" width="54" height="30" rx="1.5"/>
+      <path class="n" fill="#1f8a4c" d="M-24 -14 L26 -14 L26 -9.6 L-24 -9.6 Z"/>
+      <path class="t" style="stroke:#2b1b16;stroke-width:2.6" d="M-9 -4 Q-19 -7 -19.6 2 Q-19 10.6 -9 8 M-23 0 L-12 0 M-23 4 L-13 4"/>
+      <path class="t" style="stroke:#8a8371;stroke-width:1.6" d="M-3 -2 L23 -2 M-3 3.4 L18 3.4 M4 9 Q9 5 12 9 Q15 12 22 7"/>
+    </g>
+    <circle class="o" fill="#efc19c" cx="-26" cy="2" r="4"/>
+    <circle class="o" fill="#efc19c" cx="28" cy="-2" r="4"/>
+  </g>
+
+  <!-- The machine: hopper, drum, dials, a belt. Origin = middle of the floor. -->
+  <g id="machine" transform="translate(30 0)">
+    <g transform="translate(-30 0)">
+      <path class="o" fill="#5d6670" d="M-6 0 L-2 -16 L6 -16 L4 0 Z M62 0 L58 -16 L66 -16 L72 0 Z"/>
+      <!-- the hopper with eggs in it -->
+      <path class="o" style="stroke-width:1.8" fill="#fff9ec" transform="translate(4 -108) rotate(-20)" d="M0 -7 Q6 -3 6 2 Q5.6 7 0 7 Q-5.6 7 -6 2 Q-6 -3 0 -7 Z"/><path class="o" style="stroke-width:1.8" fill="#fff9ec" transform="translate(16 -111) rotate(10)" d="M0 -7 Q6 -3 6 2 Q5.6 7 0 7 Q-5.6 7 -6 2 Q-6 -3 0 -7 Z"/><path class="o" style="stroke-width:1.8" fill="#fff9ec" transform="translate(28 -108) rotate(30)" d="M0 -7 Q6 -3 6 2 Q5.6 7 0 7 Q-5.6 7 -6 2 Q-6 -3 0 -7 Z"/><path class="o" style="stroke-width:1.8" fill="#fff9ec" transform="translate(10 -104) rotate(60)" d="M0 -7 Q6 -3 6 2 Q5.6 7 0 7 Q-5.6 7 -6 2 Q-6 -3 0 -7 Z"/><path class="o" style="stroke-width:1.8" fill="#fff9ec" transform="translate(22 -104) rotate(-40)" d="M0 -7 Q6 -3 6 2 Q5.6 7 0 7 Q-5.6 7 -6 2 Q-6 -3 0 -7 Z"/>
+      <path class="o" fill="#d5dde2" d="M-8 -104 L40 -104 L26 -82 L6 -82 Z"/>
+      <path class="n" fill="#eef2f4" d="M-4 -101.6 L6 -101.6 L12 -84 L8 -84 Z"/>
+      <!-- the cabinet -->
+      <rect class="o" fill="#c3cdd4" x="-10" y="-82" width="80" height="68" rx="5"/>
+      <path class="n" fill="#e3eaee" d="M-7 -79 L67 -79 L67 -74 L-7 -74 Z"/>
+      <path class="n" fill="#a3afb7" d="M-7 -21 L67 -21 L67 -17 L-7 -17 Z"/>
+      <!-- the window: ragout going round -->
+      <circle class="o" fill="#5c4433" cx="14" cy="-48" r="19"/>
+      <circle class="o" style="stroke-width:2" fill="#e9c98c" cx="14" cy="-48" r="15"/>
+      <path class="n" fill="#ffffff" fill-opacity="0.45" d="M4 -57 Q9 -62 16 -61 Q8 -57 6 -50 Z"/>
+      <!-- buttons, one of them red, and a plaque -->
+      <circle class="o" style="stroke-width:1.8" fill="#e8543f" cx="57" cy="-36" r="5"/>
+      <circle class="o" style="stroke-width:1.8" fill="#47c06a" cx="44" cy="-36" r="4"/>
+      <path class="o" style="stroke-width:1.6" fill="#ffd94a" d="M40 -29 L64 -29 L64 -22 L40 -22 Z"/>
+      <path class="t" style="stroke-width:1.2" d="M43 -25.6 L61 -25.6"/>
+      <circle class="o" style="stroke-width:2" fill="#ffffff" cx="50" cy="-58" r="9"/>
+      <path class="n" fill="#e8543f" d="M55 -64 A9 9 0 0 1 58.4 -56 L52 -57.6 Z"/>
+    </g>
+  </g>
+  <g id="paddle" data-parent="machine" transform="translate(14 -48)">
+    <path class="t" style="stroke:#8a5a2c;stroke-width:4" d="M-11 0 L11 0 M0 -11 L0 11"/>
+    <circle class="n" fill="#c07a2c" cx="6" cy="6" r="3"/><circle class="n" fill="#ffffff" cx="-6" cy="-5" r="2.6"/>
+  </g>
+  <g id="needle" data-parent="machine" transform="translate(50 -58)">
+    <path class="t" style="stroke-width:2" d="M0 0 L-4 -5.6"/>
+  </g>
+  <!-- The barrel. Joint where it leaves the cabinet. -->
+  <g id="barrel" data-parent="machine" transform="translate(66 -68)">
+    <g transform="rotate(-10)">
+      <path class="o" fill="#8d9aa3" d="M-4 -9 L26 -7 L26 7 L-4 9 Z"/>
+      <path class="n" fill="#c3cdd4" d="M-1 -6 L24 -4.6 L24 -1.6 L-1 -2.4 Z"/>
+      <path class="o" fill="#e8543f" d="M25 -10 L34 -10 L34 10 L25 10 Z"/>
+      <ellipse class="o" style="stroke-width:2" fill="#2b1b16" cx="34" cy="0" rx="3" ry="8"/>
+    </g>
+    <circle data-mount="muzzle" fill="none" cx="36" cy="-7" r="1"/>
+  </g>
+  <!-- Steam out of the lid. -->
+  <g id="steam" data-parent="machine" transform="translate(60 -84)">
+    <path class="o" style="stroke-width:2" fill="#f4f4ee" d="M-7 0 Q-12 -4 -7 -8 Q-4 -14 2 -11 Q9 -11 8 -5 Q9 0 4 0 Z"/>
+  </g>
+
+  <!-- The operator, hairnet and all, with the next egg. Joint at her feet. -->
+  <g id="o_body" transform="translate(-34 0)">
+    <path class="o" fill="#ffffff" d="M-9 0 L-9 -5 L2 -5 L2 0 Z M3 0 L3 -5 L14 -5 L14 0 Z"/>
+    <path class="o" fill="#3a83b8" d="M-8 -34 L12 -34 L12 -4 L4 -4 L2 -24 L0 -4 L-8 -4 Z"/>
+    <path class="o" fill="#f3f5f6" d="M-13 -22 Q-17 -50 -10 -62 Q0 -67 11 -62 Q18 -50 15 -22 Z"/>
+    <path class="n" fill="#d9dfe4" d="M-11 -25 Q-14 -48 -9 -59 Q-5 -48 -5 -25 Z"/>
+    <path class="t" style="stroke:#c3ccd2" d="M4 -60 L5 -23"/>
+  </g>
+  <g id="o_head" data-parent="o_body" transform="translate(-32 -66)">
+    <rect class="o" fill="#9a6240" x="-5" y="-4" width="10" height="6" rx="2"/>
+    <circle class="o" fill="#b57a52" cx="0" cy="-12" r="12"/>
+    <path class="o" fill="#b57a52" d="M11 -14 Q17 -11 11.4 -7.6"/>
+    <path class="o" fill="#bfe0ea" d="M-13 -10 Q-17 -28 0 -29 Q15 -28 13.6 -16 Q2 -21 -6 -15 Q-9 -8 -13 -10 Z"/>
+    <path class="t" style="stroke:#7fb3c4;stroke-width:1.2" d="M-11 -20 Q0 -26 11 -20 M-6 -26 L-9 -14 M2 -28 L1 -19"/>
+    <circle class="n" fill="#2b1b16" cx="6.4" cy="-12.6" r="1.5"/>
+    <path class="t" style="stroke-width:1.8" d="M5 -5 Q8.6 -3 12 -5.4"/>
+  </g>
+  <g id="o_arm" data-parent="o_body" transform="translate(-28 -58)">
+    <path class="o" style="stroke-width:1.8" fill="#fff9ec" transform="translate(23 -12) rotate(14)" d="M0 -7 Q6 -3 6 2 Q5.6 7 0 7 Q-5.6 7 -6 2 Q-6 -3 0 -7 Z"/>
+    <path class="o" fill="#f3f5f6" d="M-5 -3 L4 -6 L11 -5 L10 3 L-3 7 Z"/>
+    <path class="o" fill="#b57a52" d="M9 -5 L20 -8 L21 -1 L9.6 3 Z"/>
+    <circle class="o" fill="#b57a52" cx="21" cy="-5" r="4"/>
+  </g>
+</svg>

@@ -477,6 +477,23 @@ export class Sound {
     this.hiss({ from: 900, to: 200, dur: 0.5, gain: 0.12, filter: 'lowpass', at: 1.0 });
   }
 
+  /** Er gaat niets boven Groningen: the old tower strikes, twice. */
+  bell(): void {
+    for (const at of [0, 0.55]) {
+      this.tone({ type: 'sine', freq: 196, dur: 1.1, gain: 0.22, at });
+      this.tone({ type: 'sine', freq: 392, dur: 0.8, gain: 0.1, at });
+      this.tone({ type: 'triangle', freq: 541, dur: 0.4, gain: 0.05, at });
+    }
+  }
+
+  /** De Beving: a rumble that rolls in, a jolt, and a few cups that rattle after it. */
+  quake(): void {
+    this.hiss({ from: 90, to: 160, dur: 0.9, gain: 0.3, filter: 'lowpass' });
+    this.tone({ type: 'sawtooth', freq: 34, to: 48, dur: 0.9, gain: 0.2, attack: 0.1 });
+    this.tone({ type: 'sine', freq: 70, to: 32, dur: 0.4, gain: 0.45, at: 0.12 });
+    for (let i = 0; i < 5; i++) this.tone({ type: 'triangle', freq: 2100 + 190 * (i % 3), dur: 0.04, gain: 0.05, at: 0.55 + i * 0.09 });
+  }
+
   /** Welding sparks: a short crackle. */
   sparks(): void {
     if (!this.due('sparks', 0.15)) return;
@@ -733,7 +750,7 @@ export class Sound {
       () => this.click(), () => this.refuse(), () => this.spawn('town'), () => this.spawn('country'), () => this.spawn('office'), () => this.spawn('tourist'), () => this.spawn('party'), () => this.spawn('port'),
       () => this.hit(), () => this.clang(), () => this.whoosh(), () => this.turret('town'), () => this.turret('country'), () => this.turret('office'), () => this.turret('tourist'), () => this.turret('party'), () => this.turret('port'),
       () => this.conga(), () => this.confetti(), () => this.groan(), () => this.boom(), () => this.drop(), () => this.slip(), () => this.key(),
-      () => this.shipHorn(), () => this.hike(), () => this.shutter(), () => this.hammers(), () => this.container(), () => this.barrier(), () => this.sparks(),
+      () => this.shipHorn(), () => this.hike(), () => this.shutter(), () => this.hammers(), () => this.container(), () => this.barrier(), () => this.bell(), () => this.quake(), () => this.sparks(),
       () => this.defeat(), () => this.coin(), () => this.baseHit(), () => this.built(), () => this.eraUp(), () => this.horn(),
       () => this.chant(), () => this.riff(), () => this.mend(), () => this.swarm(), () => this.zap(), () => this.deal(), () => this.drain(),
       () => this.giant(), () => this.alarm(), () => this.surge(), () => this.fanfare(),

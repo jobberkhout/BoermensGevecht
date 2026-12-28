@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-312 -596 328 602" data-rig="static">
+  <title>Het huis op veren: gestut, gestript met pleisters, een scheef dak met een spanband eromheen, en de geraniums staan er gewoon</title>
+  <style>
+    .o { stroke: #2b1b16; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+    .t { stroke: #2b1b16; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+    .n { stroke: none; }
+  </style>
+
+  <!-- (0,0) is the foot of the doorway, where units come out. -->
+  <g id="building" transform="translate(0 0)">
+    <!-- the flagpole on the corner -->
+    <path class="t" style="stroke-width:5" d="M-288 -454 L-288 -552"/>
+    <circle class="o" fill="#e8c12a" cx="-288" cy="-555" r="4.5"/>
+
+    <!-- the front: brick, and a steel corset -->
+    <rect class="o" fill="#b85c44" x="-296" y="-444" width="292" height="416"/>
+    <rect class="o" fill="#dfe5e8" x="-302" y="-454" width="304" height="12" rx="3"/>
+
+    <!-- the two open floors: steel crosses against the back wall -->
+    <rect class="o" fill="#33404a" x="-290" y="-436" width="280" height="142"/>
+    <path class="t" style="stroke:#44545f;stroke-width:5" d="M-288 -434 L-150 -300 M-150 -434 L-288 -300 M-150 -434 L-12 -300 M-12 -434 L-150 -300"/>
+    <path class="n" fill="#28333b" d="M-288 -308 L-12 -308 L-12 -296 L-288 -296 Z"/>
+    <rect class="o" fill="#33404a" x="-290" y="-284" width="280" height="140"/>
+    <path class="t" style="stroke:#44545f;stroke-width:5" d="M-288 -282 L-150 -150 M-150 -282 L-288 -150 M-150 -282 L-12 -150 M-12 -282 L-150 -150"/>
+    <path class="n" fill="#28333b" d="M-288 -158 L-12 -158 L-12 -146 L-288 -146 Z"/>
+    <rect class="o" fill="#ffd21f" x="-300" y="-294" width="300" height="10" rx="2"/>
+    <rect class="o" fill="#ffd21f" x="-300" y="-144" width="300" height="10" rx="2"/>
+    <path class="n" fill="#2b1b16" d="M-288 -292.4 h9 l-6 7 h-9 Z M-288 -142.4 h9 l-6 7 h-9 Z M-264 -292.4 h9 l-6 7 h-9 Z M-264 -142.4 h9 l-6 7 h-9 Z M-240 -292.4 h9 l-6 7 h-9 Z M-240 -142.4 h9 l-6 7 h-9 Z M-216 -292.4 h9 l-6 7 h-9 Z M-216 -142.4 h9 l-6 7 h-9 Z M-192 -292.4 h9 l-6 7 h-9 Z M-192 -142.4 h9 l-6 7 h-9 Z M-168 -292.4 h9 l-6 7 h-9 Z M-168 -142.4 h9 l-6 7 h-9 Z M-144 -292.4 h9 l-6 7 h-9 Z M-144 -142.4 h9 l-6 7 h-9 Z M-120 -292.4 h9 l-6 7 h-9 Z M-120 -142.4 h9 l-6 7 h-9 Z M-96 -292.4 h9 l-6 7 h-9 Z M-96 -142.4 h9 l-6 7 h-9 Z M-72 -292.4 h9 l-6 7 h-9 Z M-72 -142.4 h9 l-6 7 h-9 Z M-48 -292.4 h9 l-6 7 h-9 Z M-48 -142.4 h9 l-6 7 h-9 Z M-24 -292.4 h9 l-6 7 h-9 Z M-24 -142.4 h9 l-6 7 h-9 Z"/>
+
+    <!-- ground floor: a window with geraniums, cracks, plasters -->
+    <path class="t" style="stroke:#96432f;stroke-width:1.6" d="M-286 -120 h12 M-252 -120 h12 M-218 -120 h12 M-184 -120 h12 M-150 -120 h12 M-269 -102 h12 M-235 -102 h12 M-201 -102 h12 M-167 -102 h12 M-133 -102 h12 M-286 -84 h12 M-252 -84 h12 M-218 -84 h12 M-184 -84 h12 M-150 -84 h12 M-269 -66 h12 M-235 -66 h12 M-201 -66 h12 M-167 -66 h12 M-133 -66 h12 M-286 -48 h12 M-252 -48 h12 M-218 -48 h12 M-184 -48 h12 M-150 -48 h12"/>
+    <rect class="o" fill="#ffffff" x="-216" y="-112" width="62" height="56"/>
+    <rect class="o" style="stroke-width:2.4" fill="#ffe9a8" x="-210" y="-106" width="50" height="44"/>
+    <path class="t" style="stroke:#ffffff;stroke-width:4" d="M-185 -105 L-185 -63"/>
+    <path class="n" fill="#ffffff" fill-opacity="0.6" d="M-207 -103 L-196 -103 L-205 -80 L-207 -80 Z"/>
+    <path class="o" fill="#1f6b46" d="M-222 -58 L-148 -58 L-151 -46 L-219 -46 Z"/>
+    <path class="o" style="stroke-width:2" fill="#4f9a3f" d="M-216 -58 Q-216 -68 -207 -66 Q-202 -72 -196 -66 Q-188 -72 -182 -66 Q-174 -72 -168 -66 Q-158 -70 -154 -58 Z"/>
+    <circle class="o" style="stroke-width:1.6" fill="#e8543f" cx="-208" cy="-70" r="4.4"/><circle class="o" style="stroke-width:1.6" fill="#ff7ab0" cx="-193" cy="-72" r="4.4"/><circle class="o" style="stroke-width:1.6" fill="#e8543f" cx="-178" cy="-71" r="4.4"/><circle class="o" style="stroke-width:1.6" fill="#ff7ab0" cx="-163" cy="-70" r="4.4"/>
+    <path class="t" style="stroke-width:2.8" d="M-262 -132 L-252 -116 L-263 -100 L-250 -84 L-260 -66 L-252 -50 L-256 -36"/><path class="t" style="stroke-width:2.6" d="M-136 -132 L-128 -116 L-138 -104 L-130 -90 L-134 -78"/><path class="t" style="stroke-width:2" d="M-150 -112 L-143 -104"/><g transform="translate(-257 -104) rotate(-24) scale(1.4)"><rect class="o" style="stroke-width:1.8" fill="#f3cfa4" x="-12" y="-4.6" width="24" height="9.2" rx="4.6"/><rect class="n" fill="#e0b184" x="-4" y="-3.6" width="8" height="7.2"/><circle class="n" fill="#c99a6c" cx="-8" cy="0" r="0.9"/><circle class="n" fill="#c99a6c" cx="8" cy="0" r="0.9"/></g><g transform="translate(-254 -62) rotate(16) scale(1.2)"><rect class="o" style="stroke-width:1.8" fill="#f3cfa4" x="-12" y="-4.6" width="24" height="9.2" rx="4.6"/><rect class="n" fill="#e0b184" x="-4" y="-3.6" width="8" height="7.2"/><circle class="n" fill="#c99a6c" cx="-8" cy="0" r="0.9"/><circle class="n" fill="#c99a6c" cx="8" cy="0" r="0.9"/></g><g transform="translate(-132 -106) rotate(28) scale(1.2)"><rect class="o" style="stroke-width:1.8" fill="#f3cfa4" x="-12" y="-4.6" width="24" height="9.2" rx="4.6"/><rect class="n" fill="#e0b184" x="-4" y="-3.6" width="8" height="7.2"/><circle class="n" fill="#c99a6c" cx="-8" cy="0" r="0.9"/><circle class="n" fill="#c99a6c" cx="8" cy="0" r="0.9"/></g>
+
+    <!-- the floor it stands on now, on five springs -->
+    <rect class="o" fill="#c9d0d4" x="-304" y="-36" width="196" height="9" rx="2"/>
+    <path class="t" style="stroke-width:5.4" d="M-299 -26 L-273 -21 L-299 -16 L-273 -11 L-299 -6"/><path fill="none" stroke="#9aa7b0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" d="M-299 -26 L-273 -21 L-299 -16 L-273 -11 L-299 -6"/><path class="t" style="stroke-width:5.4" d="M-259 -26 L-233 -21 L-259 -16 L-233 -11 L-259 -6"/><path fill="none" stroke="#9aa7b0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" d="M-259 -26 L-233 -21 L-259 -16 L-233 -11 L-259 -6"/><path class="t" style="stroke-width:5.4" d="M-219 -26 L-193 -21 L-219 -16 L-193 -11 L-219 -6"/><path fill="none" stroke="#9aa7b0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" d="M-219 -26 L-193 -21 L-219 -16 L-193 -11 L-219 -6"/><path class="t" style="stroke-width:5.4" d="M-179 -26 L-153 -21 L-179 -16 L-153 -11 L-179 -6"/><path fill="none" stroke="#9aa7b0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" d="M-179 -26 L-153 -21 L-179 -16 L-153 -11 L-179 -6"/><path class="t" style="stroke-width:5.4" d="M-139 -26 L-113 -21 L-139 -16 L-113 -11 L-139 -6"/><path fill="none" stroke="#9aa7b0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" d="M-139 -26 L-113 -21 L-139 -16 L-113 -11 L-139 -6"/>
+    <rect class="o" fill="#8f959c" x="-306" y="-6" width="200" height="6"/>
+
+    <!-- props on either side of the window -->
+    <path class="t" style="stroke-width:12.6" d="M-300 -4 L-276 -128"/><path fill="none" stroke="#ffd21f" stroke-width="8" d="M-300 -4 L-276 -128"/><path fill="none" stroke="#2b1b16" stroke-width="8" stroke-dasharray="9 13" d="M-300 -4 L-276 -128"/><path class="t" style="stroke-width:12.6" d="M-140 -4 L-238 -128"/><path fill="none" stroke="#ffd21f" stroke-width="8" d="M-140 -4 L-238 -128"/><path fill="none" stroke="#2b1b16" stroke-width="8" stroke-dasharray="9 13" d="M-140 -4 L-238 -128"/>
+
+    <!-- the doorway, in a steel frame of its own -->
+    <rect class="o" fill="#dfe5e8" x="-104" y="-130" width="100" height="130"/>
+    <rect class="o" fill="#231d19" x="-90" y="-116" width="74" height="116"/>
+    <path class="n" fill="#2f2722" d="M-88 -114 L-81 -114 L-81 -2 L-88 -2 Z"/>
+    <path class="n" fill="#e0493b" d="M-98 -123 h6 v3 h-6 Z M-96.5 -124.5 h3 v6 h-3 Z M-14 -123 h6 v3 h-6 Z M-12.5 -124.5 h3 v6 h-3 Z"/>
+    <rect class="o" fill="#8f959c" x="-108" y="-6" width="108" height="6"/>
+    <!-- the horseshoe over the door, upside down -->
+    <path class="t" style="stroke-width:6.4" d="M-60 -119 L-60 -124 Q-54 -131 -48 -124 L-48 -119"/>
+    <path fill="none" stroke="#9aa7b0" stroke-width="3" d="M-60 -119 L-60 -124 Q-54 -131 -48 -124 L-48 -119"/>
+
+    <circle data-mount="turret0" fill="none" cx="-150" cy="-144" r="1"/>
+    <circle data-mount="turret1" fill="none" cx="-150" cy="-294" r="1"/>
+    <circle data-mount="flag" fill="none" cx="-286" cy="-548" r="1"/>
+  </g>
+
+  <!-- The roof: it came off once, so now it is strapped down. Joint in the middle of the cornice. -->
+  <g id="roof" data-parent="building" transform="translate(-92 -452)">
+    <g transform="rotate(-4) translate(92 452)">
+      <path class="o" fill="#c4563c" d="M-146 -530 L-40 -530 L-6 -452 L-180 -452 Z"/>
+      <path class="n" fill="#dd7355" d="M-142 -526.6 L-118 -526.6 L-148 -455 L-174 -455 Z"/>
+      <path class="t" style="stroke:#96402b;stroke-width:1.6" d="M-145 -516 q5 6 10 0 M-132 -516 q5 6 10 0 M-119 -516 q5 6 10 0 M-106 -516 q5 6 10 0 M-93 -516 q5 6 10 0 M-80 -516 q5 6 10 0 M-67 -516 q5 6 10 0 M-54 -516 q5 6 10 0 M-145 -503 q5 6 10 0 M-132 -503 q5 6 10 0 M-119 -503 q5 6 10 0 M-106 -503 q5 6 10 0 M-93 -503 q5 6 10 0 M-80 -503 q5 6 10 0 M-67 -503 q5 6 10 0 M-54 -503 q5 6 10 0 M-156 -490 q5 6 10 0 M-143 -490 q5 6 10 0 M-130 -490 q5 6 10 0 M-117 -490 q5 6 10 0 M-104 -490 q5 6 10 0 M-91 -490 q5 6 10 0 M-78 -490 q5 6 10 0 M-65 -490 q5 6 10 0 M-52 -490 q5 6 10 0 M-39 -490 q5 6 10 0 M-156 -477 q5 6 10 0 M-143 -477 q5 6 10 0 M-130 -477 q5 6 10 0 M-117 -477 q5 6 10 0 M-104 -477 q5 6 10 0 M-91 -477 q5 6 10 0 M-78 -477 q5 6 10 0 M-65 -477 q5 6 10 0 M-52 -477 q5 6 10 0 M-39 -477 q5 6 10 0 M-167 -464 q5 6 10 0 M-154 -464 q5 6 10 0 M-141 -464 q5 6 10 0 M-128 -464 q5 6 10 0 M-115 -464 q5 6 10 0 M-102 -464 q5 6 10 0 M-89 -464 q5 6 10 0 M-76 -464 q5 6 10 0 M-63 -464 q5 6 10 0 M-50 -464 q5 6 10 0 M-37 -464 q5 6 10 0"/>
+      <!-- two solar panels, one upside down -->
+      <path class="o" style="stroke-width:2.4" fill="#2f4f7a" d="M-92 -514 L-60 -514 L-52 -480 L-92 -480 Z"/>
+      <path class="t" style="stroke:#7fa3d2;stroke-width:1.6" d="M-91 -503 L-58 -503 M-91 -492 L-55 -492 M-76 -513 L-73 -481"/>
+      <!-- the strap -->
+      <path class="t" style="stroke-width:11" d="M-126 -530 L-146 -452"/>
+      <path fill="none" stroke="#f08a34" stroke-width="6.4" d="M-126 -530 L-146 -452"/>
+      <path class="o" style="stroke-width:2.2" fill="#c9d0d4" d="M-145 -494 L-126 -490 L-129 -478 L-148 -482 Z"/>
+      <g transform="translate(-104 -466) rotate(-10) scale(1.5)"><rect class="o" style="stroke-width:1.8" fill="#f3cfa4" x="-12" y="-4.6" width="24" height="9.2" rx="4.6"/><rect class="n" fill="#e0b184" x="-4" y="-3.6" width="8" height="7.2"/><circle class="n" fill="#c99a6c" cx="-8" cy="0" r="0.9"/><circle class="n" fill="#c99a6c" cx="8" cy="0" r="0.9"/></g>
+    </g>
+  </g>
+  <!-- The chimney has its own opinion. Joint at its foot. -->
+  <g id="chimney" data-parent="roof" transform="translate(-56 -532)">
+    <g transform="rotate(9)">
+      <path class="o" fill="#a8503a" d="M-13 6 L-13 -30 L13 -30 L13 6 Z"/>
+      <path class="t" style="stroke:#8a3f2c" d="M-10 -20 L-2 -20 M2 -10 L10 -10 M-10 0 L-3 0"/>
+      <path class="o" style="stroke-width:2.4" fill="#efe6d2" d="M-17 -36 L17 -36 L17 -29 L-17 -29 Z"/>
+      <path class="t" style="stroke-width:2.2" d="M4 -28 L-1 -18 L6 -9 L1 1"/>
+    </g>
+  </g>
+  <!-- A cat on the ridge that noticed nothing. Joint under it. -->
+  <g id="cat" data-parent="roof" transform="translate(-114 -530)">
+    <path class="o" fill="#5b616b" d="M-20 1 Q-22 -13 -6 -14 Q8 -14 12 -7 L14 1 Z"/>
+    <path class="o" fill="#5b616b" d="M4 -9 L4 -21 L9 -16 L14 -16 L19 -21 L19 -8 Q12 -2 4 -9 Z"/>
+    <path class="t" style="stroke-width:1.6" d="M7 -11.4 Q8.6 -10 10 -11.4 M13 -11.4 Q14.6 -10 16 -11.4"/>
+    <path class="n" fill="#7a818d" d="M-16 -4 Q-15 -11 -6 -11.6 Q-12 -8 -12 -2 Z"/>
+  </g>
+  <g id="tail" data-parent="cat" transform="translate(-132 -532)">
+    <path class="t" style="stroke-width:7.6" d="M0 0 Q-10 -2 -10 -12"/>
+    <path fill="none" stroke="#5b616b" stroke-width="3.6" stroke-linecap="round" d="M0 0 Q-10 -2 -10 -12"/>
+  </g>
+</svg>

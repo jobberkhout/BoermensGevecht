@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-22 -20 44 40" data-rig="static">
+  <title>Een eierbal met een hap eruit: korst, ragout, ei, dooier</title>
+  <style>
+    .o { stroke: #2b1b16; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+    .t { stroke: #2b1b16; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+    .n { stroke: none; }
+  </style>
+
+  <!-- (0,0) is the middle: it spins around it. -->
+  <g id="ball" transform="translate(0 0)">
+    <circle class="o" fill="#c07a2c" cx="0" cy="0" r="15.5"/>
+    <path class="n" fill="#dc9a44" d="M-12 -4 Q-9 -12 0 -13 Q-7 -8 -8 1 Z"/>
+    <circle class="n" fill="#94591c" cx="-9" cy="5" r="1.6"/>
+    <circle class="n" fill="#94591c" cx="-4" cy="10" r="1.6"/>
+    <circle class="n" fill="#94591c" cx="-5" cy="-9" r="1.4"/>
+    <!-- the bite -->
+    <path class="o" style="stroke-width:2" fill="#e9c98c" d="M2 -15 Q-3 -9 1 -5 Q-4 0 1 5 Q-2 10 3 15 Q15.5 12 15.5 0 Q15 -12 2 -15 Z"/>
+    <path class="n" fill="#ffffff" d="M4 -9 Q1 -3 4 0 Q1 5 5 9 Q12.6 7 12.6 0 Q12 -7 4 -9 Z"/>
+    <path class="n" fill="#ffb81f" d="M6 -4.6 Q4 0 6 4.6 Q10.8 4 10.8 0 Q10.6 -4 6 -4.6 Z"/>
+  </g>
+</svg>

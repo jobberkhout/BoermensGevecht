@@ -25,6 +25,7 @@ import { kraanDicht, overtimeLevel, turretDamagePercent, unitDamagePercent } fro
 import { advanceRiders, riderInReach, sendRider } from './riders.ts';
 import { blinded, boom, dance, dancing, dropPeel, dropTheBeat, flyTurned, passKeys, slipOnPeels, turnedShot } from './carnaval.ts';
 import { advanceBarrages, advanceWaves, applyTakeovers } from './specials.ts';
+import { clayOn, eatSnacks, nothingAbove, propped, setProps } from './grunnen.ts';
 import { clearBlocks, earn, lift, recoverOf, rushing, sheltered, sparksOff, splashSauce, wallFor } from './haven.ts';
 import { blowOn, blowTricks, dodges, getUp, landed, openTimeslot, promoteAll, slingMud, squatTurrets, takeLeave, trickedDamage, untouchable } from './lights.ts';
 import { applyVaults, bounceOn, crash, feed, preyOf, regrow, remember, sendBack, serveSoup, shoveBack, startVault, sticky, walkSpeed } from './stunts.ts';
@@ -81,6 +82,8 @@ export function step(s: SimState, cmds: readonly Stamped[], events: SimEvent[]):
   for (const side of SIDES) {
     serveSoup(s, side, events);
     regrow(s, side, events);
+    eatSnacks(s, side, events);
+    setProps(s, side, events);
   }
 
   // 3. Everyone decides what to do, looking at the lane as it is right now.
@@ -349,7 +352,8 @@ function strike(
       if (LANE - u.pos - f.pos > def.sweep) continue;
       dmg.push({ side: foe, unit: f.id, amount, melee: true, ...from });
       sparksOff(s, side, u, f, amount, dmg, events);
-      doomed.set(f.id, (doomed.get(f.id) ?? 0) + sheltered(s, foe, amount));
+      clayOn(side, u, f, dmg);
+      doomed.set(f.id, (doomed.get(f.id) ?? 0) + propped(s, f, sheltered(s, foe, amount)));
     }
     // De Kraan picks the front one up and drops it on the one behind (sim/haven.ts).
     lift(s, side, u, def, foeFront, amount, dmg);
@@ -363,7 +367,8 @@ function strike(
   const lands = blowOn(s, u, def, target, amount);
   dmg.push({ side: foe, unit: target.id, amount: lands, melee: true, ...shove, ...from, ...blowTricks(s, u, def, target) });
   sparksOff(s, side, u, target, lands, dmg, events);
-  doomed.set(target.id, (doomed.get(target.id) ?? 0) + sheltered(s, foe, lands));
+  clayOn(side, u, target, dmg);
+  doomed.set(target.id, (doomed.get(target.id) ?? 0) + propped(s, target, sheltered(s, foe, lands)));
 }
 
 /**
@@ -420,7 +425,7 @@ function fireTurrets(s: SimState, side: Side, foeFront: Unit | undefined, events
     const t = turrets[slot];
     if (!t) continue;
     if (t.cd > 0) t.cd--;
-    if (t.cd > 0 || worn <= 0 || siesta || (t.quietUntil ?? 0) > s.tick) continue;
+    if (t.cd > 0 || worn <= 0 || siesta || (t.quietUntil ?? 0) > s.tick || (t.shakenUntil ?? 0) > s.tick) continue;
     const def = turretDef(t.def);
     if (t.heldBy !== undefined) {
       // Taken over with the key of the city: it fires at its own side's units, for the enemy (sim/carnaval.ts).
@@ -613,6 +618,11 @@ function advanceShots(s: SimState, dmg: Damage[], events: SimEvent[]): void {
     const reach = Math.min(shot.pos, shot.limit);
     if (front) {
       if (LANE - reach - front.pos <= 0) {
+        if (nothingAbove(s, foe)) {
+          // Er gaat niets boven Groningen: it drops out of the air just before it lands (sim/grunnen.ts).
+          events.push({ t: 'grounded', side: foe, pos: front.pos });
+          continue;
+        }
         const hit = units.find((u) => u.id === front.id);
         // Padel-Pepijn sends it back; a bouncing beet goes on to the next one (sim/stunts.ts).
         const back = hit ? sendBack(s, foe, hit, shot, events) : null;
@@ -627,6 +637,10 @@ function advanceShots(s: SimState, dmg: Damage[], events: SimEvent[]): void {
         continue;
       }
     } else if (reach >= LANE) {
+      if (nothingAbove(s, foe)) {
+        events.push({ t: 'grounded', side: foe, pos: 0 });
+        continue;
+      }
       dmg.push({ side: foe, unit: BASE, amount: shot.dmg });
       continue;
     }
@@ -667,8 +681,11 @@ function resolve(s: SimState, dmg: Damage[], events: SimEvent[]): void {
       continue;
     }
     if (d.unit === BASE) {
-      target.baseHp -= d.amount; // may dip below zero for a moment; settled below
-      events.push({ t: 'baseHit', side: d.side, amount: d.amount });
+      // A crack from De Beving never brings a wall down, not even two of them on one tick.
+      const amount = d.crack ? Math.min(d.amount, target.baseHp - 1) : d.amount;
+      if (d.crack && amount <= 0) continue;
+      target.baseHp -= amount; // may dip below zero for a moment; settled below
+      events.push({ t: 'baseHit', side: d.side, amount });
       continue;
     }
     const u = target.units.find((x) => x.id === d.unit);
@@ -723,8 +740,9 @@ function resolve(s: SimState, dmg: Damage[], events: SimEvent[]): void {
     }
     // A unit that grows back only does so once it is left alone (sim/stunts.ts).
     if (unitDef(u.def).regrows && d.amount > 0) u.hitAt = s.tick;
-    // Behind the storm barrier every hit lands for only part (sim/haven.ts).
-    const through = sheltered(s, d.side, d.amount);
+    // Behind the storm barrier every hit lands for only part (sim/haven.ts),
+    // and so does one with Stut-Stiena's prop under the unit (sim/grunnen.ts).
+    const through = propped(s, u, sheltered(s, d.side, d.amount));
     const share = d.turret ? unitDef(u.def).turretPercent : 100;
     if (share < 100) {
       // A turret's shot on a unit that shrugs turrets off: most of it bounces away. Off a big drum it booms.
@@ -740,6 +758,10 @@ function resolve(s: SimState, dmg: Damage[], events: SimEvent[]): void {
     if (d.hold || d.steady || d.haircut) landed(s, d, u, events);
     // Sugar sticks to anyone who does not shrug specials off.
     if (d.sticky && !unitDef(u.def).immune) u.stickyUntil = Math.max(u.stickyUntil ?? 0, s.tick + d.sticky);
+    if (d.clay) {
+      u.clayUntil = Math.max(u.clayUntil ?? 0, s.tick + d.clay);
+      events.push({ t: 'clayed', side: d.side, id: u.id, ticks: d.clay });
+    }
   }
 
   // De Vreter eats what it hit, if it is still standing itself.

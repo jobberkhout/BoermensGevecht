@@ -1,6 +1,7 @@
 import { BASE_GAP, CONTACT_GAP, LANE, ROW_ORDER } from '../defs/balance.ts';
 import { unitDef } from '../defs/index.ts';
 import type { SpecialDef } from '../defs/types.ts';
+import { nothingAbove, quake, stink } from './grunnen.ts';
 import { dropContainer } from './haven.ts';
 import { byToughness, frontUnit, insertInRow, slotIn } from './lane.ts';
 import { BASE, SIDES, other, type Barrage, type Damage, type Side, type SimEvent, type SimState, type Unit, type Wave } from './types.ts';
@@ -19,7 +20,7 @@ export function startSpecial(s: SimState, side: Side, def: SpecialDef, events: S
   const me = s.sides[side];
   const foe = other(side);
   events.push({ t: 'special', side, id: def.id });
-  const selfOrTurrets = ['buff', 'heal', 'divert', 'summon', 'hike', 'revive', 'siesta', 'rush', 'shelter'];
+  const selfOrTurrets = ['buff', 'heal', 'divert', 'summon', 'hike', 'revive', 'siesta', 'rush', 'shelter', 'ceiling'];
   if (!selfOrTurrets.includes(def.kind)) {
     // Aimed at the enemy's units: whoever shrugs specials off gets to say so.
     const unmoved = s.sides[foe].units.filter((u) => unitDef(u.def).immune).map((u) => u.id);
@@ -157,6 +158,17 @@ export function startSpecial(s: SimState, side: Side, def: SpecialDef, events: S
       me.shelterPercent = def.percent;
       events.push({ t: 'sheltered', side, ticks: def.ticks });
       return;
+    case 'stench':
+      stink(s, side, def, events);
+      return;
+    case 'ceiling':
+      // A flag on this side, read where throws, shots and drones land: after every command of the tick is in.
+      me.ceilingUntil = s.tick + def.ticks;
+      events.push({ t: 'ceiled', side, ticks: def.ticks });
+      return;
+    case 'quake':
+      quake(s, side, def, dmg, events);
+      return;
     case 'snipe': {
       // The toughest enemy units are cancelled, gone whatever their hit points.
       // They fall at the end of the tick, with the damage, so a heal on the same
@@ -200,8 +212,13 @@ export function advanceBarrages(s: SimState, dmg: Damage[], events: SimEvent[]):
     if (b.timer <= 0) {
       const foe = other(b.side);
       const target = frontUnit(touchable(s.sides[foe].units));
-      dmg.push({ side: foe, unit: target ? target.id : BASE, amount: b.dmg });
-      events.push({ t: 'barrageHit', side: foe, id: target ? target.id : BASE, pos: target ? target.pos : 0 });
+      if (nothingAbove(s, foe)) {
+        // Er gaat niets boven Groningen, drones included.
+        events.push({ t: 'grounded', side: foe, pos: target ? target.pos : 0 });
+      } else {
+        dmg.push({ side: foe, unit: target ? target.id : BASE, amount: b.dmg });
+        events.push({ t: 'barrageHit', side: foe, id: target ? target.id : BASE, pos: target ? target.pos : 0 });
+      }
       b.left--;
       b.timer = b.every;
     }

@@ -1,6 +1,6 @@
 import type { EraKey, Temper } from './balance.ts';
 
-export type FactionId = 'havermelk' | 'achterhoek' | 'zuidas' | 'gasten' | 'toeristen' | 'friezen' | 'carnaval' | 'rotterdam';
+export type FactionId = 'havermelk' | 'achterhoek' | 'zuidas' | 'gasten' | 'toeristen' | 'friezen' | 'carnaval' | 'rotterdam' | 'groningen';
 export type Role = 'light' | 'ranged' | 'heavy' | 'shield' | 'super';
 /** How a faction sounds: its units walking out and its turrets firing. See audio/sound.ts. */
 export type Voice = 'town' | 'country' | 'office' | 'tourist' | 'party' | 'port';
@@ -99,6 +99,12 @@ export interface UnitDef {
   charge?: { speedPercent: number; dmgPercent: number; shove: number; dazeTicks: number };
   /** Its throws glue whoever they hit with sugar: for `ticks` it walks and fights at half pace. Bakker Tjitske. See STICKY. */
   sticky?: { ticks: number };
+  /** The first to strike this unit up close is stuck in its clay for `ticks`: it cannot walk, only fight. Rooier Reint. */
+  clay?: { ticks: number };
+  /** Below `belowPercent` of its hit points it stops for `chewTicks`, eats, and has `healPercent` back. Once a life. De Eeuwige Student. */
+  snack?: { belowPercent: number; healPercent: number; chewTicks: number };
+  /** Every `every` ticks it puts a prop under the nearest own unit within `reach` that is not a light one: for `ticks` that one takes `percent` of every hit. Stut-Stiena. */
+  prop?: { every: number; ticks: number; reach: number; percent: number };
   /** Every `every` ticks it patches up its own units within `reach`, by `healPercent` of their hit points: Beppe's soup. See SOUP. */
   soup?: { every: number; healPercent: number; reach: number };
   /** A throw by an enemy unit that would hit it is sent back down the lane instead, once every `every` ticks: Padel-Pepijn. See RETURN. */
@@ -223,6 +229,9 @@ export type SpecialDef = SpecialBase &
     | { kind: 'rush'; ticks: number } // for a while everything you train is ready at once
     | { kind: 'block'; ticks: number; dmg: number; width: number } // something lands on the enemy's front: it hurts whoever is under it, and nobody walks past it for a while
     | { kind: 'shelter'; ticks: number; percent: number } // for a while your units take only this share of every blow, throw and shot
+    | { kind: 'stench'; ticks: number; dmgPercent: number } // enemy units on the lane hold their noses for a while and do only this share of their damage
+    | { kind: 'ceiling'; ticks: number } // for a while nothing that flies reaches your units or your base
+    | { kind: 'quake'; ticks: number; dmg: number; baseDmg: number; quietTicks: number } // hurts and stops everyone on the lane, your own units too; both bases crack and all turrets fall silent
   );
 
 export interface EraDef {

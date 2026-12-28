@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-18 -20 36 40" data-rig="static">
+  <title>Een rubberstempel</title>
+  <style>
+    .o { stroke: #2b1b16; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+    .t { stroke: #2b1b16; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+    .n { stroke: none; }
+  </style>
+
+  <!-- (0,0) is the middle: it spins around it. -->
+  <g id="stamp" transform="translate(0 0)">
+    <g transform="rotate(14)">
+      <circle class="o" fill="#a0632f" cx="0" cy="-10" r="6.4"/>
+      <path class="o" fill="#a0632f" d="M-3.4 -5 L3.4 -5 L5 4 L-5 4 Z"/>
+      <circle class="n" fill="#c98a4e" cx="-2" cy="-12" r="2.2"/>
+      <rect class="o" fill="#7d4a26" x="-12" y="3" width="24" height="6" rx="1.5"/>
+      <rect class="o" style="stroke-width:2" fill="#e0493b" x="-11" y="9" width="22" height="5" rx="1"/>
+    </g>
+  </g>
+</svg>

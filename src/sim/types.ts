@@ -60,6 +60,14 @@ export interface Unit {
   charged?: true;
   /** Glued with sugar until this tick: it walks and fights at half pace (UnitDef.sticky). */
   stickyUntil?: number;
+  /** Stuck in clay until this tick: its feet do not move, its arms do (UnitDef.clay, sim/grunnen.ts). */
+  clayUntil?: number;
+  /** Holds its nose until this tick, and does `stinkPercent` of its damage: De Bietenlucht (sim/grunnen.ts). */
+  stinkUntil?: number;
+  stinkPercent?: number;
+  /** Stut-Stiena's prop is under it until this tick: it takes `proppedPercent` of every hit. */
+  proppedUntil?: number;
+  proppedPercent?: number;
   /** Tick from which it can send a throw back again (UnitDef.returns). */
   returnAt?: number;
   /** The last tick it took a blow, for a unit that grows back only when left alone (UnitDef.regrows). */
@@ -170,6 +178,8 @@ export interface Turret {
   heldUntil?: number;
   /** Squatted by Kraker Sjors: it does not fire until this tick. */
   quietUntil?: number;
+  /** Everything fell off its shelves: it does not fire until this tick (De Beving, sim/grunnen.ts). */
+  shakenUntil?: number;
 }
 
 export interface SideState {
@@ -223,6 +233,8 @@ export interface SideState {
   /** Until this tick this side's units take `shelterPercent` of every blow, throw and shot: De kering sluit. */
   shelterUntil: number;
   shelterPercent: number;
+  /** Until this tick nothing that flies reaches this side's units or base: Er gaat niets boven Groningen. */
+  ceilingUntil: number;
   /**
    * State of this side's own stream of chance, which decides the blows its
    * light units dodge. Both sides start with the same one, so identical play
@@ -355,6 +367,10 @@ export interface Damage {
   shove?: number;
   /** The unit is glued with sugar for this many ticks. */
   sticky?: number;
+  /** The unit's feet are stuck in clay for this many ticks (UnitDef.clay). */
+  clay?: number;
+  /** On a base: a crack, which leaves at least one hit point (De Beving, sim/grunnen.ts). */
+  crack?: true;
   /** A blow up close, which a light unit may dodge (sim/lights.ts). */
   melee?: true;
   /** It was dodged: nothing of it lands. */
@@ -478,6 +494,18 @@ export type SimEvent =
   | { t: 'blocked'; side: Side; at: number; ticks: number; ids: number[] }
   /** For the next `ticks` ticks the units of `side` take only part of every hit: De kering sluit. */
   | { t: 'sheltered'; side: Side; ticks: number }
+  /** The units of `side` in `ids` hold their noses: De Bietenlucht. */
+  | { t: 'stunk'; side: Side; ids: number[]; ticks: number }
+  /** For the next `ticks` ticks nothing gets over the heads of `side`. */
+  | { t: 'ceiled'; side: Side; ticks: number }
+  /** Something that flew at `side` dropped out of the air, `pos` from its gate. */
+  | { t: 'grounded'; side: Side; pos: number }
+  /** De Beving, set off by `side`: everyone on the lane, both bases, and every turret for `quiet` ticks. */
+  | { t: 'quaked'; side: Side; ticks: number; quiet: number }
+  /** Unit `id` of `side` is stuck in Rooier Reint's clay for `ticks`. */
+  | { t: 'clayed'; side: Side; id: number; ticks: number }
+  | { t: 'snacked'; side: Side; id: number; amount: number }
+  | { t: 'propped'; side: Side; id: number; by: number; ticks: number }
   /** Unit `id` of `side` (Lasser Leen) was hit up close, and the enemy unit `by` burned on his sparks. */
   | { t: 'sparked'; side: Side; id: number; by: number }
   /** Garlic sauce splashed on the units `ids` of `side`. */

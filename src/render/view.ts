@@ -79,6 +79,12 @@ export interface UnitView {
   icy: boolean;
   /** Glued with sugar. */
   sticky: boolean;
+  /** What it is stuck in is Rooier Reint's clay. */
+  clay: boolean;
+  /** Holds its nose, under the cloud of De Bietenlucht. */
+  stinking: boolean;
+  /** Stut-Stiena's prop is under it. */
+  propped: boolean;
   /** -1 when it has landed in the enemy ranks beyond their front and turns round to fight, or dances home in a polonaise, else 1. */
   facing: number;
   /** Dancing back home in the enemy's polonaise. */
@@ -338,6 +344,17 @@ function makePuppet(rig: Rig | undefined, rigId: string): Puppet | null {
 
 const point = { x: 0, y: 0 };
 
+/** A crack in the road, for as long as it takes to close again. */
+export interface Crack {
+  rig: string;
+  side: Side;
+  x: number;
+  row: number;
+  /** Seconds; below 0 it has yet to open. */
+  age: number;
+  life: number;
+}
+
 export class BattleView {
   units = new Map<number, UnitView>();
   ghosts: Ghost[] = [];
@@ -351,6 +368,8 @@ export class BattleView {
   swarms: Swarm[] = [];
   coins: Coin[] = [];
   hangovers: Hangover[] = [];
+  /** Where the road split open: De Beving. */
+  cracks: Crack[] = [];
   peels: PeelView[] = [];
   /** 1 right after a base was struck, fading to 0. */
   baseFlash: [number, number] = [0, 0];
@@ -978,7 +997,9 @@ export class BattleView {
           for (let i = 0; i < 6; i++) {
             this.puffs.push({ x: v.x + (this.random() - 0.5) * 50, y: rowY(v.row) - 20 - this.random() * 100, age: -i * 0.03, life: 0.35, color: i % 2 ? '#9fe8ff' : '#ff7ad9', size: 10 });
           }
-          this.say(v.x, rowY(v.row) - 165, NL.shout.respawned, '#9fe8ff', 1.4, 26);
+          // VR-Vik had a life left; 't Peerd was dead all along and gets up anyway.
+          const horse = v.def.role === 'heavy';
+          this.say(v.x, rowY(v.row) - 165, horse ? NL.shout.undead : NL.shout.respawned, horse ? '#fffdf5' : '#9fe8ff', 1.4, 26);
           break;
         }
         case 'promoted': {
@@ -1012,6 +1033,61 @@ export class BattleView {
           }
           break;
         }
+        case 'stunk': {
+          // The smell of the beet factory hangs over the enemy, where De Kater's clouds would.
+          const owner = s.sides[other(e.side)];
+          const rig = eraOf(owner.faction, owner.era).special.rig ?? '';
+          this.hangovers = this.hangovers.filter((h) => h.side !== e.side || h.rig !== rig);
+          this.hangovers.push({ side: e.side, rig, age: 0, life: e.ticks / TPS });
+          const first = this.units.get(e.ids[0] ?? -1);
+          if (first) this.say(first.x, rowY(first.row) - 170, NL.shout.stunk, '#b9d36a', 1.8, 28, 0.6);
+          break;
+        }
+        case 'grounded': {
+          // It bumps into nothing at all, high over their heads, and drops.
+          const x = laneX(e.side, e.pos);
+          this.puffs.push({ x, y: rowY(1) - 190, age: 0, life: 0.3, color: '#fffdf5', size: 22 });
+          this.puffs.push({ x, y: rowY(2) + 4, age: -0.18, life: 0.25, color: '#d8cdb8', size: 14 });
+          if (this.time - (this.lastSaid.get(`grounded${e.side}`) ?? -9) > 0.9) {
+            this.lastSaid.set(`grounded${e.side}`, this.time);
+            this.say(x, rowY(0) - 215, this.pick(NL.shout.grounded), '#fffdf5', 0.9, 26);
+          }
+          break;
+        }
+        case 'quaked': {
+          // The road splits open from the gate that set it off to the other, and everything rattles.
+          const state = s.sides[e.side];
+          const rig = eraOf(state.faction, state.era).special.rig ?? '';
+          this.shake = 16;
+          for (let i = 0; i < 7; i++) {
+            const x = GATE_X[e.side] + (dirOf(e.side) * LANE * (i + 0.5)) / 7 / SUB;
+            this.cracks.push({ rig, side: e.side, x, row: i % 3, age: -i * 0.06, life: 3 });
+            this.puffs.push({ x, y: rowY(i % 3) - 6, age: -i * 0.06, life: 0.5, color: '#d8cdb8', size: 34 });
+          }
+          this.say((GATE_X[0] + GATE_X[1]) / 2, rowY(0) - 300, NL.shout.quaked, '#ffd21f', 2, 34, 0.7);
+          break;
+        }
+        case 'clayed': {
+          const v = this.units.get(e.id);
+          if (!v) break;
+          for (let i = 0; i < 6; i++) this.puffs.push({ x: v.x + (i - 2.5) * 16, y: rowY(v.row) - 6 - this.random() * 18, age: -i * 0.03, life: 0.35, color: i % 2 ? '#7d6248' : '#604a38', size: 8 });
+          this.sayOnce(`clayed${e.side}`, 4, v, 165, NL.shout.clayed, '#c9a27c', 1.2, 24);
+          break;
+        }
+        case 'snacked': {
+          const v = this.units.get(e.id);
+          if (!v) break;
+          for (let i = 0; i < 4; i++) this.puffs.push({ x: v.x + dirOf(v.side) * 14 + (this.random() - 0.5) * 24, y: rowY(v.row) - 80 - this.random() * 20, age: -i * 0.08, life: 0.3, color: i % 2 ? '#c9822e' : '#ffcf4a', size: 9 });
+          this.say(v.x, rowY(v.row) - 165, NL.shout.snacked, '#ffcf4a', 1.4, 26);
+          this.say(v.x, rowY(v.row) - 135, `+${e.amount}`, '#7fd35b', 1, 22, 0.3);
+          break;
+        }
+        case 'propped': {
+          const v = this.units.get(e.id);
+          if (v) this.sayOnce(`propped${e.side}`, 5, v, 170, NL.shout.propped, '#ffd21f', 1.2, 24);
+          break;
+        }
+        case 'ceiled':
         case 'rushed':
         case 'sheltered': {
           // Rolled-up sleeves, or the storm barrier, beside the base for as long as it lasts.
@@ -1156,6 +1232,8 @@ export class BattleView {
     this.updatePeels(s);
     for (const h of this.hangovers) h.age += dt;
     this.hangovers = this.hangovers.filter((h) => h.age < h.life);
+    for (const c of this.cracks) c.age += dt;
+    this.cracks = this.cracks.filter((c) => c.age < c.life);
     this.updateSwarms(s, dt);
     this.updateSprites(dt);
     this.updateCoins(dt);
@@ -1300,6 +1378,9 @@ export class BattleView {
             dazed: false,
             icy: false,
             sticky: false,
+            clay: false,
+            stinking: false,
+            propped: false,
             facing: 1,
             dancing: false,
             partyUntil: 0,
@@ -1345,6 +1426,9 @@ export class BattleView {
         v.dazed = v.stunned && this.time < v.dazedUntil;
         v.icy = v.stunned && this.time < v.icyUntil;
         v.sticky = (u.stickyUntil ?? 0) > s.tick;
+        v.clay = (u.clayUntil ?? 0) > s.tick;
+        v.stinking = (u.stinkUntil ?? 0) > s.tick;
+        v.propped = (u.proppedUntil ?? 0) > s.tick;
         v.partying = v.stunned && this.time < v.partyUntil;
         v.blind = (u.blindUntil ?? 0) > s.tick;
         v.slowed = (u.slowUntil ?? 0) > s.tick;

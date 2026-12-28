@@ -1,6 +1,6 @@
 # Faction blueprint
 
-Eight new factions for Boermens Gevecht, written out far enough that drawing can start the day one is
+Nine new factions for Boermens Gevecht, written out far enough that drawing can start the day one is
 approved. The groundwork for more factions and the first of them, De Zuidas, are built; the other seven
 are a plan to pick from and to change. How to build one, step by step, is in
 [`new-faction.md`](new-faction.md).
@@ -15,8 +15,9 @@ are a plan to pick from and to change. How to build one, step by step, is in
 | [De Ambtenarij](#6-de-ambtenarij) | Forms in triplicate | Concept, waiting for approval |
 | [De Camping](#7-de-camping) | The Netherlands on holiday | Concept, waiting for approval |
 | [De Gasten](#8-de-gasten) | Three generations, from the factory floor to the wedding hall | **Built** |
+| [Grunnen](#9-grunnen) | Beets, eierballen and ground that will not keep still | **Built** |
 
-Parked for later, outside these eight: **the voetbalvader** and the amateur football club on a Saturday
+Parked for later, outside these nine: **the voetbalvader** and the amateur football club on a Saturday
 morning, as a faction of its own.
 
 Also parked: **De Dynastie**, the owner's idea of 23 November 2026 for the Chinese-Dutch community: three
@@ -182,6 +183,12 @@ cannot walk through it either. *Shelter* is a flag on the side's units, read whe
 blow, throw, shot, wave and drone does that share of its damage. The base is not covered, and a unit the
 Algoritme cancels is gone all the same.
 
+**Stench, ceiling and quake, as built** (28 December 2026, for Grunnen; that the quake hurts its own side and
+the name of the ceiling are the owner's, the rest is mine). *Stench* marks the enemy units on the lane, and for a while their damage is worked out at half. *Ceiling* is a flag on
+the side, read where throws, shots and drones land: they drop out of the air there, over its units and its base. *Quake* puts the same
+damage and the same second of standing still on every unit and rider of both sides, a crack in both bases
+that always leaves one hit point, and silences both sides' turrets. Super units feel none of it.
+
 New kinds the rest of this plan asks for (slow is built, for Carnaval, and block, for Rotterdam; De Camping can use the slow):
 
 | Kind | What it does | First used by |
@@ -191,7 +198,7 @@ New kinds the rest of this plan asks for (slow is built, for Carnaval, and block
 As with the existing specials, the super units of 2050 shrug all of these off. The schild does not: it
 can be cancelled, glued down, run over and bought like any other unit.
 
-The twenty-four specials at a glance:
+The twenty-seven specials at a glance:
 
 | Faction | 1975 | 2025 | 2050 |
 |---|---|---|---|
@@ -203,6 +210,7 @@ The twenty-four specials at a glance:
 | De Ambtenarij | Inspraakavond (lockout) | Het Overleg (stun) | De Doorverwijslus (slow) |
 | De Camping | Zwarte Zaterdag (slow) | Na tienen is het stil! (stun) | De Minidisco (buff) |
 | De Gasten | Eerst thee (heal) | De Toeterstoet (wave) | De Familie-app (summon) |
+| Grunnen | De Bietenlucht (stench) | Er gaat niets boven Groningen (ceiling) | De Beving (quake) |
 
 The kinds are a first assignment by theme. Which special gets which kind can still be shuffled when the
 balance is looked at; the names and the drawings stay.
@@ -1836,6 +1844,138 @@ name, the fatbike's rule, its line and the super unit's name. Five of the six qu
    fatbike kid: he now says something every time he leaves the gate, mostly that, and says it at whoever he
    rides through.
 
+### 9. Grunnen
+
+The owner, 28 December 2026: "Groningen needs to be added as a faction. e.g. Grunnen, Groningen something funny
+and relatable." Asked for by name: "er gaat niets boven groningen" as a special in current times, earthquakes
+("a thing in groningen and sort of a meme"), units with "very high HP and slow", an earthquake special that "does
+damage to your own units as well", bieten and eierballen, and a line "starting like farmers and such and end in
+like earthquake territory". Everything else here is mine. The word of someone who speaks
+Gronings goes above this page.
+
+| | |
+|---|---|
+| Code name | `groningen` (ids start with `gr.`) |
+| Home | Stad en Ommeland |
+| Money | gasbaten |
+| Colours | The red, white, blue and green of the province's flag |
+| Flag | A green cross on a white one, red and blue in the corners: the province's own flag, redrawn |
+| Names | Reint, Trientje, Klaas, Ellen, Annie, Stiena |
+| When it wins | "Grunnen wint! Kon minder." |
+| Super unit shrugs off a special with | "Kin mie niks verrek'n!" |
+
+**What makes them recognizable**
+
+- "Kon minder" (could be worse) is the highest praise there is; "Moi" says hello, "Nait soez'n" says don't whine,
+  "Kop 'r veur" wishes you luck and "Kin mie niks verrek'n" means they could not care less.
+- The slogan: "Er gaat niets boven Groningen", since 1989, and true on the map as well.
+- The eierbal: an egg in ragout, deep-fried, on the list of intangible heritage since 2017. The province gave
+  45,000 euro of subsidie for a machine that makes them, and when a snack bar in Amersfoort copied it, a member of
+  the provincial council said: "Die bal is van ons."
+- The beet campaign: autumn "begint pas echt, als de suikerfabriek gaat ruiken". Outsiders complain; "de geur
+  hoort bij de stad".
+- 't Peerd van Ome Loeks: a folk song about a horse that is dead, and its statue in front of the station.
+- d'Olle Grieze (the old grey one), the Martinitoren, finished in 1482.
+- 28 crossings where every cyclist gets green at once, from every side, since 1989. Nobody has settled who goes first.
+- Nine-year students.
+- The ground. It shakes, and then the forms come. People there make the jokes themselves: the Groninger Bodem
+  Beweging published a book of cartoons about it, "met een lach en een traan".
+
+**The running joke across the eras:** whatever happens, it "kon minder". The stamina never changes; only the thing
+to put up with does.
+
+**1975: bieten**
+
+| Slot | File | Name | What it is, and the joke | Rig |
+|---|---|---|---|---|
+| Light | `rooier_reint` | Rooier Reint | Overall, cap, a beet fork, and a bucket's worth of clay on each clog. **The first to hit him up close gets stuck in the clay** | humanoid |
+| Ranged | `bieten_trientje` | Bieten-Trientje | Headscarf, rubber boots, a crate of sugar beets on her hip | humanoid |
+| Her projectile | `shot_suikerbiet` | | A sugar beet, white and pointed, with its leaves on | static |
+| Heavy | `peerd` | 't Peerd van Ome Loeks | A heavy draught horse in front of a cart full of beets. The song says it is dead. **Beaten, it gets up once more** | vehicle |
+| Schild | `karton_klaas` | Karton-Klaas | A worker from the strawboard factory behind a stack of his own board | humanoid |
+| Turret | `turret_kovvie` | Kovvie mit kouk | Three relatives at a coffee table. They throw Groninger koek | static |
+| Its projectile | `shot_koek` | | A slab of spiced cake | static |
+| Special | `special_bietenlucht` | De Bietenlucht | A cloud that smells of the beet factory. See below | static |
+| Base | `base` | | The sugar factory: brick, a smoking chimney, a heap of beets | static |
+
+Special, **De Bietenlucht** (stench, a kind of its own): for seven seconds every enemy unit on the lane has a hand
+over its nose and does half its damage. Your own people smell home.
+
+**2025: Stad**
+
+| Slot | File | Name | What it is, and the joke | Rig |
+|---|---|---|---|---|
+| Light | `eeuwige_student` | De Eeuwige Student | Hoodie, bags under the eyes, a pan for a helmet. In his ninth year. **Nearly beaten, he first eats an eierbal, once** | humanoid |
+| Ranged | `eierbal_ellen` | Eierbal-Ellen | Runs the snack bar. Throws them straight out of the fryer | humanoid |
+| Her projectile | `shot_eierbal` | | An eierbal with a bite out of it, yolk showing | static |
+| Heavy | `vierkant_groen` | Vierkant Groen | Three cyclists who got green at the same time and have been one vehicle since, traffic light included | vehicle |
+| Schild | `automatiek_annie` | Automatiek-Annie | Pushes a wall of snack hatches in front of her | humanoid |
+| Turret | `turret_eierbalmachine` | De Eierbalmachine | The subsidised machine, its operator, and a gentleman from the province with a big cheque | static |
+| Its projectile | `shot_ei` | | A boiled egg: "ieder ei is verschillend" | static |
+| Special | `special_niets_boven` | Er gaat niets boven Groningen | A tower with a no-entry sign for whatever flies. See below | static |
+| Base | `base` | | A student house with a bike pile, over a snack bar | static |
+
+Special, **Er gaat niets boven Groningen** (ceiling, a kind of its own): meant literally. For eight seconds
+nothing that flies gets over your units or your base: throws, turret shots and drones drop out of the air. Blows
+up close land as always.
+
+**2050: the ground**
+
+| Slot | File | Name | What it is, and the joke | Rig |
+|---|---|---|---|---|
+| Light | `stut_stiena` | Stut-Stiena | Helmet, spring shoes, a prop as long as herself. **Puts it under the bigger unit next to her, which then takes half** | humanoid |
+| Ranged | `schade_expert` | De Schade-expert | Counts cracks with a magnifying glass and throws the file back at you | humanoid |
+| His projectile | `shot_dossier` | | A folder with a red cross on it | static |
+| Heavy | `stutboerderij` | De Versterkte Boerderij | A farmhouse that was on the list for reinforcement. It stands on springs now, and it drives | vehicle |
+| Turret | `turret_schadeloket` | Het Schadeloket | Two clerks and a seismograph. They throw rubber stamps | static |
+| Its projectile | `shot_stempel` | | A rubber stamp | static |
+| Special | `special_beving` | De Beving | The road splits open. See below | static |
+| Base | `base` | | A leaning house on springs, held up by beams, plasters over the cracks | static |
+| **Super unit** | `olle_grieze` | d'Olle Grieze | The Martinitoren got up. Over five hundred years old and in no hurry | free |
+
+Special, **De Beving** (quake, a kind of its own; the owner's idea): everyone on the lane takes 320 and stands
+still for a second, your own units as well. Turrets on both sides fall silent for three seconds, and both bases lose
+400, though never their last hit point. It pays when their crowd is bigger than yours. Super units do not feel it.
+
+**Lines**
+
+| Era | Walking out | Beaten |
+|---|---|---|
+| 1975 | "Moi!" · "Kop 'r veur!" · "Nait soez'n!" · "Kin mie niks verrek'n." | "Kon minder." · "Ben zat." · "Kovvie?" · "Dat begroot mie." |
+| 2025 | "Moi eem!" · "Die bal is van ons!" · "Eerst een eierbal." · "Alle fietsers groen!" | "Kon minder." · "Volgend jaar studeer ik af." · "Kin mie niks verrek'n." · "Moi." |
+| 2050 | "Kist mie eem helpen?" · "Voelde jij ook wat?" · "Nait soez'n!" · "Moi eem!" | "Kon minder." · "Ik dien een claim in." · "Nog een scheur erbij." · "Moi." |
+
+Against De Elf Steden: "Elf steden? Wij hebben genoeg aan Stad." The rivalry lines are mine.
+
+**Stay away from**
+
+- Anyone who lost a home, a farm or their sleep. The joke is on the ground, the forms and the calm, never on the
+  people waiting; no collapsing houses with people in them, no gas company, no ministers, no numbers of a real file.
+- Student clubs and their scandals.
+- Asylum centres, and "the angry white citizen".
+- The football club, the brands of spirits, cake and sausage, and song texts beyond the title of 't Peerd.
+- The buildings of living architects: the museum and the Forum. The Martinitoren is old enough.
+
+**Units that do something of their own** (rules in `src/sim/grunnen.ts`, numbers in `src/defs/balance.ts`):
+
+- **Rooier Reint** (light, 1975): the first to hit him up close is stuck in clay for two seconds: it can fight, not
+  walk (KLEI). It began as half pace for everyone who hit him, every time. That made a street full of Reints beat
+  heavies with throwers in every bot match, which is what the owner had just warned about.
+- **'t Peerd** (heavy, 1975): beaten, it gets up once with 30% of its hit points (PEERD).
+- **De Eeuwige Student** (light, 2025): below 40% he stops for half a second, eats an eierbal, and has 60% of his hit
+  points back. Once (EIERBAL).
+- **Stut-Stiena** (light, 2050): every four seconds she puts a prop under the nearest unit of yours that is not a
+  light one, within 150 pixels: for two and a half seconds it takes half of every hit (STUT). On her own she is an
+  ordinary light unit.
+
+**Temperament: oersterk, geen haast.** 30% more hit points and 30% slower, the most a twist may be; a 20% longer pause
+between blows, 25% for the light units.
+
+**In bot matches** (28 December 2026, both sides buying a mix, ten seeds and both seats, slightly different timing per
+match): 80% against Rotterdam and De Toeristen, 65% De Gasten, 55% the Achterhoek and Carnaval, 50% De Elf Steden, 30%
+Havermelkelite, 25% De Zuidas. Twenty matches a pair, so ten points either way mean nothing. Its light units alone beat
+heavies with throwers in 20% of matches.
+
 ## Suggested order
 
 A faction is built the way the two new eras were: three drawing jobs side by side, one per era, plus
@@ -1854,12 +1994,13 @@ battle, and one pull request per faction.
 7. **De Camping.**
 8. **De Ambtenarij.** Best after De Zuidas has shown how far apart the two office factions can be kept.
 9. ~~**De Friezen.** At the owner's choice (26 November 2026), as De Elf Steden.~~ Done.
+10. ~~**Grunnen.** The owner's own idea (28 December 2026): very strong, very slow, and an earthquake that hurts its own side too.~~ Done.
 
 Any other order works.
 
 ## Sources
 
-Each faction was researched online on 22 November 2026, and De Gasten on 23 November 2026. Dates,
+Each faction was researched online on 22 November 2026, De Gasten on 23 November 2026 and Grunnen on 28 December 2026. Dates,
 origins, names and spellings in this document were checked against the sources below. For De Gasten
 every joke was also traced to a source from inside the two communities; see its section. Everyday details, such as the bodywarmer, the
 bitterballen at the Friday drinks, socks in sandals or the guide's umbrella, are common knowledge and were
@@ -1956,3 +2097,13 @@ not looked up. The 2050 eras are extrapolations, mine and the researchers'.
 - Shoarma and the kapsalon: https://dbnl.org/tekst/_taa014198801_01/_taa014198801_01_0194.php , https://nl.wikipedia.org/wiki/Shoarma and https://nos.nl/l/2464018
 - First names: https://nos.nl/artikel/597208-mohamed-muhammed-muhamet and https://www.hartvannederland.nl/advies-en-tips/opvoeding/artikelen/populairste-babynamen-in-2024
 - Left out, and why: the 1976 drawing of a Turkish coffee house, https://haagshistorischmuseum.nl/en/collectie/masterpieces/turkish-coffee-house-hoefkade-the-hague/ ; the aunts' WhatsApp group, told in Germany, https://kubragumusay.com/2013/01/die-digitale-turkische-familie-whats-up/
+
+**Grunnen**
+
+- "Kon minder": https://www.meetingmagazine.nl/magazine/artikel/1363/26503/column-wouter-olland---groningen-conventions:-kon-minder
+- Phrases and spellings: https://www.igogroningen.nl/groningen/gronings-dialect/ and http://www.sillius.nl/groningana/groningsvoorbeginners.html (someone who speaks Gronings has the last word on them)
+- The eierbal machine, the subsidy and "ieder ei is verschillend": https://nos.nl/l/2510712
+- "Die bal is van ons": https://www.hartvannederland.nl/advies-en-tips/eten/artikelen/amersfoort-maakt-kopie-van-eierbal-groningse-politiek-boos-bal-is-van-ons
+- The smell of the beet campaign: https://noorderbreedte.nl/2009/09/30/neuzen-in-het-noorden-2/
+- How people there joke about the quakes themselves, and where it stops being funny: https://groninger-bodem-beweging.nl/nieuws/het-is-pluis-in-groningen/ , https://www.profiel.nl/product/het-is-pluis-in-groningen/ , https://groninger-bodem-beweging.nl/nieuws/remakers-animatie-stellen-zich-voor/ and https://www.rtvnoord.nl/nieuws/144880/
+- Known from the research but without a link kept: the slogan (1989), the crossings where all cyclists get green at once (since 1989, 28 of them), 't Peerd van Ome Loeks, and the Martinitoren as d'Olle Grieze

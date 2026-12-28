@@ -25,7 +25,7 @@ import {
   SLIP_FALL,
   SLIP_RISE,
   SPAWN_FADE,
-  type Band,
+  type Band, type Crack,
   type BattleView,
   type Blockade,
   type Ghost,
@@ -178,7 +178,8 @@ export class Renderer {
     // The band stands on the verge behind the road, so everyone walks past in front of it.
     for (const b of view.bands) if (b.mode !== 'dock') this.drawBand(b, view.time);
 
-    // Banana peels lie on the road, under everyone's feet.
+    // The road splits open under everyone's feet, and banana peels lie on it.
+    for (const c of view.cracks) this.drawCrack(c, view.time);
     for (const p of view.peels) this.drawPeel(p.rig, p.x, p.row, p.side, view.time);
 
     // Far rows first, so nearer units overlap them.
@@ -558,9 +559,9 @@ export class Renderer {
       ctx.fill();
       ctx.stroke();
     }
-    if (v.sticky) {
-      // Sugar and syrup under its feet.
-      ctx.fillStyle = 'rgba(201,138,69,0.6)';
+    if (v.sticky || v.clay) {
+      // Sugar and syrup under its feet, or half a field of clay.
+      ctx.fillStyle = v.clay ? 'rgba(96,74,56,0.85)' : 'rgba(201,138,69,0.6)';
       ctx.beginPath();
       ctx.ellipse(x, ground + 4, Math.max(22, len * scale * 0.45), 7, 0, 0, Math.PI * 2);
       ctx.fill();
@@ -589,6 +590,7 @@ export class Renderer {
     if (v.shy || v.rank > 0) this.drawSign(x, y - (BUILD[v.def.role].bar + 6) * scale, v.shy ? '✂' : '★'.repeat(v.rank), v.shy ? '#ff7ab0' : '#ffd21f');
     if (v.dazed && flight >= 1) this.drawDazeStars(slipped ? x - facing * 40 * scale : x, ground - (slipped ? 40 : 92) * scale, time + v.id);
     if (v.sticky) this.drawSugar(x, y - 70 * scale, time + v.id);
+    if (v.propped) this.drawProp(x, ground, len * scale, scale);
     if (v.blind) this.drawConfetti(x + facing * 8 * scale, y - (BUILD[v.def.role].bar - 28) * scale, time + v.id);
 
     if (v.hp < v.def.hp) {
@@ -774,7 +776,7 @@ export class Renderer {
   private drawHangover(h: Hangover, view: BattleView, time: number): void {
     const rig = this.rigs.get(h.rig);
     if (!rig) return;
-    const sick = [...view.units.values()].filter((v) => v.side === h.side && v.slowed);
+    const sick = [...view.units.values()].filter((v) => v.side === h.side && (v.slowed || v.stinking));
     if (sick.length === 0) return;
     let lo = Infinity;
     let hi = -Infinity;
@@ -793,6 +795,43 @@ export class Renderer {
       this.drawLoose(rig, x + Math.sin(time * 0.8 + i * 2) * 8, rowY(1) + KATER_Y + Math.sin(time * 1.1 + i) * 5, dirOf(other(h.side)), 1, idle, u);
     }
     ctx.globalAlpha = 1;
+  }
+
+  /** De Beving: a crack that opens in a jolt, stays a while and closes again. */
+  private drawCrack(c: Crack, time: number): void {
+    const rig = this.rigs.get(c.rig);
+    if (!rig || c.age < 0) return;
+    const { ctx } = this.stage;
+    const open = Math.min(1, c.age / 0.12, (c.life - c.age) / 0.6);
+    const idle = CLIPS[rig.id]?.idle;
+    ctx.globalAlpha = Math.max(0, open);
+    this.drawLoose(rig, c.x, rowY(c.row) + 6, dirOf(c.side), rowScale(c.row) * (0.7 + 0.3 * open), idle, idle ? (time / (idle.seconds ?? 2)) % 1 : 0);
+    ctx.globalAlpha = 1;
+  }
+
+  /** Stut-Stiena's props: two striped beams that lean against the unit from either side. */
+  private drawProp(x: number, ground: number, len: number, scale: number): void {
+    const { ctx } = this.stage;
+    const half = Math.max(30, len * 0.5);
+    ctx.lineCap = 'butt';
+    for (const side of [-1, 1]) {
+      const from = { x: x + side * (half + 22 * scale), y: ground + 5 };
+      const to = { x: x + side * half * 0.45, y: ground - 74 * scale };
+      ctx.setLineDash([]);
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 11 * scale;
+      ctx.beginPath();
+      ctx.moveTo(from.x, from.y);
+      ctx.lineTo(to.x, to.y);
+      ctx.stroke();
+      ctx.strokeStyle = '#ffd21f';
+      ctx.lineWidth = 7 * scale;
+      ctx.stroke();
+      ctx.strokeStyle = INK;
+      ctx.setLineDash([7, 11]);
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
   }
 
   /** A few grains of sugar glinting on a unit that was hit by a sûkerbôle. */

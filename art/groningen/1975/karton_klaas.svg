@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-54 -142 104 148" data-rig="humanoid">
+  <title>Karton-Klaas: een stofjas, een potlood achter zijn oor en een steekwagen vol strokarton</title>
+  <style>
+    .o { stroke: #2b1b16; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+    .t { stroke: #2b1b16; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+    .n { stroke: none; }
+  </style>
+
+  <g id="hips" transform="translate(-20 -38)"/>
+
+  <g id="arm_back" data-parent="torso" transform="translate(-26 -72)">
+    <path class="o" fill="#7d6a4c" d="M-6 -3 Q-6 8 0 14 L20 10 L18 2 L6 0 Q5 -4 -6 -3 Z"/>
+    <circle class="o" fill="#c98b63" cx="22" cy="6" r="5"/>
+  </g>
+
+  <g id="leg_back" data-parent="hips" transform="translate(-25 -38)">
+    <path class="o" fill="#4c4f57" d="M-7.5 -3 L7.5 -3 L6.5 30 L-6.5 30 Z"/>
+    <path class="o" fill="#33261d" d="M-8 38 L-8 31 Q-8 28.6 -4 28.6 L5 28.6 Q9 29 9.4 31.4 Q15 32.4 16 35 L16 38 Z"/>
+  </g>
+  <g id="leg_front" data-parent="hips" transform="translate(-15 -38)">
+    <path class="o" fill="#5d616b" d="M-7.5 -3 L7.5 -3 L6.5 30 L-6.5 30 Z"/>
+    <path class="o" fill="#443326" d="M-8 38 L-8 31 Q-8 28.6 -4 28.6 L5 28.6 Q9 29 9.4 31.4 Q15 32.4 16 35 L16 38 Z"/>
+  </g>
+
+  <!-- The dust coat of the strawboard factory. -->
+  <g id="torso" data-parent="hips" transform="translate(-20 -40)">
+    <path class="o" fill="#a08a63" d="M-17 20 Q-20 -10 -16 -30 Q-12 -37 0 -37 Q12 -37 16 -30 Q19 -10 17 20 Z"/>
+    <path class="n" fill="#b7a27b" d="M-13 -28 Q-9 -34 -2 -34 Q-9 -28 -10 14 L-14.4 14 Q-16 -10 -13 -28 Z"/>
+    <path class="o" fill="#e8e2d0" d="M-1 -37 L8 -37 L6 -24 L3 -20 Z"/>
+    <path class="t" style="stroke:#7d6a4c" d="M4 -20 L4 19"/>
+    <path class="t" style="stroke:#7d6a4c" d="M-10 -14 L-1 -14 L-1 -4 L-10 -4 Z"/>
+    <path class="o" style="stroke-width:1.4" fill="#d63a2f" d="M-7 -14 L-7 -20 L-4.8 -20 L-4.8 -14 Z"/>
+    <circle class="n" fill="#5d4d36" cx="7" cy="-12" r="1.5"/>
+    <circle class="n" fill="#5d4d36" cx="7" cy="-2" r="1.5"/>
+    <circle class="n" fill="#5d4d36" cx="7" cy="8" r="1.5"/>
+  </g>
+
+  <g id="head" data-parent="torso" transform="translate(-19 -76)">
+    <rect class="o" fill="#bd7f58" x="-5" y="-6" width="10" height="9" rx="2"/>
+    <ellipse class="o" fill="#dba07a" cx="2" cy="-21" rx="17.5" ry="17"/>
+    <ellipse class="o" fill="#dba07a" cx="-9" cy="-18" rx="3.4" ry="4.8"/>
+    <!-- white hair, and a pencil behind his ear -->
+    <path class="o" fill="#e4e0d8" d="M-15 -19 Q-20 -36 -8 -36 L0 -33 Q-8 -28 -9 -22 Q-12 -24 -13 -18 Z"/>
+    <path class="o" style="stroke-width:1.6" fill="#f0b429" d="M-15 -27 L6 -23.6 L6 -20.8 L-15.4 -24 Z"/>
+    <path class="n" fill="#2b1b16" d="M6 -23.6 L9.4 -21.6 L6 -20.8 Z"/>
+    <!-- the beret-flat cap of straw colour -->
+    <path class="o" fill="#6b6f7a" d="M-15 -31 Q-16 -42 3 -42.6 Q17 -42 18.6 -32 L25 -29 Q25.6 -26 22 -26 Q6 -32 -15 -31 Z"/>
+    <path class="n" fill="#858a96" d="M-10 -35.6 Q-4 -40 8 -39.4 Q-2 -38 -8 -33.6 Z"/>
+    <circle class="n" fill="#2b1b16" cx="10.4" cy="-20.4" r="1.8"/>
+    <circle class="n" fill="#2b1b16" cx="18" cy="-20.4" r="1.6"/>
+    <path class="t" style="stroke-width:2" d="M7 -25 L13.4 -25 M16 -25 L20 -25"/>
+    <path class="o" fill="#dba07a" d="M19 -19 Q26 -15.4 19.6 -12"/>
+    <!-- a grey moustache with nothing to add -->
+    <path class="o" style="stroke-width:1.8" fill="#e4e0d8" d="M6 -10 Q12 -14.6 20 -10.6 Q19 -6 13 -7.6 Q8 -5.6 6 -10 Z"/>
+  </g>
+
+  <!-- The hand truck with his whole stock on it: this is the shield. Joint at the axle. -->
+  <g id="stack" data-parent="hips" transform="translate(16 -8)">
+    <g transform="translate(-16 8)">
+      <path class="t" style="stroke-width:6.4" d="M-3 -78 L-1 -6 L30 -6"/>
+      <path fill="none" stroke="#c8323c" stroke-width="3" stroke-linecap="round" d="M-3 -78 L-1 -6 L30 -6"/>
+      <rect class="o" fill="#c79a56" x="0" y="-40" width="44" height="31" rx="1.5"/>
+      <path class="n" fill="#dcb574" d="M2 -38 L42 -38 L42 -34.5 L2 -34.5 Z"/>
+      <path class="n" fill="#a87c3e" d="M19.0 -38.6 L25.0 -38.6 L25.0 -10.4 L19.0 -10.4 Z"/><rect class="o" fill="#d3a863" x="2" y="-72" width="41" height="32" rx="1.5"/>
+      <path class="n" fill="#e6c281" d="M4 -70 L41 -70 L41 -66.5 L4 -66.5 Z"/>
+      <path class="n" fill="#b0864a" d="M19.5 -70.6 L25.5 -70.6 L25.5 -41.4 L19.5 -41.4 Z"/><rect class="o" fill="#c79a56" x="0" y="-103" width="43" height="31" rx="1.5"/>
+      <path class="n" fill="#dcb574" d="M2 -101 L41 -101 L41 -97.5 L2 -97.5 Z"/>
+      <path class="n" fill="#a87c3e" d="M18.5 -101.6 L24.5 -101.6 L24.5 -73.4 L18.5 -73.4 Z"/><rect class="o" fill="#d3a863" x="4" y="-132" width="37" height="29" rx="1.5"/>
+      <path class="n" fill="#e6c281" d="M6 -130 L39 -130 L39 -126.5 L6 -126.5 Z"/>
+      <path class="n" fill="#b0864a" d="M19.5 -130.6 L25.5 -130.6 L25.5 -104.4 L19.5 -104.4 Z"/>
+      <!-- a sheaf of straw stencilled on: that is what it is made of -->
+      <path class="t" style="stroke:#7a5524;stroke-width:1.6" d="M10 -80 Q9 -88 5 -92 M12 -80 L12 -94 M14 -80 Q15 -88 19 -92 M8 -84 L16 -84"/>
+      <path class="t" style="stroke:#7a5524;stroke-width:1.6" d="M31 -18 L31 -30 M27.6 -26.6 L31 -30.4 L34.4 -26.6 M37 -18 L37 -30 M33.6 -26.6 L37 -30.4 L40.4 -26.6"/>
+      <!-- twice round with rope -->
+      <path class="t" style="stroke-width:3.6" d="M0 -56 L44 -56 M1 -112 L43 -112"/>
+      <path fill="none" stroke="#e8dcc0" stroke-width="1.8" d="M0 -56 L44 -56 M1 -112 L43 -112"/>
+      <!-- a corner that has already had it -->
+      <path class="o" style="stroke-width:1.8" fill="#e6c281" d="M43 -72 L35 -72 L40 -65 Z"/>
+      <circle class="o" fill="#3a3a3a" cx="4" cy="-7" r="7"/>
+      <circle class="n" fill="#c9ced2" cx="4" cy="-7" r="2.6"/>
+    </g>
+  </g>
+
+  <!-- One box, upside down over his head: only on the way home. Joint at the top of his head. -->
+  <g id="hat" data-parent="head" transform="translate(-17 -112)">
+    <g transform="rotate(-6)">
+      <path class="o" fill="#d3a863" d="M-22 -10 L22 -10 L24 14 L-24 14 Z"/>
+      <path class="n" fill="#b0864a" d="M-3 -9 L3 -9 L3.4 13 L-3.4 13 Z"/>
+      <path class="o" style="stroke-width:2" fill="#e6c281" d="M-24 14 L-30 20 L-24 21 Z M24 14 L30 20 L24 21 Z"/>
+    </g>
+  </g>
+
+  <!-- The near arm, on the handle. -->
+  <g id="arm_front" data-parent="torso" transform="translate(-10 -72)">
+    <path class="o" fill="#a08a63" d="M-6 -4 Q-8 7 -3 12 L10 9 L9 1 Q4 -5 -6 -4 Z"/>
+    <path class="n" fill="#b7a27b" d="M-3 -1 Q2 -2 6 3 L2 5 Q-2 3 -3 -1 Z"/>
+    <circle class="o" fill="#dba07a" cx="11" cy="4" r="5.6"/>
+  </g>
+</svg>

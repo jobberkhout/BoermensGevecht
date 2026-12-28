@@ -124,7 +124,7 @@ After this step the game knows the faction and the tests tell you everything tha
      one. Never extra hit points or damage: a crowd of light units must keep losing to heavies with throwers.
      Reuse one that exists (rules in `src/sim/lights.ts`, numbers in `src/defs/balance.ts`): as a perk `squat`,
      `respawn`, `giant`, `mud`, `promote`, `hold`, `haircut`, `crowd`, `timeslot`, `shoulder`, `vault`, `charge`,
-     `returns`, `peel`, `tempo`; or in the era's sheet `lightLeaves: 'burnout' | 'luggage' | 'relief'` (something
+     `returns`, `peel`, `tempo`, `clay`, `snack`, `prop`; or in the era's sheet `lightLeaves: 'burnout' | 'luggage' | 'relief'` (something
      happens when it falls) and `lightTosses` (it throws something at the nearest thrower; one more drawing and a
      `toss` clip). A new one goes there as well, with a test, and with its shout in `NL.shout`.
    - `perks` gives single units a rule of their own on top of their role, per slot (`light`, `ranged`,
@@ -150,6 +150,10 @@ After this step the game knows the faction and the tests tell you everything tha
      money every second it is on the lane), `lift` (HIJS, De Kraan: now and then lifts the front enemy and
      drops it on the one behind) and `immune: true` (De Poetsrobot: an ordinary unit that shrugs specials
      off; `tests/temper.test.ts` names it, so a new one must be added there).
+     Grunnen added three more, with their rules in `src/sim/grunnen.ts` (`src/defs/groningen.ts` shows them):
+     `clay` (KLEI, Rooier Reint: the first to hit it up close cannot walk for a while), `snack` (EIERBAL, De Eeuwige
+     Student: nearly beaten, it eats and has part of its hit points back, once) and `prop` (STUT, Stut-Stiena: the
+     bigger unit next to it takes part of every hit for a while). `respawn` works on a heavy too ('t Peerd).
    - `TEMPER`, at the top of the sheet and passed to every `makeEra` call: the faction's temperament. Per
      role (`light`, `ranged`, `heavy`, `shield`) it gives percentages of the shared numbers: `cost`,
      `buildTicks`, `hp`, `speed`, `dmg`, `recover` (the pause between two blows) and, for the ranged unit
@@ -216,6 +220,9 @@ Every era has its own special, and the three must be of different kinds. These k
 | `rush` | For a few seconds everything you train is ready at once | Like a `buff`: a `static` scene with an `idle` clip, about 232 wide and 154 tall, beside your own base for as long as it lasts. Example: `rotterdam/1975/special_mouwen` |
 | `block` | Something lands on the enemy's foremost unit: their units under it are hurt, both front lines are pushed out from under it, and nobody walks past it for a few seconds | A `static` drawing with an `idle` clip, (0,0) at the middle of its bottom edge, about as wide as the special's `width` (200). It falls out of the sky onto the lane at full size, drawn over the units, and stays until it is lifted. Example: `rotterdam/2025/special_container` |
 | `shelter` | For a few seconds your units take only part of every hit; your base is not covered | Like a `buff`: a `static` scene with an `idle` clip, about 232 wide and 154 tall, beside your own base for as long as it lasts. Example: `rotterdam/2050/special_kering` |
+| `stench` | Enemy units do `dmgPercent` of their damage for a few seconds | A `static` cloud with an `idle` clip like the one of a `slow`, hovering over up to three of them for as long as it lasts. Example: `groningen/1975/special_bietenlucht` |
+| `ceiling` | For a few seconds every throw, turret shot and drone aimed at your units or your base drops out of the air; blows up close land | Like a `buff`: a `static` scene with an `idle` clip, about 232 wide and 154 tall, beside your own base for as long as it lasts. Example: `groningen/2025/special_niets_boven` |
+| `quake` | Everyone on the lane takes `dmg` and stands still for `ticks`, your own side too; both bases take `baseDmg` but never fall by it; the turrets of both sides are silent for `quietTicks` | A `static` crack in the road with an `idle` clip, about 190 wide and 100 tall, (0,0) its middle on the road. Seven of them open along the lane, one after another. Example: `groningen/2050/special_beving` |
 
 Whatever the kind, the drawing in its rest pose is also the picture on the special button and on the
 title card, about 50 pixels wide. It has to read at that size.
@@ -237,7 +244,7 @@ is looked at once all factions are in, and that is the owner's decision.
 
 `docs/factions.md` plans one more kind: lockout (slow came with Carnaval, block with Rotterdam). If your faction needs one, you
 build the kind. `convert`, `divert`, `summon` and `hike` were added that way, and later `revive`, `siesta`, `conga`,
-`blind`, `slow`, `rush`, `block` and `shelter`; search the code for `convert` and `converted`, `divert` and `diverted`,
+`blind`, `slow`, `rush`, `block`, `shelter`, `stench`, `ceiling` and `quake`; search the code for `convert` and `converted`, `divert` and `diverted`,
 `summon` and `summoned`, `hike` and `hiked`, or `slow` and `slowed`, and you have a complete example of each. The places, in order:
 
 1. `src/defs/types.ts`: a new member of the `SpecialDef` union, with the fields it needs.
