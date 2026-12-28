@@ -1,0 +1,24 @@
+Boermens Gevecht
+Copyright (c) 2026 Job Berkhout. All rights reserved.
+
+This repository and everything in it, including the source code, the drawings,
+the animations, the sounds, the texts, the characters and the design of the
+game, belongs to Job Berkhout.
+
+You may play a copy of the game that you received from Job Berkhout, for
+yourself and with others, free of charge and not for profit.
+
+Anything else needs written permission from Job Berkhout beforehand. That
+includes copying, changing, publishing, distributing, selling or sublicensing
+the game or any part of it, putting it in an app store or on a website, and
+using its code, drawings or characters in another work.
+
+Existing flags redrawn for the game, such as those of the regions and cities, are
+not claimed; only these drawings of them are. The README lists where they come
+from.
+
+Tools and libraries by others that are used to build or test the game (see
+package.json) stay under their own licences.
+
+THE GAME IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. TO THE EXTENT THE
+LAW ALLOWS, THE AUTHOR IS NOT LIABLE FOR ANY DAMAGE ARISING FROM ITS USE.

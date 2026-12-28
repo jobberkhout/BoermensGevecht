@@ -357,3 +357,8 @@ Adding `?test=1` to the game's address stops the clock; `window.__game` then ste
 - The flag of Carnaval is made up: red, yellow and green bands with a sousaphone on a blue badge.
 - The flag of Rotterdam is the city's own flag since 1949, green, white and green, redrawn.
 - Everything else is original to this project.
+
+## Ownership
+
+Copyright © 2026 Job Berkhout. All rights reserved. This is not open source: you may play a copy you were
+given, and anything else needs permission first. The full text is in [`LICENSE`](LICENSE).
