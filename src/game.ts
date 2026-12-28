@@ -256,10 +256,11 @@ export class Game {
 
   press(side: Side, action: Action): void {
     if (this.phase === 'title') {
-      // On the title card two of each player's keys step through the factions.
+      // On the title card two of each player's keys step through the factions, and the modernize key through the eras.
       if (action === 'turret') this.pick(side, -1);
       else if (action === 'subsidy') this.pick(side, 1);
       else if (action === 'special') this.toggleComputer(side);
+      else if (action === 'eraUp') this.screens.turnLeaf(side);
       return;
     }
     if (this.phase !== 'playing' || this.paused) return;
@@ -361,6 +362,7 @@ export class Game {
         this.sound.eraUp();
         break;
       case 'special':
+        this.hud.explain(e.side, e.id, this.state.tick);
         // Each kind of trick has its own sound.
         switch (specialDef(e.id).kind) {
           case 'wave':
@@ -439,7 +441,26 @@ export class Game {
       case 'vaulted':
       case 'returned':
       case 'lifted':
+      case 'dodged':
         this.sound.whoosh();
+        break;
+      case 'mudslung':
+      case 'held':
+        this.sound.slip();
+        break;
+      case 'respawned':
+      case 'booked':
+        this.sound.zap();
+        break;
+      case 'promoted':
+        this.sound.built();
+        break;
+      case 'squatted':
+        this.sound.key();
+        break;
+      case 'farewell':
+        if ((unitDef(e.def).farewell?.dmg ?? 0) > 0) this.sound.boom();
+        else this.sound.shutter();
         break;
       case 'sparked':
         this.sound.sparks();

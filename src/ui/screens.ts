@@ -1,3 +1,4 @@
+import { ERA_KEYS } from '../defs/balance.ts';
 import { FACTIONS, eraOf } from '../defs/index.ts';
 import type { FactionId } from '../defs/types.ts';
 import type { Side } from '../sim/types.ts';
@@ -14,13 +15,23 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, className = '', text 
   return node;
 }
 
-function keyRow(grid: HTMLElement, key: string, rig: string, name: string, blurb: string, flip = true): void {
-  // Drawings with lettering in them are shown as drawn; mirroring would turn NEE into EEN.
-  const picture = el('i', flip ? 'pic flip' : 'pic');
-  setPicture(picture, rig, '');
-  const text = el('div');
-  text.append(el('b', '', name), document.createTextNode(' '), el('span', '', blurb));
-  grid.append(el('kbd', '', key), picture, text);
+/** One line of the list on the title card: a key, a picture, and what it is and does. */
+interface Entry {
+  key: string;
+  rig: string;
+  name: string;
+  /** What kind of thing it is, and what it costs. */
+  tag: string;
+  blurb: string;
+  /** Drawings with lettering in them are shown as drawn; mirroring would turn NEE into EEN. */
+  flip: boolean;
+}
+
+function describe(entry: Entry): Node[] {
+  const out: Node[] = [el('b', '', entry.name), document.createTextNode(' ')];
+  if (entry.tag) out.push(el('em', 'tag', entry.tag), document.createTextNode(' '));
+  out.push(el('span', '', entry.blurb));
+  return out;
 }
 
 export interface ScreenHandlers {
@@ -42,6 +53,11 @@ export class Screens {
   private overHead: HTMLElement;
   private overSub: HTMLElement;
   private readonly handlers: ScreenHandlers;
+  private picks: readonly [FactionId, FactionId] | null = null;
+  private computer: readonly [boolean, boolean] = [false, false];
+  /** Which era each half of the title card shows, and which of its pictures is explained on a phone. */
+  private leaf: [number, number] = [0, 0];
+  private chosen: [number, number] = [0, 0];
 
   /** On a phone or tablet the cards speak of tapping, not of keys. */
   constructor(root: HTMLElement, handlers: ScreenHandlers, touch = false) {
@@ -59,7 +75,8 @@ export class Screens {
       el('h1', '', NL.title),
       el('h2', '', NL.tagline),
       this.versus,
-      el('p', '', touch ? `${NL.start.goal} ${NL.start.eras}` : `${NL.start.goal} ${NL.start.eras} ${NL.start.pause}.`),
+      el('p', 'roles', NL.start.roles),
+      el('p', '', touch ? NL.start.goal : `${NL.start.goal} ${NL.start.pause}.`),
       el('p', 'alone', say?.alone ?? NL.start.alone),
       go,
     );
@@ -94,13 +111,35 @@ export class Screens {
     root.append(this.title, this.pause, this.over);
   }
 
-  /** Shows which faction each player has picked, who plays it, and what its first era fields. */
+  /** Shows which faction each player has picked, who plays it, and what it fields in the era that half shows. */
   setFactions(picks: readonly [FactionId, FactionId], computer: readonly [boolean, boolean] = [false, false]): void {
+    this.picks = picks;
+    this.computer = computer;
     this.versus.replaceChildren(this.sideCard(0, picks[0], computer[0]), el('div', 'vs', 'VS'), this.sideCard(1, picks[1], computer[1]));
   }
 
+  /** Shows era `era` of whatever this side picked, or the next one, round and round. */
+  turnLeaf(side: Side, era = (this.leaf[side] + 1) % ERA_KEYS.length): void {
+    this.leaf[side] = era;
+    if (this.picks) this.setFactions(this.picks, this.computer);
+  }
+
+  /** Everything this side can buy or use in the era it shows, in the order of its keys. */
+  private entries(side: Side, faction: FactionId): Entry[] {
+    const era = eraOf(faction, this.leaf[side]);
+    const label = KEY_LABEL[side];
+    const role = NL.start.role;
+    const out = era.units.map((unit, slot): Entry => ({
+      key: label[`buy${slot}` as Action], rig: unit.rig, name: nameOf(unit.id), tag: `${role[unit.role]} ${unit.cost}`, blurb: NL.blurbs[unit.id] ?? '', flip: true,
+    }));
+    out.push(
+      { key: label.turret, rig: era.turret.rig, name: nameOf(era.turret.id), tag: `${role.turret} ${era.turret.cost}`, blurb: NL.blurbs[era.turret.id] ?? '', flip: false },
+      { key: label.special, rig: era.special.rig ?? '', name: nameOf(era.special.id), tag: role.special, blurb: NL.blurbs[era.special.id] ?? '', flip: true },
+    );
+    return out;
+  }
+
   private sideCard(side: Side, faction: FactionId, computer: boolean): HTMLElement {
-    const era = eraOf(faction, 0);
     const label = KEY_LABEL[side];
     const box = el('div', side === 0 ? 'side' : 'side right');
     box.dataset.faction = faction;
@@ -137,17 +176,46 @@ export class Screens {
     player.append(el('kbd', '', label.special), el('span', '', computer ? NL.start.computer : NL.start.human));
     player.addEventListener('click', () => this.handlers.toggle(side));
 
-    const keys = el('div', 'keys');
-    era.units.forEach((unit, slot) => {
-      keyRow(keys, label[`buy${slot}` as Action], unit.rig, nameOf(unit.id), NL.blurbs[unit.id] ?? '');
+    // The eras to leaf through, on tabs. The modernize key goes to the next one, as it does in a match.
+    const tabs = el('div', 'eras');
+    tabs.append(el('kbd', '', label.eraUp));
+    ERA_KEYS.forEach((key, i) => {
+      const tab = el('button', i === this.leaf[side] ? 'era on' : 'era', NL.era[key]);
+      tab.type = 'button';
+      tab.title = NL.start.leaf;
+      tab.setAttribute('aria-pressed', String(i === this.leaf[side]));
+      tab.addEventListener('click', () => this.turnLeaf(side, i));
+      tabs.append(tab);
     });
-    keyRow(keys, label.turret, era.turret.rig, nameOf(era.turret.id), NL.blurbs[era.turret.id] ?? '', false);
-    keyRow(keys, label.special, era.special.rig ?? '', nameOf(era.special.id), NL.blurbs[era.special.id] ?? '');
-    // What the last two keys do is the same in every era; the picture shows what is to come.
-    const future = FACTIONS[faction].eras.at(-1)!;
-    keyRow(keys, label.subsidy, '', NL.start.subsidy.name, NL.start.subsidy.blurb);
-    keyRow(keys, label.eraUp, future.units.at(-1)!.rig, NL.start.eraUp.name, NL.start.eraUp.blurb);
-    box.append(head, player, keys);
+    const bar = el('div', 'bar');
+    bar.append(player, tabs);
+
+    const entries = this.entries(side, faction);
+    // On a phone there is only room for the pictures: a tap on one says what it is and does, underneath.
+    const about = el('div', 'about');
+    const keys = el('div', 'keys');
+    const chosen = Math.min(this.chosen[side], entries.length - 1);
+    about.append(...describe(entries[chosen]!));
+    const pictures = entries.map((entry, i) => {
+      const picture = el('i', `pic${entry.flip ? ' flip' : ''}${i === chosen ? ' chosen' : ''}`);
+      setPicture(picture, entry.rig, '');
+      picture.addEventListener('click', () => {
+        this.chosen[side] = i;
+        pictures.forEach((p, k) => p.classList.toggle('chosen', k === i));
+        about.replaceChildren(...describe(entry));
+      });
+      const text = el('div');
+      text.append(...describe(entry));
+      keys.append(el('kbd', '', entry.key), picture, text);
+      return picture;
+    });
+    // What the subsidie key does is the same in every era, and so is modernizing: one line each, without a picture.
+    for (const [key, words] of [[label.subsidy, NL.start.subsidy], [label.eraUp, NL.start.eraUp]] as const) {
+      const text = el('div', 'wide');
+      text.append(el('b', '', words.name), document.createTextNode(' '), el('span', '', words.blurb));
+      keys.append(el('kbd', '', key), text);
+    }
+    box.append(head, bar, keys, about);
     return box;
   }
 

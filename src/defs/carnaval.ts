@@ -1,4 +1,4 @@
-import { DRUM, KEYS, PARTY, PEEL, SPECIAL, type Temper } from './balance.ts';
+import { CROWD, DRUM, KEYS, PARTY, PEEL, SPECIAL, TIMESLOT, type Temper } from './balance.ts';
 import { makeEra } from './make.ts';
 import type { FactionDef } from './types.ts';
 
@@ -54,7 +54,7 @@ export const carnaval: FactionDef = {
       turret: 'turret_pronkzitting',
       turretShot: { rig: 'shot_bierviltje', arc: 30, spin: 3, splash: '#e8c58a' },
       special: { kind: 'conga', rig: 'special_polonaise', speed: SPECIAL.polonaise.speed, ticks: SPECIAL.polonaise.ticks },
-      perks: { shield: { drum: { ...DRUM } } },
+      perks: { light: { crowd: { ...CROWD } }, shield: { drum: { ...DRUM } } },
     }, TEMPER),
     // The party tent on the market square: wristbands, fences, and a banana from above the rivers.
     makeEra('cv', 'carnaval', {
@@ -85,7 +85,7 @@ export const carnaval: FactionDef = {
       turret: 'turret_laatste_raad',
       turretShot: { rig: 'shot_medaille', arc: 60, spin: 2, splash: '#ffd21f' },
       special: { kind: 'slow', ticks: SPECIAL.kater.ticks, speedPercent: SPECIAL.kater.speedPercent, rig: 'special_kater' },
-      perks: { shield: { keys: { rig: 'stadssleutel', ticks: KEYS.ticks, rest: KEYS.rest }, turretPercent: KEYS.turretPercent } },
+      perks: { light: { timeslot: { ...TIMESLOT } }, shield: { keys: { rig: 'stadssleutel', ticks: KEYS.ticks, rest: KEYS.rest }, turretPercent: KEYS.turretPercent } },
     }, TEMPER),
   ],
 };

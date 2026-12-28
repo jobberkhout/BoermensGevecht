@@ -62,6 +62,20 @@ export const SIDESTEP = px(40);
  * enemy base before they open fire, so the ranks behind them come into range too.
  */
 export const SIEGE_REACH = px(44);
+/**
+ * How long a blow that has landed plays on before the unit may leave, when nobody is left within its
+ * reach. The rest of its pause runs on while it walks, so it never hits sooner for it.
+ *
+ * The owner, 28 December 2026: "attempting to hit and an enemy dies waste the hit animation. This
+ * should be smoother. E.g. a next target (or base) is picked on a failed hit target by all units".
+ * So a swing whose target is gone goes to the next one in reach, or is kept, wound up, until there is
+ * one (decide() in sim/step.ts); and a blow struck at the enemy's gate lands on the base as well as on
+ * whoever stands in front of it. Until then a super unit at the gate, with one light unit walking
+ * out every five seconds, took 100 seconds over a base it otherwise had down in 40.
+ */
+export const FOLLOW_THROUGH = sec(0.13);
+/** What is left of the wind-up of a swing that was kept because its target was gone, once there is a next one. */
+export const KEPT_SWING = sec(0.13);
 /** How far past its range a shot keeps flying before it fizzles. */
 export const SHOT_SLACK = px(40);
 
@@ -213,6 +227,8 @@ export interface RoleStats {
   turretPercent?: number;
   /** Enemy turrets that can reach it fire at it, wherever it stands, instead of at the foremost unit. */
   drawsFire?: boolean;
+  /** The chance that a blow up close misses it, in percent. Left out: none. Throws and turrets always hit. */
+  dodge?: number;
 }
 
 export interface TurretStats {
@@ -249,6 +265,10 @@ const FIRST = {
     dmg: 18,
     windup: sec(0.3),
     recover: sec(0.4),
+    // The owner, 28 December 2026: the light unit "is almost useless in all cases", so "a flat dodge
+    // chance (e.g. 25%)" on "melee attacks (making ranged attacks still counter them)". A unit that is
+    // stunned or dazed does not dodge.
+    dodge: 25,
   },
   ranged: {
     cost: 80,
@@ -661,6 +681,68 @@ export const PARTY = { every: sec(5), ticks: sec(1.5), reach: px(180) } as const
  */
 export const KEYS = { ticks: sec(12), rest: sec(8), turretPercent: 100 } as const;
 
+// Light units, 28 December 2026. The owner: "the Q units all should have an extra funny mechanic
+// maybe to make them worth it over the super unit (or 3rd unit) with ranged behind it, which is now
+// always the play". Seven of the 24 had one; these are for the other seventeen (De Robokoffer and the
+// tropical pole vaulter borrow CHARGE and VAULT). Which unit does what and every number is mine. They
+// cost nothing extra: they were too weak, not too cheap. The rules are in sim/lights.ts.
+//
+// Their hit points and blow stay as they were. With a quarter more hit points on top of the tricks,
+// a player who only sent lights and throwers beat a sensible saver in 98 of 100 bot matches, in 1.3
+// minutes on average. With the tricks alone it is about 80 of 100, in three.
+
+/** Kraker Sjors (Havermelkelite, 1975) squats a turret: the first one that can reach him is silent for this long. Once a life, the most upgraded first. */
+export const SQUAT = { ticks: sec(8) } as const;
+
+/** VR-Vik (Havermelkelite, 2050) has an extra life: beaten once, he is back on his feet after `dazeTicks` with `hpPercent` of his hit points. */
+export const RESPAWN = { hpPercent: 100, dazeTicks: sec(0.6) } as const;
+
+/** Klein Mepperink and Exo-Mepperink (Achterhoek, 1975 and 2050): the bigger they are, the harder he hits. This share of his blow on a heavy or a super unit. */
+export const GIANT = { dmgPercent: 175 } as const;
+
+/** Quadink (Achterhoek, 2025) spins his wheels: every `every` ticks a blow of his throws mud in the eyes of the enemy throwers within `reach`, and for `ticks` what they throw misses. */
+export const MUD = { every: sec(4), ticks: sec(2), reach: px(320) } as const;
+
+/** De jongste bediende (De Zuidas, 1975) makes a career: every unit beaten with one of her blows is a promotion, up to `max`. Each one heals her and adds `dmgPercent` to her blow. */
+export const PROMOTE = { dmgPercent: 40, max: 5 } as const;
+
+/**
+ * Bodywarmer-Bas (De Zuidas, 2025) wants to spar, Rugzak-Robin (De Toeristen, 1975) asks the way and
+ * De Poetsrobot (Rotterdam, 2050) has just mopped: the first enemy each of them hits stands still for
+ * `ticks`, a heavy or a super unit for `bigTicks`. Once a life. Afterwards that enemy cannot be held up or
+ * shouldered again for `steady`, or a queue of them would keep it standing there for good.
+ */
+export const HOLD = { ticks: sec(2), bigTicks: sec(1), steady: sec(4) } as const;
+
+/** De Stagebot (De Zuidas, 2050) burns out: beaten, it does this share of its blow to every enemy within `reach` of it. */
+export const BURNOUT = { reach: px(130), dmgPercent: 400 } as const;
+
+/** Rolkoffer-Rita (De Toeristen, 2025): beaten, her suitcase stays behind. Unattended luggage: every enemy within `reach` freezes for `dazeTicks`, and does not care about the next suitcase for `steady`. Super units never do. */
+export const LUGGAGE = { reach: px(150), dazeTicks: sec(1.5), steady: sec(4) } as const;
+
+/** De Nachtploeg (De Gasten, 1975): beaten, the next shift takes over. One colleague comes out of the gate, free, with these shares of a light unit's numbers. */
+export const RELIEF = { hp: 60 } as const;
+
+/** De Gastvrouw's slipper (De Gasten, 2025) never misses: it flies over everyone at the nearest enemy thrower. Shares of her side's ranged unit's throw. */
+export const SLIPPER = { dmgPercent: 130, rangePercent: 130, every: sec(2) } as const;
+
+/** De Kapbot (De Gasten, 2050) gives everyone it hits a bad haircut: for `ticks` it is ashamed and does `dmgPercent` of its damage. Super units too. */
+export const HAIRCUT = { dmgPercent: 50, ticks: sec(3) } as const;
+
+/** De Hosser (Carnaval, 1975): the more the merrier. Every other Hosser within `reach` adds `dmgPercent` to his blow, up to `max` of them. */
+export const CROWD = { reach: px(150), dmgPercent: 25, max: 4 } as const;
+
+/** De Tijdslot-hosser (Carnaval, 2050) has booked: from his first blow on, nothing can hurt him for this long. */
+export const TIMESLOT = { ticks: sec(2.5) } as const;
+
+/**
+ * Bootwerker Aad (Rotterdam, 1975) puts his shoulder to it: once every `every` ticks his blow does
+ * `dmgPercent` and shoves the enemy `shove` back. Whoever was shoved stands firm for `steady` ticks.
+ * With the shove alone Rotterdam lost every bot match to De Zuidas and De Gasten: it only pushed the
+ * enemy out of his own reach.
+ */
+export const SHOULDER = { every: sec(2.5), dmgPercent: 200, shove: px(40), steady: sec(2) } as const;
+
 // ---- Temperament ------------------------------------------------------------
 // What makes one faction play differently from another, besides its specials:
 // a twist per role on the shared numbers above, the same in every era. Farmers
@@ -745,8 +827,10 @@ export const SPECIAL = {
    * 2050, De Zuidas: the success fee. For this long everything the enemy
    * earns is paid to De Zuidas instead: the income that comes in every second
    * and what they get for beating units. What they already have stays theirs.
+   * Five seconds until 28 December 2026: the owner timed it with the giant going down, whose bounty
+   * then all but paid for the next one, "by far the best one in terms of money". So three.
    */
-  succesfee: { ticks: sec(5) },
+  succesfee: { ticks: sec(3) },
   /**
    * 2050, Amsterdam: the algorithm cancels the `count` toughest enemy units on
    * the lane, gone at once, whatever their hit points.

@@ -1,4 +1,4 @@
-import { PERK_COST_PERCENT, REGROW, RETURN, SPECIAL, type Temper } from './balance.ts';
+import { PERK_COST_PERCENT, REGROW, RESPAWN, RETURN, SPECIAL, SQUAT, type Temper } from './balance.ts';
 import { makeEra } from './make.ts';
 import type { FactionDef } from './types.ts';
 
@@ -41,6 +41,7 @@ export const havermelk: FactionDef = {
       turret: 'turret_kraakradio',
       turretShot: { rig: 'shot_herrie', arc: 14, spin: 0, splash: '#fff27a' },
       special: { kind: 'heal', healPercent: SPECIAL.loveIn.healPercent, rig: 'special_lovein' },
+      perks: { light: { squat: { ...SQUAT } } },
     }, TEMPER),
     // The oat-milk elite.
     makeEra('hm', 'havermelk', {
@@ -72,7 +73,7 @@ export const havermelk: FactionDef = {
       special: { kind: 'snipe', count: SPECIAL.algoritme.count, rig: 'special_algoritme' },
       // De Kweekvleesblob grows back (sim/stunts.ts): the owner asked for one unit of the last era
       // that does something no other does, 26 November 2026.
-      perks: { heavy: { regrows: { every: REGROW.every, healPercent: REGROW.healPercent, rest: REGROW.rest }, costPercent: PERK_COST_PERCENT } },
+      perks: { light: { respawn: { ...RESPAWN } }, heavy: { regrows: { every: REGROW.every, healPercent: REGROW.healPercent, rest: REGROW.rest }, costPercent: PERK_COST_PERCENT } },
     }, TEMPER),
   ],
 };

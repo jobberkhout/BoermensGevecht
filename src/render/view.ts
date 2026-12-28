@@ -96,7 +96,30 @@ export interface UnitView {
   slowed: boolean;
   /** Seconds since it last did a trick of its own (the beat drop, the key), or a large number. */
   trickTime: number;
+  /** Seconds since it dodged a blow, or NEVER: it hops back for a moment. */
+  dodgeTime: number;
+  /** Held up by a light unit until this view time, and why: 'talk' has a bubble over it, 'wet' stands on a mopped floor, 'fear' eyes a suitcase. */
+  heldUntil: number;
+  heldBy: Held;
+  /** Held up right now. */
+  held: boolean;
+  /** Mud in its eyes: what it throws misses. */
+  muddy: boolean;
+  /** Ashamed of its haircut. */
+  shy: boolean;
+  /** Nothing hurts it: it shimmers. */
+  booked: boolean;
+  /** Promotions so far: it is drawn a bit bigger for each, with stars. */
+  rank: number;
 }
+
+/** Why a unit stands still that a light unit held up. */
+export type Held = 'talk' | 'wet' | 'fear';
+
+/** How long a dodge takes, and how far back it goes, in seconds and stage pixels. */
+export const DODGE_SECONDS = 0.28;
+export const DODGE_BACK = 22;
+export const DODGE_UP = 16;
 
 /** How long a pole vaulter is in the air, and how high it gets. */
 export const LEAP_SECONDS = 0.6;
@@ -141,6 +164,8 @@ export interface TurretView {
   key: string;
   /** View time at which it was taken over. */
   keySince: number;
+  /** Squatted by Kraker Sjors: a banner hangs over it and it does not fire. */
+  squatted: boolean;
 }
 
 export interface Floater {
@@ -361,6 +386,8 @@ export class BattleView {
   private congaSaid: [number, number] = [-9, -9];
   /** When a big drum last said boom, by unit id, so a volley of turret shots does not stack the word. */
   private boomSaid = new Map<number, number>();
+  /** When each side last said a word for a trick that many units can do at once (a dodge, a haircut), by the word, so it does not stack. */
+  private lastSaid = new Map<string, number>();
   private seed = 12345;
 
   constructor(rigOf: (id: string) => Rig | undefined) {
@@ -889,6 +916,102 @@ export class BattleView {
           this.puffs.push({ x: spot.x, y: spot.y - 120, age: 0, life: 0.35, color: '#ffd21f', size: 26 });
           break;
         }
+        case 'dodged': {
+          // A hop back, and now and then a word: in a big fight one in four blows would say it.
+          const v = this.units.get(e.id);
+          if (!v) break;
+          v.dodgeTime = 0;
+          this.sayOnce(`dodge${e.side}`, 0.7, v, 150, this.pick(NL.shout.dodged), '#bfe3ff', 0.8, 22);
+          break;
+        }
+        case 'held': {
+          // Talked to, asked the way, or standing on a floor that has just been mopped.
+          const v = this.units.get(e.id);
+          if (!v) break;
+          v.heldUntil = this.time + e.ticks / TPS;
+          v.heldBy = e.by === 'rt.2050.light' ? 'wet' : 'talk';
+          this.say(v.x - dirOf(v.side) * 40, rowY(v.row) - 175, this.pick(NL.shout.held[e.by] ?? NL.shout.heldAny), '#fffdf5', 1.8, 22);
+          break;
+        }
+        case 'shaved': {
+          const v = this.units.get(e.id);
+          if (!v) break;
+          for (let i = 0; i < 4; i++) {
+            this.puffs.push({ x: v.x + (this.random() - 0.5) * 26, y: rowY(v.row) - 95 - this.random() * 20, age: -i * 0.03, life: 0.35, color: '#5a4030', size: 6 + this.random() * 4 });
+          }
+          this.sayOnce(`shave${e.side}`, 0.9, v, 155, this.pick(NL.shout.shaved), '#ffb3d9', 1.1, 22);
+          break;
+        }
+        case 'mudslung': {
+          // The wheels spin, and a spray of mud goes over the front into the throwers' faces.
+          const v = this.units.get(e.id);
+          if (!v) break;
+          this.say(v.x, rowY(v.row) - 145, NL.shout.mud, '#d9a066', 1.0, 24);
+          e.ids.forEach((id, i) => {
+            const t = this.units.get(id);
+            if (!t) return;
+            for (let k = 0; k < 4; k++) {
+              const u = (k + 1) / 5;
+              this.puffs.push({ x: v.x + (t.x - v.x) * u, y: rowY(v.row) - 40 - Math.sin(u * Math.PI) * 90, age: -u * 0.25 - i * 0.03, life: 0.25, color: '#6b4a2b', size: 9 });
+            }
+            this.puffs.push({ x: t.x, y: rowY(t.row) - 95, age: -0.28, life: 0.4, color: '#6b4a2b', size: 22 });
+          });
+          break;
+        }
+        case 'booked': {
+          const v = this.units.get(e.id);
+          if (v) this.say(v.x, rowY(v.row) - 160, NL.shout.booked, '#7ff0f0', 1.2, 24);
+          break;
+        }
+        case 'squatted': {
+          const spot = this.turretSpot(s, e.side, e.slot);
+          this.puffs.push({ x: spot.x, y: spot.y - 60, age: 0, life: 0.4, color: '#fffdf5', size: 34 });
+          this.say(spot.x, spot.y - 150, NL.shout.squatted, '#ffd21f', 1.8, 30);
+          break;
+        }
+        case 'respawned': {
+          // Gone in a flicker of pixels, and there he is again.
+          const v = this.units.get(e.id);
+          if (!v) break;
+          v.age = 0;
+          v.dazedUntil = this.time + (v.def.respawn?.dazeTicks ?? 0) / TPS;
+          for (let i = 0; i < 6; i++) {
+            this.puffs.push({ x: v.x + (this.random() - 0.5) * 50, y: rowY(v.row) - 20 - this.random() * 100, age: -i * 0.03, life: 0.35, color: i % 2 ? '#9fe8ff' : '#ff7ad9', size: 10 });
+          }
+          this.say(v.x, rowY(v.row) - 165, NL.shout.respawned, '#9fe8ff', 1.4, 26);
+          break;
+        }
+        case 'promoted': {
+          const v = this.units.get(e.id);
+          if (v) this.say(v.x, rowY(v.row) - 165, NL.shout.promoted[Math.min(e.rank, NL.shout.promoted.length) - 1] ?? '', '#ffd21f', 1.6, 26);
+          break;
+        }
+        case 'relieved':
+          this.say(GATE_X[e.side] + dirOf(e.side) * 60, rowY(1) - 150, NL.shout.relieved, '#fffdf5', 1.4, 22);
+          break;
+        case 'farewell': {
+          // Burnt out with a bang, or a suitcase nobody dares go near.
+          const x = laneX(e.side, e.pos);
+          const y = rowY(1);
+          const def = unitDef(e.def);
+          if (def.farewell && def.farewell.dmg > 0) {
+            this.shake = Math.min(7, this.shake + 3);
+            for (let i = 0; i < 7; i++) {
+              this.puffs.push({ x: x + (this.random() - 0.5) * 120, y: y - 30 - this.random() * 90, age: -i * 0.03, life: 0.45, color: i % 2 ? '#ff8a3d' : '#ffd21f', size: 26 + this.random() * 22 });
+            }
+            this.say(x, y - 160, NL.shout.burnout, '#ff8a3d', 1.3, 30);
+          } else {
+            this.puffs.push({ x, y: y - 20, age: 0, life: 0.4, color: '#fffdf5', size: 26 });
+            this.say(x, y - 160, NL.shout.luggage, '#ffd21f', 1.6, 26);
+            for (const id of e.ids) {
+              const v = this.units.get(id);
+              if (!v || v.def.immune) continue;
+              v.heldUntil = this.time + (def.farewell?.dazeTicks ?? 0) / TPS;
+              v.heldBy = 'fear';
+            }
+          }
+          break;
+        }
         case 'rushed':
         case 'sheltered': {
           // Rolled-up sleeves, or the storm barrier, beside the base for as long as it lasts.
@@ -998,6 +1121,13 @@ export class BattleView {
     // first coin is in. Sums that come in together are stacked, so an income and a bounty can both be read.
     this.paid = (this.paid + 1) % 3;
     this.say(slot.x - dirOf(to) * 94 + (this.random() - 0.5) * 30, slot.y - 62 - this.paid * 26, `+${amount}`, '#ffd21f', 1.1, 28, life);
+  }
+
+  /** Says a word over a unit, unless `key` was said less than `gap` seconds ago. */
+  private sayOnce(key: string, gap: number, v: UnitView, up: number, text: string, color: string, life: number, size: number): void {
+    if (this.time - (this.lastSaid.get(key) ?? -9) < gap) return;
+    this.lastSaid.set(key, this.time);
+    this.say(v.x, rowY(v.row) - up, text, color, life, size);
   }
 
   /** Floats a line of text up from a spot. With `delay` it appears that many seconds later. */
@@ -1179,6 +1309,14 @@ export class BattleView {
             blind: false,
             slowed: false,
             trickTime: NEVER,
+            dodgeTime: NEVER,
+            heldUntil: 0,
+            heldBy: 'talk',
+            held: false,
+            muddy: false,
+            shy: false,
+            booked: false,
+            rank: 0,
           };
           this.units.set(u.id, v);
         }
@@ -1210,6 +1348,11 @@ export class BattleView {
         v.partying = v.stunned && this.time < v.partyUntil;
         v.blind = (u.blindUntil ?? 0) > s.tick;
         v.slowed = (u.slowUntil ?? 0) > s.tick;
+        v.held = v.stunned && this.time < v.heldUntil;
+        v.muddy = (u.mudUntil ?? 0) > s.tick;
+        v.shy = (u.shyUntil ?? 0) > s.tick;
+        v.booked = (u.slotUntil ?? 0) > s.tick;
+        v.rank = u.rank ?? 0;
         // A pole vaulter that came down beyond the enemy's front faces the thrower it leapt at, and once
         // that one is gone turns round to face whoever it went over. Whoever dances in the enemy's polonaise faces home.
         const foeFront = frontUnit(s.sides[other(side)].units);
@@ -1220,6 +1363,7 @@ export class BattleView {
         v.hitTime += dt;
         v.tossTime += dt;
         v.trickTime += dt;
+        v.dodgeTime += dt;
         v.idleTime += dt;
 
         const p = v.puppet;
@@ -1323,6 +1467,7 @@ export class BattleView {
             outdated: false,
             key: '',
             keySince: 0,
+            squatted: false,
           };
           views[slot] = view;
         }
@@ -1331,6 +1476,7 @@ export class BattleView {
         const key = holder ? (unitDef(holder.def).keys?.rig ?? '') : '';
         if (key && !view.key) view.keySince = this.time;
         view.key = key;
+        view.squatted = (turret.quietUntil ?? 0) > s.tick;
         view.level = turret.level;
         view.outdated = turretEra(state.faction, turret.def) < state.era;
         const spot = this.turretSpot(s, side, slot);

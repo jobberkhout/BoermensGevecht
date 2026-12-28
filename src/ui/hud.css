@@ -281,6 +281,45 @@ body {
   display: none;
 }
 
+/* What a special does, on the half of whoever used it, for as long as it takes to read. */
+.note {
+  position: absolute;
+  top: 9.4cqw;
+  max-width: 34cqw;
+  padding: 0.5cqw 1cqw 0.6cqw;
+  border: 0.22cqw solid var(--ink);
+  border-radius: 1cqw;
+  background: rgba(255, 250, 240, 0.95);
+  font-size: 1.15cqw;
+  line-height: 1.25;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+  pointer-events: none;
+}
+
+.note.left {
+  left: 1.2cqw;
+}
+
+.note.right {
+  right: 1.2cqw;
+  text-align: right;
+}
+
+.note.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.note b {
+  font-weight: 800;
+}
+
+.note span {
+  color: #6f5a4c;
+}
+
 /* Every time overtime turns the screw the banner jumps. */
 .banner.bump {
   animation: bump 0.35s ease-out;
@@ -677,7 +716,7 @@ body {
 
 .card h1 {
   margin: 0;
-  font-size: 4.2cqw;
+  font-size: 3.6cqw;
   line-height: 1;
   letter-spacing: -0.05cqw;
 }
@@ -732,9 +771,10 @@ body {
 .keys {
   display: grid;
   grid-template-columns: auto auto 1fr;
-  gap: 0.3cqw 0.7cqw;
+  gap: 0.25cqw 0.7cqw;
   align-items: center;
-  font-size: 1.08cqw;
+  font-size: 1.02cqw;
+  line-height: 1.18;
 }
 
 .keys .pic {
@@ -806,6 +846,81 @@ body {
   vertical-align: middle;
 }
 
+/* Who plays this half, and the tabs with which it leafs through the eras. */
+.side .bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8cqw;
+  margin: 0 0 0.6cqw;
+}
+
+.side .eras {
+  display: flex;
+  align-items: center;
+  gap: 0.35cqw;
+}
+
+.side .eras kbd {
+  min-width: 1.5cqw;
+  margin-right: 0.2cqw;
+  padding: 0.05cqw 0.3cqw;
+  border: 0.16cqw solid var(--ink);
+  border-radius: 0.4cqw;
+  background: #fff;
+  font: inherit;
+  font-weight: 800;
+  font-size: 0.95cqw;
+  text-align: center;
+}
+
+.side .era {
+  padding: 0.2cqw 0.7cqw;
+  border: 0.2cqw solid var(--ink);
+  border-radius: 0.7cqw;
+  background: #efe6d6;
+  color: #6f5a4c;
+  font: inherit;
+  font-weight: 800;
+  font-size: 1cqw;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.side .era.on {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+/* What kind of unit it is and what it costs, next to its name. */
+.keys .tag,
+.about .tag {
+  display: inline-block;
+  padding: 0 0.4cqw;
+  border-radius: 0.5cqw;
+  background: #e8dcc6;
+  color: var(--ink);
+  font-style: normal;
+  font-weight: 800;
+  font-size: 0.85em;
+  white-space: nowrap;
+}
+
+/* Subsidie and modernizing have no picture: their line takes its place. */
+.keys .wide {
+  grid-column: 2 / -1;
+}
+
+/* Only on a phone: what the picture that was tapped is and does. */
+.about {
+  display: none;
+}
+
+.card .roles {
+  color: #6f5a4c;
+  font-weight: 700;
+}
+
 /* The arrows with which a player steps through the factions on the title card. */
 .side h3 .who {
   flex: 1;
@@ -845,7 +960,6 @@ body {
   display: flex;
   align-items: center;
   gap: 0.4cqw;
-  margin: 0 0 0.6cqw;
   padding: 0.2cqw 0.6cqw;
   border: 0.22cqw solid var(--ink);
   border-radius: 0.8cqw;
@@ -1105,7 +1219,6 @@ body {
   }
 
   .side .player {
-    margin-bottom: 1cqw;
     padding: 0.6cqw 1.6cqw;
     border-radius: 1.1cqw;
     font-size: 1.9cqw;
@@ -1123,8 +1236,59 @@ body {
   }
 
   .keys .pic {
-    width: 5.6cqw;
-    height: 4.4cqw;
+    box-sizing: border-box;
+    width: 5.9cqw;
+    height: 4.8cqw;
+    padding: 0.35cqw;
+    border: 0.25cqw solid transparent;
+    border-radius: 1cqw;
+    background-origin: content-box;
+  }
+
+  .keys .pic.chosen {
+    border-color: var(--ink);
+    background-color: #fff;
+  }
+
+  .about {
+    display: block;
+    min-height: 5.4cqw;
+    margin-top: 0.6cqw;
+    font-size: 1.5cqw;
+    line-height: 1.2;
+  }
+
+  .about b {
+    font-weight: 800;
+  }
+
+  .about span {
+    color: #6f5a4c;
+  }
+
+  .side .bar {
+    margin-bottom: 0.8cqw;
+  }
+
+  .side .eras {
+    gap: 0.6cqw;
+  }
+
+  .side .eras kbd,
+  .card .roles {
+    display: none;
+  }
+
+  .note {
+    top: 11cqw;
+    max-width: 40cqw;
+    font-size: 1.6cqw;
+  }
+
+  .side .era {
+    padding: 0.7cqw 1cqw;
+    border-radius: 1cqw;
+    font-size: 1.55cqw;
   }
 
   .go {

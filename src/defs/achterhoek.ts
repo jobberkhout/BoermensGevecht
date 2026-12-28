@@ -1,4 +1,4 @@
-import { BOUNCE, FEED, PERK_COST_PERCENT, SPECIAL, type Temper } from './balance.ts';
+import { BOUNCE, FEED, GIANT, MUD, PERK_COST_PERCENT, SPECIAL, type Temper } from './balance.ts';
 import { makeEra } from './make.ts';
 import type { FactionDef } from './types.ts';
 
@@ -43,7 +43,7 @@ export const achterhoek: FactionDef = {
       },
       // Smijtink's beets bounce on to the next head (sim/stunts.ts). The owner asked for one
       // unit per faction that does something no other does, 26 November 2026.
-      perks: { ranged: { bounce: { dmgPercent: BOUNCE.dmgPercent, reach: BOUNCE.reach }, costPercent: BOUNCE.costPercent } },
+      perks: { light: { giant: { ...GIANT } }, ranged: { bounce: { dmgPercent: BOUNCE.dmgPercent, reach: BOUNCE.reach }, costPercent: BOUNCE.costPercent } },
     }, TEMPER),
     // Quads, drones and a megatrekker.
     makeEra('ah', 'achterhoek', {
@@ -57,6 +57,7 @@ export const achterhoek: FactionDef = {
       turret: 'turret_heitinks',
       turretShot: { rig: 'shot_ei', arc: 110, spin: 2.2, splash: '#ffd94a' },
       special: { kind: 'wave', rig: 'special_kolonne', speed: SPECIAL.kolonne.speed, dmg: SPECIAL.kolonne.dmg },
+      perks: { light: { mud: { ...MUD } } },
     }, TEMPER),
     // Exoskeletons, laser scarecrows and a combine that drives itself.
     makeEra('ah', 'achterhoek', {
@@ -78,7 +79,7 @@ export const achterhoek: FactionDef = {
       },
       // De Vreter eats what it hits (sim/stunts.ts): the owner asked for one unit of the last era
       // that does something no other does, 26 November 2026.
-      perks: { heavy: { feeds: { percent: FEED.percent }, costPercent: PERK_COST_PERCENT } },
+      perks: { light: { giant: { ...GIANT } }, heavy: { feeds: { percent: FEED.percent }, costPercent: PERK_COST_PERCENT } },
     }, TEMPER),
   ],
 };

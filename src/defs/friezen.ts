@@ -68,7 +68,7 @@ export const friezen: FactionDef = {
     makeEra('fr', 'friezen', {
       key: '2050',
       year: 2050,
-      light: 'zweefschaatser',
+      light: 'palmljepper',
       ranged: 'kokoskanon',
       rangedShot: { rig: 'shot_kokosnoot', arc: 70, spin: 1.5, splash: '#ffffff' },
       heavy: 'tikiskutsje',
@@ -76,6 +76,9 @@ export const friezen: FactionDef = {
       turret: 'turret_ijscommissie',
       turretShot: { rig: 'shot_ijsblokje', arc: 40, spin: 3, splash: '#cfefff' },
       special: { kind: 'siesta', ticks: SPECIAL.tropenrooster.ticks, rig: 'special_tropenrooster' },
+      // The owner, 28 December 2026: "it is a fun unit and sad to see it go when evolving". He took the
+      // place of De Zweefschaatser, whose drawing is still in the art folder.
+      perks: { light: { vault: { ...VAULT } } },
     }, TEMPER),
   ],
 };

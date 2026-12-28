@@ -2,8 +2,11 @@ import {
   BASE_GAP,
   CONTACT_GAP,
   FOLLOW_GAP,
+  FOLLOW_THROUGH,
   INCOME_EVERY,
+  KEPT_SWING,
   LANE,
+  LUGGAGE,
   OVERTIME,
   PROGRESS,
   ROW_ORDER,
@@ -23,6 +26,7 @@ import { advanceRiders, riderInReach, sendRider } from './riders.ts';
 import { blinded, boom, dance, dancing, dropPeel, dropTheBeat, flyTurned, passKeys, slipOnPeels, turnedShot } from './carnaval.ts';
 import { advanceBarrages, advanceWaves, applyTakeovers } from './specials.ts';
 import { clearBlocks, earn, lift, recoverOf, rushing, sheltered, sparksOff, splashSauce, wallFor } from './haven.ts';
+import { blowOn, blowTricks, dodges, getUp, landed, openTimeslot, promoteAll, slingMud, squatTurrets, takeLeave, trickedDamage, untouchable } from './lights.ts';
 import { applyVaults, bounceOn, crash, feed, preyOf, regrow, remember, sendBack, serveSoup, shoveBack, startVault, sticky, walkSpeed } from './stunts.ts';
 import { markPosing, posed, recall, scatterGroup } from './tourists.ts';
 import { turretDamage, turretRange } from './turrets.ts';
@@ -59,8 +63,10 @@ import {
 export function step(s: SimState, cmds: readonly Stamped[], events: SimEvent[]): void {
   if (s.winner !== null) return;
 
-  // Everything that hurts this tick is collected here and applied at the end.
-  const dmg: Damage[] = [];
+  // Everything that hurts this tick is collected here and applied at the end,
+  // starting with what whoever was beaten last tick left behind (sim/lights.ts).
+  const dmg: Damage[] = s.echoes;
+  s.echoes = [];
 
   // 1. Commands. A command changes its own side's purse, queue and base, sets
   //    flags, or queues damage; none of that depends on which side goes first.
@@ -83,8 +89,10 @@ export function step(s: SimState, cmds: readonly Stamped[], events: SimEvent[]):
   let fronts: readonly [Unit | undefined, Unit | undefined] = [frontUnit(s.sides[0].units), frontUnit(s.sides[1].units)];
   for (const side of SIDES) decide(s, side, fronts[other(side)], dmg, events);
   if (applyVaults(s, events)) fronts = [frontUnit(s.sides[0].units), frontUnit(s.sides[1].units)];
-  // De Reuzenprins takes over a turret, or gives it back, before anyone fires (sim/carnaval.ts).
+  // De Reuzenprins takes over a turret, or gives it back, before anyone fires (sim/carnaval.ts),
+  // and Kraker Sjors squats one (sim/lights.ts).
   passKeys(s, events);
+  squatTurrets(s, events);
   for (const side of SIDES) fireTurrets(s, side, fronts[other(side)], events);
 
   // 4-6. Movement, riders, projectiles, specials. A container whose time is up is lifted first.
@@ -195,8 +203,21 @@ function freeRow(units: readonly Unit[]): number {
   return best;
 }
 
+/** How far a blow that is already on its way still lands: a unit with a long sweep also gets whoever stands behind the front. */
+function grasp(def: UnitDef): number {
+  return def.cleave ? Math.max(def.range, def.sweep) : def.range;
+}
+
+/** The enemy thrower nearest to `u` within `range`: what De Gastvrouw throws her slipper at. */
+function nearestThrower(s: SimState, side: Side, u: Unit, range: number): Unit | undefined {
+  return frontUnit(s.sides[other(side)].units.filter((f) => unitDef(f.def).role === 'ranged' && f.hp > 0 && LANE - u.pos - f.pos <= range));
+}
+
 function decide(s: SimState, side: Side, front: Unit | undefined, dmg: Damage[], events: SimEvent[]): void {
   const me = s.sides[side];
+  // What this side's own blows of this tick already do to each enemy unit, so the next one does not
+  // waste itself on someone who is as good as beaten. Only its own: the other side cannot know more.
+  const doomed = new Map<number, number>();
 
   for (const u of me.units) {
     const def = unitDef(u.def);
@@ -211,6 +232,7 @@ function decide(s: SimState, side: Side, front: Unit | undefined, dmg: Damage[],
       // was doing is interrupted; a beat is lost. A dancer is moved by dance().
       u.act = 'idle';
       u.actTick = 0;
+      delete u.cocked;
       if (u.beat) u.beat = 0;
       continue;
     }
@@ -218,34 +240,60 @@ function decide(s: SimState, side: Side, front: Unit | undefined, dmg: Damage[],
     // De Zuipwagen drops the beat on its own beat, whatever it is doing (sim/carnaval.ts).
     if (def.party) dropTheBeat(s, side, u, events, dmg);
 
-    // One aboard a beer bike tosses on his own beat, whatever the bike is doing.
-    if (def.toss && s.tick >= u.tossAt && dist <= def.toss.range) {
-      u.tossAt = s.tick + def.toss.every;
-      events.push({ t: 'toss', side, id: u.id });
-      launch(s, side, u, def.toss.shot, damageOf(s, side, u, def.toss.dmg), dist, def.toss.range);
-    }
-
-    if (u.act === 'attack') {
-      // An attack always runs to the end, so its animation never gets cut off.
-      // Glued with sugar it runs at half pace: every other tick it stands still.
-      if (!(sticky(s, u) && s.tick % 2 === 1)) {
-        u.actTick++;
-        if (u.actTick === def.windup) strike(s, side, u, def, foeFront, dist, dmg, events);
+    // One aboard a beer bike tosses on his own beat, whatever the bike is doing. De Gastvrouw only
+    // throws at throwers, over everyone in between.
+    if (def.toss && s.tick >= u.tossAt) {
+      const over = def.toss.atThrowers ? nearestThrower(s, side, u, def.toss.range) : undefined;
+      const at = over ? LANE - u.pos - over.pos : dist;
+      if (over || (!def.toss.atThrowers && at <= def.toss.range)) {
+        u.tossAt = s.tick + def.toss.every;
+        events.push({ t: 'toss', side, id: u.id });
+        launch(s, side, u, def.toss.shot, damageOf(s, side, u, def, def.toss.dmg), at, def.toss.range, over ? { aim: over.id } : {});
       }
-      // Gabber Gerrie's pause shrinks with every blow in a row (sim/haven.ts).
-      if (u.actTick < def.windup + recoverOf(u, def)) continue;
     }
 
-    u.actTick = 0;
     // Against units a fighter stops as soon as it can reach. Against the base it
     // closes in first, or only the front rank of a ranged army would ever fire.
     const reach = foeFront ? def.range : Math.min(def.range, SIEGE_REACH);
+
+    if (u.act === 'attack') {
+      if (u.actTick < def.windup && dist > grasp(def)) {
+        // Whoever it was swinging at is gone and nobody else is near. The swing is not wasted: it walks
+        // on with it, and lands it on the next one it reaches.
+        u.cocked = true;
+      } else {
+        // Glued with sugar it runs at half pace: every other tick it stands still.
+        const slow = sticky(s, u);
+        if (!(slow && s.tick % 2 === 1)) {
+          u.actTick++;
+          if (u.actTick === def.windup) strike(s, side, u, def, foeFront, dist, dmg, events, doomed);
+        }
+        // Gabber Gerrie's pause shrinks with every blow in a row (sim/haven.ts).
+        const left = def.windup + recoverOf(u, def) - u.actTick;
+        if (left > 0) {
+          // The blow plays out while there is someone to hit next, and for a moment in any case.
+          if (dist <= reach || u.actTick < def.windup + FOLLOW_THROUGH) continue;
+          // Nobody left here: it walks on, and has the rest of its pause on the way.
+          u.restUntil = s.tick + (slow ? 2 * left : left);
+        }
+      }
+    }
+
+    u.actTick = 0;
     if (foeFront && def.vault && !u.vaulted && dist <= reach && startVault(s, side, u, def, foeFront)) {
       // The pole vaulter goes over the close fighters to a thrower behind them (sim/stunts.ts).
       continue;
     }
     if (dist <= reach) {
+      if ((u.restUntil ?? 0) > s.tick) {
+        u.act = 'idle'; // still getting its breath back from the last blow
+        continue;
+      }
       u.act = 'attack';
+      if (u.cocked) {
+        u.actTick = Math.max(0, def.windup - KEPT_SWING);
+        delete u.cocked;
+      }
       events.push({ t: 'attack', side, id: u.id });
     } else {
       u.act = 'walk';
@@ -263,6 +311,7 @@ function strike(
   dist: number,
   dmg: Damage[],
   events: SimEvent[],
+  doomed: Map<number, number>,
 ): void {
   if (def.poser) {
     // Influencer-Ivy throws nothing: she films, and whoever is in her shot poses (sim/tourists.ts).
@@ -271,7 +320,7 @@ function strike(
   }
   events.push({ t: 'strike', side, id: u.id, ranged: def.shot !== undefined });
   if (def.tempo) u.beat = (u.beat ?? 0) + 1;
-  let amount = damageOf(s, side, u, def.dmg);
+  let amount = damageOf(s, side, u, def, def.dmg);
   if (def.shot) {
     launch(s, side, u, def.shot, amount, dist, def.range, {
       ...(def.sticky ? { sticky: def.sticky.ticks } : {}),
@@ -280,37 +329,52 @@ function strike(
     });
     return;
   }
-  if (dist > def.range) return; // the target is gone; the blow hits air
   const foe = other(side);
+  openTimeslot(s, side, u, def, events);
+  slingMud(s, side, u, def, dmg, events);
   // The skater who cannot brake: the first blow is a crash (sim/stunts.ts).
   const crashing = def.charge !== undefined && !u.charged;
   if (crashing) amount = crash(s, side, u, def, amount, events);
   const shove = crashing && def.charge ? { shove: def.charge.shove } : {};
   // De Vreter keeps count of what it hits, to eat it at the end of the tick.
   const from = def.feeds ? { from: u.id } : {};
-  if (!foeFront) {
-    dmg.push({ side: foe, unit: BASE, amount });
-  } else if (def.cleave) {
+  // At the enemy's gate a blow lands on the base as well, whoever stands in front of it. Otherwise one
+  // weak unit walking out now and then keeps a whole army off it.
+  if (LANE - u.pos <= grasp(def)) dmg.push({ side: foe, unit: BASE, amount });
+  if (!foeFront) return;
+  if (def.cleave) {
     // Everyone within the sweep: the front unit of each row, and with a long
     // sweep (a super unit's) the ranks behind them as well.
     for (const f of s.sides[foe].units) {
       if (LANE - u.pos - f.pos > def.sweep) continue;
-      dmg.push({ side: foe, unit: f.id, amount, ...from });
+      dmg.push({ side: foe, unit: f.id, amount, melee: true, ...from });
       sparksOff(s, side, u, f, amount, dmg, events);
+      doomed.set(f.id, (doomed.get(f.id) ?? 0) + sheltered(s, foe, amount));
     }
     // De Kraan picks the front one up and drops it on the one behind (sim/haven.ts).
     lift(s, side, u, def, foeFront, amount, dmg);
-  } else {
-    dmg.push({ side: foe, unit: foeFront.id, amount, ...shove, ...from });
-    sparksOff(s, side, u, foeFront, amount, dmg, events);
+    return;
   }
+  // Someone else's blow of this very tick already beats the front one: this one is for the next in reach.
+  const beaten = (f: Unit): boolean => f.hp <= (doomed.get(f.id) ?? 0);
+  const target = beaten(foeFront)
+    ? (frontUnit(s.sides[foe].units.filter((f) => !beaten(f) && f.hp > 0 && LANE - u.pos - f.pos <= def.range)) ?? foeFront)
+    : foeFront;
+  const lands = blowOn(s, u, def, target, amount);
+  dmg.push({ side: foe, unit: target.id, amount: lands, melee: true, ...shove, ...from, ...blowTricks(s, u, def, target) });
+  sparksOff(s, side, u, target, lands, dmg, events);
+  doomed.set(target.id, (doomed.get(target.id) ?? 0) + sheltered(s, foe, lands));
 }
 
-/** What a blow or a throw of `base` does now: a buff and overtime both make it harder, one on top of the other; posing makes it softer. */
-function damageOf(s: SimState, side: Side, u: Unit, base: number): number {
+/**
+ * What a blow or a throw of `base` does now: a buff and overtime both make it
+ * harder, one on top of the other, and so may a light unit's trick
+ * (sim/lights.ts); posing makes it softer, and so does a bad haircut.
+ */
+function damageOf(s: SimState, side: Side, u: Unit, def: UnitDef, base: number): number {
   const me = s.sides[side];
   const fired = buffed(me, s.tick) ? Math.floor((base * me.buffDmgPercent) / 100) : base;
-  return posed(u, Math.floor((fired * unitDamagePercent(s.tick)) / 100));
+  return posed(u, trickedDamage(s, side, u, def, Math.floor((fired * unitDamagePercent(s.tick)) / 100)));
 }
 
 /**
@@ -321,6 +385,7 @@ function damageOf(s: SimState, side: Side, u: Unit, base: number): number {
 function launch(s: SimState, side: Side, u: Unit, shot: ShotDef, amount: number, dist: number, range: number, extra: Partial<Shot> = {}): void {
   const miss = blinded(s, u);
   s.shots.push({
+    aim: -1,
     ...extra,
     ...(miss ? { miss: true as const } : {}),
     id: s.nextId++,
@@ -338,7 +403,6 @@ function launch(s: SimState, side: Side, u: Unit, shot: ShotDef, amount: number,
     src: u.id,
     row: u.row,
     slot: -1,
-    aim: -1,
   });
 }
 
@@ -356,7 +420,7 @@ function fireTurrets(s: SimState, side: Side, foeFront: Unit | undefined, events
     const t = turrets[slot];
     if (!t) continue;
     if (t.cd > 0) t.cd--;
-    if (t.cd > 0 || worn <= 0 || siesta) continue;
+    if (t.cd > 0 || worn <= 0 || siesta || (t.quietUntil ?? 0) > s.tick) continue;
     const def = turretDef(t.def);
     if (t.heldBy !== undefined) {
       // Taken over with the key of the city: it fires at its own side's units, for the enemy (sim/carnaval.ts).
@@ -611,9 +675,9 @@ function resolve(s: SimState, dmg: Damage[], events: SimEvent[]): void {
     if (!u) {
       const r = target.riders.find((x) => x.id === d.unit);
       if (r) {
-        const landed = sheltered(s, d.side, d.amount);
-        r.hp -= landed;
-        events.push({ t: 'hit', side: d.side, id: r.id, amount: landed, pos: r.pos });
+        const through = sheltered(s, d.side, d.amount);
+        r.hp -= through;
+        events.push({ t: 'hit', side: d.side, id: r.id, amount: through, pos: r.pos });
       }
       continue;
     }
@@ -624,6 +688,18 @@ function resolve(s: SimState, dmg: Damage[], events: SimEvent[]): void {
       events.push({ t: 'hit', side: d.side, id: u.id, amount, pos: u.pos });
       continue;
     }
+    if (d.melee && dodges(s, d.side, u)) {
+      // A light unit ducks: nothing of the blow lands (sim/lights.ts).
+      d.dodged = true;
+      events.push({ t: 'dodged', side: d.side, id: u.id, pos: u.pos });
+      continue;
+    }
+    if (d.mud) u.mudUntil = Math.max(u.mudUntil ?? 0, s.tick + d.mud);
+    if (d.freeze) {
+      u.stunUntil = Math.max(u.stunUntil, s.tick + d.freeze);
+      u.steadyUntil = s.tick + d.freeze + LUGGAGE.steady;
+    }
+    if ((d.mud || d.freeze) && d.amount <= 0) continue;
     if (d.conga || d.party || d.slip) {
       // Pulled into a polonaise, partying, or flat on a banana peel (sim/carnaval.ts). Only the polonaise also bumps.
       if (d.conga) {
@@ -640,28 +716,36 @@ function resolve(s: SimState, dmg: Damage[], events: SimEvent[]): void {
       if (d.slip) u.stunUntil = Math.max(u.stunUntil, s.tick + d.slip);
       if (d.amount <= 0) continue;
     }
+    if (d.amount > 0 && untouchable(s, u)) {
+      // It has booked a time slot: whatever this was, it is for later.
+      events.push({ t: 'glance', side: d.side, id: u.id, amount: 0, pos: u.pos });
+      continue;
+    }
     // A unit that grows back only does so once it is left alone (sim/stunts.ts).
     if (unitDef(u.def).regrows && d.amount > 0) u.hitAt = s.tick;
     // Behind the storm barrier every hit lands for only part (sim/haven.ts).
-    const landed = sheltered(s, d.side, d.amount);
+    const through = sheltered(s, d.side, d.amount);
     const share = d.turret ? unitDef(u.def).turretPercent : 100;
     if (share < 100) {
       // A turret's shot on a unit that shrugs turrets off: most of it bounces away. Off a big drum it booms.
-      const amount = Math.floor((landed * share) / 100);
+      const amount = Math.floor((through * share) / 100);
       u.hp -= amount;
       events.push({ t: 'glance', side: d.side, id: u.id, amount, pos: u.pos });
       if (unitDef(u.def).drum) drums[d.side].add(u.id);
       continue;
     }
-    u.hp -= landed;
+    u.hp -= through;
     // Nothing to show for a push with no blow in it (a container, a crane's lift).
-    if (d.amount > 0) events.push({ t: 'hit', side: d.side, id: u.id, amount: landed, pos: u.pos });
+    if (d.amount > 0) events.push({ t: 'hit', side: d.side, id: u.id, amount: through, pos: u.pos });
+    if (d.hold || d.steady || d.haircut) landed(s, d, u, events);
     // Sugar sticks to anyone who does not shrug specials off.
     if (d.sticky && !unitDef(u.def).immune) u.stickyUntil = Math.max(u.stickyUntil ?? 0, s.tick + d.sticky);
   }
 
   // De Vreter eats what it hit, if it is still standing itself.
   feed(s, dmg, events);
+  // Whoever beat someone gets a promotion, if she is making a career.
+  promoteAll(s, dmg, events);
   // The drums that were hit boom, and whoever De Zuipwagen got going parties.
   boom(s, drums, events);
   for (const side of SIDES) if (partied[side].length > 0) events.push({ t: 'partied', side, ids: partied[side], ticks: party });
@@ -669,7 +753,7 @@ function resolve(s: SimState, dmg: Damage[], events: SimEvent[]): void {
   // Whoever a skater crashed into and is still standing is shoved back. Each
   // side's units only move among their own, so the order of the sides does not matter.
   for (const d of dmg) {
-    if (!d.shove) continue;
+    if (!d.shove || d.dodged) continue;
     const units = s.sides[d.side].units;
     const u = units.find((x) => x.id === d.unit);
     if (!u || u.hp <= 0) continue;
@@ -681,6 +765,7 @@ function resolve(s: SimState, dmg: Damage[], events: SimEvent[]): void {
     if (u.pos !== from) events.push({ t: d.lift ? 'lifted' : 'shoved', side: d.side, id: u.id, from, to: u.pos });
   }
 
+  const gone: [Unit[], Unit[]] = [[], []];
   for (const side of SIDES) {
     const me = s.sides[side];
     const foe = s.sides[other(side)];
@@ -701,7 +786,8 @@ function resolve(s: SimState, dmg: Damage[], events: SimEvent[]): void {
     };
     const fallen: Unit[] = [];
     for (const u of me.units) {
-      if (u.hp > 0) alive.push(u);
+      // VR-Vik has a life to spare (sim/lights.ts).
+      if (u.hp > 0 || getUp(s, side, u, events)) alive.push(u);
       else {
         beaten(u);
         remember(s, side, u);
@@ -709,6 +795,7 @@ function resolve(s: SimState, dmg: Damage[], events: SimEvent[]): void {
       }
     }
     me.units = alive;
+    gone[side] = fallen;
     // A schild that scatters leaves its group behind where it stood (sim/tourists.ts), and a banana its peel (sim/carnaval.ts).
     for (const u of fallen) {
       scatterGroup(s, side, u, events);
@@ -723,6 +810,8 @@ function resolve(s: SimState, dmg: Damage[], events: SimEvent[]): void {
     }
     me.riders = riding;
   }
+  // With both sides' ranks settled: a last bang, a suitcase left behind, the next shift (sim/lights.ts).
+  for (const side of SIDES) takeLeave(s, side, gone[side], events);
   // Whoever was bought and is still standing changes sides now.
   if (sold[0].length > 0 || sold[1].length > 0) applyTakeovers(s, sold, events);
 

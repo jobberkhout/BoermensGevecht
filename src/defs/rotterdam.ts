@@ -1,4 +1,4 @@
-import { HAKKEN, HAVENGELD, HIJS, SAUS, SPECIAL, VONK, type Temper } from './balance.ts';
+import { HAKKEN, HAVENGELD, HIJS, HOLD, SAUS, SHOULDER, SPECIAL, VONK, type Temper } from './balance.ts';
 import { makeEra } from './make.ts';
 import type { FactionDef } from './types.ts';
 
@@ -45,7 +45,7 @@ export const rotterdam: FactionDef = {
       turret: 'turret_schaft',
       turretShot: { rig: 'shot_broodtrommel', arc: 50, spin: 2.5, splash: '#b9c2c8' },
       special: { kind: 'rush', ticks: SPECIAL.mouwen.ticks, rig: 'special_mouwen' },
-      perks: { shield: { sparks: { percent: VONK.percent } } },
+      perks: { light: { shoulder: { ...SHOULDER } }, shield: { sparks: { percent: VONK.percent } } },
     }, TEMPER),
     // Maasvlakte: he holds a joystick.
     makeEra('rt', 'rotterdam', {
@@ -78,7 +78,7 @@ export const rotterdam: FactionDef = {
       turretShot: { rig: 'shot_joystick', arc: 50, spin: 3, splash: '#d7dde2' },
       special: { kind: 'shelter', ticks: SPECIAL.kering.ticks, percent: SPECIAL.kering.percent, rig: 'special_kering' },
       perks: {
-        light: { immune: true },
+        light: { immune: true, hold: { ...HOLD } },
         shield: { lift: { ...HIJS } },
       },
     }, TEMPER),

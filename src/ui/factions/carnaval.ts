@@ -37,7 +37,7 @@ export const carnaval: FactionText = {
   },
 
   blurbs: {
-    'cv.1975.light': 'Kiel, rode zakdoek, bierviltjes als medailles. Host met de buik vooruit de vijand in.',
+    'cv.1975.light': 'Hoe meer, hoe harder: elke andere Hosser bij hem in de buurt maakt zijn klap een kwart sterker.',
     'cv.1975.ranged': 'Blaast hoempa en confetti uit de beker van zijn sousafoon.',
     'cv.1975.heavy': 'Trekker met een narrenkop van papier-maché, die op alles knikt wat voor de wagen staat.',
     'cv.1975.shield': 'Torens mikken op zijn trom. Elk schot is een boem, en de kapel om hem heen loopt sneller.',
@@ -49,7 +49,7 @@ export const carnaval: FactionText = {
     'cv.2025.shield': 'Vrijwilliger met dranghek en online cursus. Torens mikken op hem en raken alleen het hek.',
     'cv.2025.turret': 'Twee gasten met polsbandjes en een uitsmijter. Ze gooien met consumptiemuntjes.',
     'cv.2025.special': 'Elf confettikanonnen in hun gezicht: zes tellen lang mist alles wat de vijand gooit.',
-    'cv.2050.light': 'Slimme kiel met lichtgevende emblemen en een polsbandje. Alcoholvrij bier aan een ketting.',
+    'cv.2050.light': 'Heeft een tijdslot geboekt: vanaf zijn eerste klap kan tweeënhalve tel lang niks hem wat doen.',
     'cv.2050.ranged': 'Grappenrobot in een ton. Vuurt slechte woordgrappen af, met een ba-dum-tss erin.',
     'cv.2050.heavy': 'Elektrische praalwagen zonder chauffeur, in hekken en airbags, met een hydraulische nar.',
     'cv.2050.super': 'Speciale acties doen hem niks, torens wel. Met de sleutel van de stad neemt hij er een over.',

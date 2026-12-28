@@ -293,6 +293,16 @@ The first one asked for is the owner's own, and it is built: the fatbike of sect
 that rides through the enemy ranks, hitting every unit it passes, goes for the base and is stopped by a
 door. Its rule is written out there and lives in `src/sim/riders.ts`.
 
+**Every light unit has a trick** since 28 December 2026. The owner: "The light melee unit is almost useless
+in all cases", "all have something special, like the fjieljepper", and then "Watch out with overbuffing the
+light units, spamming those should not surpass the current playstyle or heavy + ranged. A healthy mix where
+all units are relevant depending on situation would be best. Interesting tricks that can sway the battle at
+the right moment would be best". So a light unit got a dodge (the owner's: one in four, up close only) and one
+trick (mine, per unit; the table is in the README, the rules in `src/sim/lights.ts`), and no extra hit points
+or damage. In bot matches of armies that buy only what their recipe says, light units alone beat heavies with
+throwers 1% of the time, light units with throwers beat them 60% (31% before), and an even mix of everything
+wins about half its matches against either (9% before against heavies with throwers).
+
 Two things to hold on to when one of these is built: it must keep working mirrored (both players press on
 the same tick, seats swapped, same outcome), and a unit's blurb on the title card must say in plain words
 what is different about it, because nobody reads numbers during a match.
@@ -531,7 +541,7 @@ on it wears a keycord in your colours over its head. It still mutters in its own
 | Base | `base` | | The Spiegelpaleis grown up into the clouds. The builder's fence is still there | static |
 | **Super unit** | `gouden_handdruk` | De Gouden Handdruk | A colossal golden hand in a pinstriped cuff that walks on its fingers. It flattens by shaking hands, and when beaten it drifts off under a golden parachute | free |
 
-Special, **De Succesfee** (divert): for five seconds everything the enemy earns is paid to you instead,
+Special, **De Succesfee** (divert): for three seconds (five until 28 December 2026) everything the enemy earns is paid to you instead,
 their income and what they get for beating units. The name is a pun that only works in Dutch: a *fee* is a
 fairy, and a *succesfee* is what a consultant charges when things go well. She floats beside your base for
 as long as it lasts, coins fly out of the enemy's purse into her case, and the enemy's purse says where
@@ -797,6 +807,7 @@ a special called in and super units are not picked up. A side remembers its last
 | Slot | File | Name | What it is, and the joke | Rig |
 |---|---|---|---|---|
 | Light | `zweefschaatser` | De Zweefschaatser | Hover-skates and a Hawaiian shirt over the skating suit. Has never seen a frozen ditch | humanoid |
+| Light, since 28 December 2026 | `palmljepper` | De Palmljepper | The owner: "sad to see it go when evolving". The Fierljepper in the tropics: a palm trunk for a pole, a cow swim ring, zinc on his nose, his grandfather's pompon on a straw hat. He leaps as he always did. De Zweefschaatser's drawing is still in the folder, unused | humanoid |
 | Ranged | `kokoskanon` | It Kokoskanon | A kaatsing veteran feeding a ball machine that serves coconuts. He does not trust it | humanoid |
 | Its projectile | `shot_kokosnoot` | | A coconut | static |
 | Heavy | `tikiskutsje` | It Tikiskûtsje | A hovering party barge with a palm tree for a mast | vehicle |

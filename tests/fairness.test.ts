@@ -14,6 +14,7 @@ function shape(side: SideState, blocks: readonly Block[] = []): unknown {
     shelter: [side.shelterUntil, side.shelterPercent],
     blocks: blocks.map((b) => [b.at, b.width, b.until]),
     era: side.era,
+    luck: side.luck,
     gold: side.gold,
     baseHp: side.baseHp,
     queue: side.queue,

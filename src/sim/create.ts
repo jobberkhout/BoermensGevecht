@@ -3,7 +3,7 @@ import { DEFAULT_FACTIONS, eraOf } from '../defs/index.ts';
 import type { FactionId } from '../defs/types.ts';
 import type { SideState, SimState } from './types.ts';
 
-function createSide(faction: FactionId): SideState {
+function createSide(faction: FactionId, seed: number): SideState {
   const era = eraOf(faction, 0);
   return {
     faction,
@@ -32,6 +32,7 @@ function createSide(faction: FactionId): SideState {
     rushUntil: 0,
     shelterUntil: 0,
     shelterPercent: 100,
+    luck: seed >>> 0,
   };
 }
 
@@ -41,10 +42,11 @@ export function createMatch(seed: number, factions: [FactionId, FactionId] = DEF
     rng: seed >>> 0,
     nextId: 1,
     winner: null,
-    sides: [createSide(factions[0]), createSide(factions[1])],
+    sides: [createSide(factions[0], seed), createSide(factions[1], seed)],
     shots: [],
     waves: [],
     barrages: [],
     blocks: [],
+    echoes: [],
   };
 }

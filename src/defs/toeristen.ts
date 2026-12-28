@@ -1,4 +1,4 @@
-import { SPECIAL, type Temper } from './balance.ts';
+import { CHARGE, HOLD, SPECIAL, type Temper } from './balance.ts';
 import { makeEra } from './make.ts';
 import type { FactionDef } from './types.ts';
 
@@ -44,12 +44,14 @@ export const toeristen: FactionDef = {
       turret: 'turret_ansichtkaarten',
       turretShot: { rig: 'shot_ansichtkaart', arc: 50, spin: 2, splash: '#bfe3ff' },
       special: { kind: 'stun', ticks: SPECIAL.diaAvond.ticks, rig: 'special_dia_avond' },
+      perks: { light: { hold: { ...HOLD } } },
     }, TEMPER),
     // Overtoerisme: the suitcase on the cobbles, the influencer on the bike path, the beer bike, the cruise ship.
     makeEra('tr', 'toeristen', {
       key: '2025',
       year: 2025,
       light: 'rolkoffer_rita',
+      lightLeaves: 'luggage',
       ranged: 'influencer_ivy',
       rangedPoses: 'pose_frame',
       heavy: 'bierfiets',
@@ -86,6 +88,8 @@ export const toeristen: FactionDef = {
         pricePercent: SPECIAL.huurverhoging.pricePercent,
         rig: 'special_huurverhoging',
       },
+      // The brake is in the app, and the app is updating.
+      perks: { light: { charge: { ...CHARGE } } },
     }, TEMPER),
   ],
 };

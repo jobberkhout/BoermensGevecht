@@ -103,14 +103,14 @@ describe('modernizing', () => {
     expect(canDo(s, 0, { t: 'eraUp' })).toBe(false);
   });
 
-  it('strengthens the base by the difference and keeps the damage it had taken', () => {
+  it('rebuilds the base bigger, and as battered as it was: the damage it had taken grows along', () => {
     const s = match();
     rich(s, 0);
     s.sides[0].progress = 1_000_000;
-    s.sides[0].baseHp -= 500;
+    s.sides[0].baseHp = s.sides[0].baseMaxHp / 2;
     act(s, 0, { t: 'eraUp' });
     expect(s.sides[0].baseMaxHp).toBe(STATS['2025'].baseHp);
-    expect(s.sides[0].baseHp).toBe(STATS['2025'].baseHp - 500);
+    expect(s.sides[0].baseHp).toBe(STATS['2025'].baseHp / 2);
   });
 
   it('leaves units on the lane and units in training as they were', () => {
@@ -292,7 +292,7 @@ describe('specials', () => {
     rich(s, 1);
     const walker = place(s, 1, AH.light, px(100));
     const fighter = place(s, 1, AH.light, LANE / 2, 1_000_000);
-    const foe = place(s, 0, HM.heavy, LANE / 2 - px(4), 1_000_000);
+    const foe = place(s, 0, HM.ranged, LANE / 2 - px(4), 1_000_000);
     foe.stunUntil = 1e9;
     const def = unitDef(AH.light);
     act(s, 1, { t: 'special' });

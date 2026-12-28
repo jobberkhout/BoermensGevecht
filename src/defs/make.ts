@@ -1,4 +1,4 @@
-import { BOUNTY_PERCENT, PRICE_STEP, RIDER, RIDER_STATS, SCATTER, SPECIAL, STATS, TOSS, twisted, type EraKey, type RoleStats, type Temper, type TurretStats, type Twist } from './balance.ts';
+import { BOUNTY_PERCENT, BURNOUT, LUGGAGE, PRICE_STEP, RELIEF, RIDER, RIDER_STATS, SCATTER, SPECIAL, STATS, TOSS, twisted, type EraKey, type RoleStats, type Temper, type TurretStats, type Twist } from './balance.ts';
 import type { EraDef, Role, ShotDef, SpecialDef, TurretDef, UnitDef } from './types.ts';
 
 type Look = Omit<ShotDef, 'speed'>;
@@ -24,6 +24,7 @@ function makeUnit(id: string, role: Role, rig: string, stats: RoleStats, shot?: 
     immune: stats.immune ?? false,
     turretPercent: stats.turretPercent ?? 100,
     drawsFire: stats.drawsFire ?? false,
+    dodge: stats.dodge ?? 0,
   };
   if (shot) {
     if (stats.shotSpeed === undefined) throw new Error(`${id}: a shot needs shotSpeed in its role stats`);
@@ -94,6 +95,10 @@ export interface EraLook {
    * and reach, every `every` ticks. De Hologramneef's voice messages.
    */
   summonedTosses?: { shot: Look } & TossShare;
+  /** The light unit throws this over everyone at the nearest enemy thrower, on top of its blows: De Gastvrouw's slipper. */
+  lightTosses?: { shot: Look } & TossShare;
+  /** What happens when the light unit is beaten: it burns out, it leaves its luggage, or the next shift takes over (as `<era id>.relief`, with the same drawing). */
+  lightLeaves?: 'burnout' | 'luggage' | 'relief';
   turret: string;
   turretShot: Look;
   special: SpecialKind;
@@ -112,7 +117,8 @@ export interface EraLook {
 /** What a unit can do that its role does not, see UnitDef; and, for one that is worth more for it, its price as a share of the usual one. */
 export type Perk = Pick<
   UnitDef,
-  'vault' | 'charge' | 'sticky' | 'soup' | 'returns' | 'bounce' | 'regrows' | 'feeds' | 'drum' | 'peel' | 'party' | 'keys' | 'sparks' | 'tempo' | 'sauce' | 'earns' | 'lift'
+  | 'vault' | 'charge' | 'sticky' | 'soup' | 'returns' | 'bounce' | 'regrows' | 'feeds' | 'drum' | 'peel' | 'party' | 'keys' | 'sparks' | 'tempo' | 'sauce' | 'earns' | 'lift'
+  | 'squat' | 'respawn' | 'giant' | 'mud' | 'promote' | 'hold' | 'haircut' | 'crowd' | 'timeslot' | 'shoulder'
 > & {
   /** It shrugs enemy specials off, as super units do: De Poetsrobot. */
   immune?: true;
@@ -183,7 +189,15 @@ export function makeEra(prefix: string, folder: string, look: EraLook, temper: T
   } else {
     heavy = makeUnit(`${id}.heavy`, 'heavy', art(look.heavy), twisted(stats.heavy, temper.heavy));
   }
-  const units = [makeUnit(`${id}.light`, 'light', art(look.light), twisted(stats.light, temper.light)), ranged, heavy];
+  const light = makeUnit(`${id}.light`, 'light', art(look.light), twisted(stats.light, temper.light));
+  if (look.lightTosses) light.toss = { ...tossFrom(thrower, withArt(look.lightTosses.shot), look.lightTosses), atThrowers: true };
+  if (look.lightLeaves === 'burnout') light.farewell = { reach: BURNOUT.reach, dmg: Math.round((light.dmg * BURNOUT.dmgPercent) / 100), dazeTicks: 0 };
+  if (look.lightLeaves === 'luggage') light.farewell = { reach: LUGGAGE.reach, dmg: 0, dazeTicks: LUGGAGE.dazeTicks };
+  if (look.lightLeaves === 'relief') {
+    light.relief = { unit: `${id}.relief` };
+    extras.push(extra(`${id}.relief`, look.light, twisted(stats.light, RELIEF)));
+  }
+  const units = [light, ranged, heavy];
   if (stats.shield) {
     if (!look.shield) throw new Error(`${id}: this era has a schild, so it needs a drawing for one`);
     if (look.shieldScatters) {

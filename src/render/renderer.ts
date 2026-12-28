@@ -14,25 +14,29 @@ import { useWorld, type Stage } from './stage.ts';
 import {
   CONFETTI,
   DOCK_SECONDS,
+  DODGE_BACK,
+  DODGE_SECONDS,
+  DODGE_UP,
   DROP_SECONDS,
   GHOST_LIFE,
   KEY_FLIGHT,
-  SLIP_FALL,
-  SLIP_RISE,
-  type Hangover,
   LEAP_HEIGHT,
   LEAP_SECONDS,
+  SLIP_FALL,
+  SLIP_RISE,
   SPAWN_FADE,
   type Band,
   type BattleView,
   type Blockade,
   type Ghost,
+  type Hangover,
   type Puppet,
   type Sprite,
   type Swarm,
   type TurretView,
   type UnitView,
 } from './view.ts';
+import { NL } from '../ui/nl.ts';
 
 /**
  * Draws one frame of the battle. Anything that has art is drawn with its rig;
@@ -420,6 +424,33 @@ export class Renderer {
       const idle = CLIPS[key.id]?.idle;
       this.drawLoose(key, t.x - dir * 96, t.y - 150, dir, 0.9, idle, idle ? (time / (idle.seconds ?? 1.6)) % 1 : 0);
     }
+    if (t.squatted) this.drawSquat(t.x + dir * 10, t.y - 62, time);
+  }
+
+  /** Kraker Sjors was here: a bed sheet with the news on it hangs over a turret that he silenced. */
+  private drawSquat(x: number, y: number, time: number): void {
+    const { ctx } = this.stage;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(-0.06 + Math.sin(time * 2.2) * 0.03);
+    ctx.fillStyle = '#fffdf5';
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 3;
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-68, -22);
+    ctx.quadraticCurveTo(0, -14, 68, -24);
+    ctx.lineTo(64, 20);
+    ctx.quadraticCurveTo(30, 27 + Math.sin(time * 3) * 2, 0, 21);
+    ctx.quadraticCurveTo(-34, 16, -64, 23);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#d8342b';
+    ctx.font = `800 24px ${FONT}`;
+    ctx.textAlign = 'center';
+    ctx.fillText(NL.sheet, 0, 10);
+    ctx.restore();
   }
 
   /** One star per level, on the edge of the ledge. Grey when the turret is from an older era. */
@@ -488,20 +519,23 @@ export class Renderer {
   private drawUnit(v: UnitView, time: number): void {
     const { ctx } = this.stage;
     const ground = rowY(v.row);
-    const scale = rowScale(v.row);
+    // Every promotion makes De jongste bediende a little bigger.
+    const scale = rowScale(v.row) * (1 + 0.06 * v.rank);
     const len = v.def.len / SUB;
     // A pole vaulter in the air: from where it took off to where it lands, along an arc.
     const flight = v.leap < LEAP_SECONDS ? v.leap / LEAP_SECONDS : 1;
     const lag = flight < 1 ? dirOf(v.side) * v.leapDx * (1 - flight) : 0;
     const lift = flight < 1 ? Math.sin(Math.PI * flight) * LEAP_HEIGHT : 0;
-    const shiver = v.stunned && !v.dazed && !v.icy && !v.partying ? Math.sin(time * 45 + v.id) * 1.5 : 0;
+    const shiver = v.stunned && !v.dazed && !v.icy && !v.partying && !(v.held && v.heldBy !== 'fear') ? Math.sin(time * 45 + v.id) * 1.5 : 0;
+    // A light unit that dodges hops back out of the way for a moment.
+    const duck = v.dodgeTime < DODGE_SECONDS ? Math.sin((Math.PI * v.dodgeTime) / DODGE_SECONDS) : 0;
     // Partying hops on the spot; dancing in a polonaise bounces along.
     const hop = v.partying ? Math.abs(Math.sin(time * 10 + v.id)) * 12 * scale : v.dancing ? Math.abs(Math.sin(time * 8 + v.id)) * 6 * scale : 0;
-    const x = v.x + v.slide - lag + shiver;
-    const y = ground - lift - hop;
+    const x = v.x + v.slide - lag + shiver - dirOf(v.side) * duck * DODGE_BACK;
+    const y = ground - lift - hop - duck * DODGE_UP;
     const facing = dirOf(v.side) * v.facing;
     // Frozen over, it slips this way and that on its own feet; partying and dancing, it sways.
-    let slip = v.icy ? Math.sin(time * 9 + v.id) * 0.2 : v.partying ? Math.sin(time * 10 + v.id) * 0.12 : v.dancing ? Math.sin(time * 4 + v.id) * 0.08 : 0;
+    let slip = v.icy || (v.held && v.heldBy === 'wet') ? Math.sin(time * 9 + v.id) * 0.2 : v.partying ? Math.sin(time * 10 + v.id) * 0.12 : v.dancing ? Math.sin(time * 4 + v.id) * 0.08 : 0;
     const slipped = time < v.slipUntil;
     if (slipped) {
       // Flat on its back on a banana peel, and up again at the end. A long vehicle only tips.
@@ -513,7 +547,8 @@ export class Renderer {
     const fade = Math.min(1, v.age / SPAWN_FADE);
     ctx.globalAlpha = fade;
     this.drawShadow(x, ground, len * scale);
-    if (v.stunned && flight >= 1 && !v.dazed && !v.partying) {
+    if (v.held && v.heldBy === 'wet') this.drawWetFloor(x, ground, len * scale, facing);
+    if (v.stunned && flight >= 1 && !v.dazed && !v.partying && !v.held) {
       // Glued to the road, or standing on the ice of '63.
       ctx.fillStyle = v.icy ? '#bfe6ff' : '#ffc93c';
       ctx.strokeStyle = v.icy ? '#5aa9de' : INK;
@@ -548,6 +583,10 @@ export class Renderer {
       this.drawBox(x, y, len * scale, BUILD[v.def.role].box * scale, v.def.role[0]!.toUpperCase(), fill);
     }
     ctx.globalAlpha = 1;
+    if (v.booked) this.drawTimeslot(x, y - 58 * scale, scale, time);
+    if (v.muddy) this.drawMud(x + facing * 6 * scale, y - (BUILD[v.def.role].bar - 34) * scale, scale);
+    if (v.held && v.heldBy !== 'wet') this.drawTalk(x + facing * 34 * scale, y - (BUILD[v.def.role].bar + 6) * scale, v.heldBy === 'fear' ? '!' : '', time);
+    if (v.shy || v.rank > 0) this.drawSign(x, y - (BUILD[v.def.role].bar + 6) * scale, v.shy ? '✂' : '★'.repeat(v.rank), v.shy ? '#ff7ab0' : '#ffd21f');
     if (v.dazed && flight >= 1) this.drawDazeStars(slipped ? x - facing * 40 * scale : x, ground - (slipped ? 40 : 92) * scale, time + v.id);
     if (v.sticky) this.drawSugar(x, y - 70 * scale, time + v.id);
     if (v.blind) this.drawConfetti(x + facing * 8 * scale, y - (BUILD[v.def.role].bar - 28) * scale, time + v.id);
@@ -562,6 +601,109 @@ export class Renderer {
       ctx.fillStyle = '#7fd35b';
       ctx.fillRect(x - w / 2, top, w * Math.max(0, v.hp / v.def.hp), 6);
     }
+  }
+
+  /** A speech bubble over whoever a light unit keeps talking: three dots that come and go, or one word. */
+  private drawTalk(x: number, y: number, word: string, time: number): void {
+    const { ctx } = this.stage;
+    ctx.fillStyle = '#fffdf5';
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 2.5;
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.roundRect(x - 24, y - 30, 48, 26, 12);
+    ctx.fill();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x - 6, y - 5);
+    ctx.lineTo(x - 10, y + 6);
+    ctx.lineTo(x + 5, y - 5);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = INK;
+    if (word) {
+      ctx.font = `800 22px ${FONT}`;
+      ctx.textAlign = 'center';
+      ctx.fillText(word, x, y - 9);
+      return;
+    }
+    const shown = 1 + (Math.floor(time * 3) % 3);
+    for (let i = 0; i < shown; i++) {
+      ctx.beginPath();
+      ctx.arc(x - 11 + i * 11, y - 17, 3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  /** De Poetsrobot has just mopped here: a shiny puddle and a yellow board beside whoever slips about on it. */
+  private drawWetFloor(x: number, ground: number, len: number, facing: number): void {
+    const { ctx } = this.stage;
+    ctx.fillStyle = 'rgba(140,205,245,0.75)';
+    ctx.beginPath();
+    ctx.ellipse(x, ground + 4, Math.max(40, len * 0.65), 9, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.8)';
+    ctx.beginPath();
+    ctx.ellipse(x - 12, ground + 2, 12, 2.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+    const bx = x + facing * Math.max(38, len * 0.6);
+    ctx.fillStyle = '#ffd21f';
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 2.5;
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(bx - 13, ground + 6);
+    ctx.lineTo(bx - 7, ground - 34);
+    ctx.lineTo(bx + 7, ground - 34);
+    ctx.lineTo(bx + 13, ground + 6);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = INK;
+    ctx.font = `800 20px ${FONT}`;
+    ctx.textAlign = 'center';
+    ctx.fillText('!', bx, ground - 9);
+  }
+
+  /** The time slot of De Tijdslot-hosser: a bubble that nothing gets through. */
+  private drawTimeslot(x: number, y: number, scale: number, time: number): void {
+    const { ctx } = this.stage;
+    const pulse = 1 + Math.sin(time * 8) * 0.03;
+    ctx.fillStyle = 'rgba(127,240,240,0.22)';
+    ctx.strokeStyle = '#2fb9c4';
+    ctx.lineWidth = 3;
+    ctx.setLineDash([10, 7]);
+    ctx.lineDashOffset = -time * 40;
+    ctx.beginPath();
+    ctx.ellipse(x, y, 44 * scale * pulse, 72 * scale * pulse, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.lineDashOffset = 0;
+  }
+
+  /** Quadink's mud across the eyes of a thrower. */
+  private drawMud(x: number, y: number, scale: number): void {
+    const { ctx } = this.stage;
+    ctx.fillStyle = '#6b4a2b';
+    for (const [dx, dy, r] of [[-7, 0, 8], [5, -2, 9], [14, 4, 5], [-2, 8, 5], [8, 13, 3.5], [-13, 9, 3]] as const) {
+      ctx.beginPath();
+      ctx.arc(x + dx * scale, y + dy * scale, r * scale, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  /** A sign over a unit's health bar: the scissors of a bad haircut, or the stars of a career. */
+  private drawSign(x: number, y: number, sign: string, color: string): void {
+    const { ctx } = this.stage;
+    ctx.font = `800 20px ${FONT}`;
+    ctx.textAlign = 'center';
+    ctx.lineWidth = 4;
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = INK;
+    ctx.strokeText(sign, x, y);
+    ctx.fillStyle = color;
+    ctx.fillText(sign, x, y);
   }
 
   /** Three little stars going round over the head of a unit that sits dazed. */

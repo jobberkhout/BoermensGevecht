@@ -120,6 +120,13 @@ After this step the game knows the faction and the tests tell you everything tha
      `shieldScatters: '<drawing>'` makes the schild dearer and slower and leave a group behind when it
      falls, who come as `<era id>.scattered` (one more drawing). `summonedStats` gives whoever a summon calls in numbers of their own instead of the
      temperament.
+   - **Every light unit needs a trick of its own**, for the right moment: `tests/lights.test.ts` fails without
+     one. Never extra hit points or damage: a crowd of light units must keep losing to heavies with throwers.
+     Reuse one that exists (rules in `src/sim/lights.ts`, numbers in `src/defs/balance.ts`): as a perk `squat`,
+     `respawn`, `giant`, `mud`, `promote`, `hold`, `haircut`, `crowd`, `timeslot`, `shoulder`, `vault`, `charge`,
+     `returns`, `peel`, `tempo`; or in the era's sheet `lightLeaves: 'burnout' | 'luggage' | 'relief'` (something
+     happens when it falls) and `lightTosses` (it throws something at the nearest thrower; one more drawing and a
+     `toss` clip). A new one goes there as well, with a test, and with its shout in `NL.shout`.
    - `perks` gives single units a rule of their own on top of their role, per slot (`light`, `ranged`,
      `heavy`, `shield`; the fourth slot is the super unit in 2050). Six exist, with their numbers in
      `src/defs/balance.ts` and their rules in `src/sim/stunts.ts`; `src/defs/friezen.ts` shows four:
