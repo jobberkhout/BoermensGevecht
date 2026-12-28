@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-122 -136 244 142" data-rig="vehicle">
+  <title>De Versterkte Boerderij: een kop-hals-rompboerderij op veren en wielen, met pleisters op de scheuren en oma met koffie voor het raam</title>
+  <style>
+    .o { stroke: #2b1b16; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+    .t { stroke: #2b1b16; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+    .n { stroke: none; }
+  </style>
+
+  <g id="chassis" transform="translate(0 0)"/>
+
+  <!-- The steel frame it stands on now. Joint in its middle. -->
+  <g id="frame" data-parent="chassis" transform="translate(0 -26)">
+    <g transform="translate(0 26)">
+      <rect class="o" fill="#ffd21f" x="-112" y="-32" width="224" height="11" rx="2"/>
+      <path class="n" fill="#2b1b16" d="M-104 -31 h9 l-9 9 h-7 v-2 Z M-84 -31 h9 l-9 9 h-9 Z M-64 -31 h9 l-9 9 h-9 Z M-44 -31 h9 l-9 9 h-9 Z M-24 -31 h9 l-9 9 h-9 Z M-4 -31 h9 l-9 9 h-9 Z M16 -31 h9 l-9 9 h-9 Z M36 -31 h9 l-9 9 h-9 Z M56 -31 h9 l-9 9 h-9 Z M76 -31 h9 l-9 9 h-9 Z M96 -31 h9 l-9 9 h-9 Z"/>
+      <!-- a buffer up front -->
+      <path class="o" fill="#c9d0d4" d="M112 -34 L118 -34 L118 -18 L112 -18 Z"/>
+    </g>
+  </g>
+  <g id="wheel_back" data-parent="chassis" transform="translate(-88 -14)">
+    <circle class="o" fill="#33363e" cx="0" cy="0" r="13"/>
+    <path class="t" style="stroke:#5a5f6a;stroke-width:2.4" d="M0 -11.4 L0 -9 M0 11.4 L0 9 M-11.4 0 L-9 0 M11.4 0 L9 0 M-8 -8 L-6.4 -6.4 M8 8 L6.4 6.4 M8 -8 L6.4 -6.4 M-8 8 L-6.4 6.4"/>
+    <circle class="o" style="stroke-width:2" fill="#ffd21f" cx="0" cy="0" r="6"/>
+    <circle class="n" fill="#2b1b16" cx="0" cy="-3.4" r="1"/><circle class="n" fill="#2b1b16" cx="3" cy="1.6" r="1"/><circle class="n" fill="#2b1b16" cx="-3" cy="1.6" r="1"/>
+  </g>
+  <g id="wheel_b" data-parent="chassis" transform="translate(-30 -14)">
+    <circle class="o" fill="#33363e" cx="0" cy="0" r="13"/>
+    <path class="t" style="stroke:#5a5f6a;stroke-width:2.4" d="M0 -11.4 L0 -9 M0 11.4 L0 9 M-11.4 0 L-9 0 M11.4 0 L9 0 M-8 -8 L-6.4 -6.4 M8 8 L6.4 6.4 M8 -8 L6.4 -6.4 M-8 8 L-6.4 6.4"/>
+    <circle class="o" style="stroke-width:2" fill="#ffd21f" cx="0" cy="0" r="6"/>
+    <circle class="n" fill="#2b1b16" cx="0" cy="-3.4" r="1"/><circle class="n" fill="#2b1b16" cx="3" cy="1.6" r="1"/><circle class="n" fill="#2b1b16" cx="-3" cy="1.6" r="1"/>
+  </g>
+  <g id="wheel_c" data-parent="chassis" transform="translate(30 -14)">
+    <circle class="o" fill="#33363e" cx="0" cy="0" r="13"/>
+    <path class="t" style="stroke:#5a5f6a;stroke-width:2.4" d="M0 -11.4 L0 -9 M0 11.4 L0 9 M-11.4 0 L-9 0 M11.4 0 L9 0 M-8 -8 L-6.4 -6.4 M8 8 L6.4 6.4 M8 -8 L6.4 -6.4 M-8 8 L-6.4 6.4"/>
+    <circle class="o" style="stroke-width:2" fill="#ffd21f" cx="0" cy="0" r="6"/>
+    <circle class="n" fill="#2b1b16" cx="0" cy="-3.4" r="1"/><circle class="n" fill="#2b1b16" cx="3" cy="1.6" r="1"/><circle class="n" fill="#2b1b16" cx="-3" cy="1.6" r="1"/>
+  </g>
+  <g id="wheel_front" data-parent="chassis" transform="translate(88 -14)">
+    <circle class="o" fill="#33363e" cx="0" cy="0" r="13"/>
+    <path class="t" style="stroke:#5a5f6a;stroke-width:2.4" d="M0 -11.4 L0 -9 M0 11.4 L0 9 M-11.4 0 L-9 0 M11.4 0 L9 0 M-8 -8 L-6.4 -6.4 M8 8 L6.4 6.4 M8 -8 L6.4 -6.4 M-8 8 L-6.4 6.4"/>
+    <circle class="o" style="stroke-width:2" fill="#ffd21f" cx="0" cy="0" r="6"/>
+    <circle class="n" fill="#2b1b16" cx="0" cy="-3.4" r="1"/><circle class="n" fill="#2b1b16" cx="3" cy="1.6" r="1"/><circle class="n" fill="#2b1b16" cx="-3" cy="1.6" r="1"/>
+  </g>
+
+  <!-- The springs under the floor. Joint at the bottom, so they stretch upward. -->
+  <g id="springs" data-parent="chassis" transform="translate(0 -32)">
+    <g transform="translate(0 32)">
+      <path class="t" style="stroke-width:5.4" d="M-105 -47 L-87 -43.25 L-105 -39.5 L-87 -35.75 L-105 -32"/><path fill="none" stroke="#9aa7b0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" d="M-105 -47 L-87 -43.25 L-105 -39.5 L-87 -35.75 L-105 -32"/><path class="t" style="stroke-width:5.4" d="M-61 -47 L-43 -43.25 L-61 -39.5 L-43 -35.75 L-61 -32"/><path fill="none" stroke="#9aa7b0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" d="M-61 -47 L-43 -43.25 L-61 -39.5 L-43 -35.75 L-61 -32"/><path class="t" style="stroke-width:5.4" d="M-17 -47 L1 -43.25 L-17 -39.5 L1 -35.75 L-17 -32"/><path fill="none" stroke="#9aa7b0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" d="M-17 -47 L1 -43.25 L-17 -39.5 L1 -35.75 L-17 -32"/><path class="t" style="stroke-width:5.4" d="M31 -47 L49 -43.25 L31 -39.5 L49 -35.75 L31 -32"/><path fill="none" stroke="#9aa7b0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" d="M31 -47 L49 -43.25 L31 -39.5 L49 -35.75 L31 -32"/><path class="t" style="stroke-width:5.4" d="M79 -47 L97 -43.25 L79 -39.5 L97 -35.75 L79 -32"/><path fill="none" stroke="#9aa7b0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" d="M79 -47 L97 -43.25 L79 -39.5 L97 -35.75 L79 -32"/>
+    </g>
+  </g>
+
+  <!-- The farm. Joint at the middle of its floor. -->
+  <g id="body" data-parent="chassis" transform="translate(0 -47)">
+    <g transform="translate(0 47)">
+      <rect class="o" fill="#8d9296" x="-112" y="-52" width="222" height="6" rx="1.5"/>
+      <!-- the barn: a low wall and an enormous roof -->
+      <path class="o" fill="#a8503a" d="M-106 -72 L-6 -72 L-6 -52 L-106 -52 Z"/>
+      <path class="o" fill="#1f6b46" d="M-84 -72 L-56 -72 L-56 -52 L-84 -52 Z"/>
+      <path class="t" style="stroke:#ffffff;stroke-width:1.8" d="M-82 -70 L-58 -54 M-58 -70 L-82 -54"/>
+      <path class="o" fill="#c4563c" d="M-90 -118 L-20 -118 L0 -68 L-114 -68 Z"/>
+      <path class="n" fill="#dd7355" d="M-86 -115 L-60 -115 L-84 -71 L-108 -71 Z"/>
+      <path class="t" style="stroke:#96402b;stroke-width:1.3" d="M-88 -110 q3.4 4 6.8 0 M-79 -110 q3.4 4 6.8 0 M-70 -110 q3.4 4 6.8 0 M-61 -110 q3.4 4 6.8 0 M-52 -110 q3.4 4 6.8 0 M-43 -110 q3.4 4 6.8 0 M-34 -110 q3.4 4 6.8 0 M-88 -102 q3.4 4 6.8 0 M-79 -102 q3.4 4 6.8 0 M-70 -102 q3.4 4 6.8 0 M-61 -102 q3.4 4 6.8 0 M-52 -102 q3.4 4 6.8 0 M-43 -102 q3.4 4 6.8 0 M-34 -102 q3.4 4 6.8 0 M-25 -102 q3.4 4 6.8 0 M-96 -94 q3.4 4 6.8 0 M-87 -94 q3.4 4 6.8 0 M-78 -94 q3.4 4 6.8 0 M-69 -94 q3.4 4 6.8 0 M-60 -94 q3.4 4 6.8 0 M-51 -94 q3.4 4 6.8 0 M-42 -94 q3.4 4 6.8 0 M-33 -94 q3.4 4 6.8 0 M-24 -94 q3.4 4 6.8 0 M-96 -86 q3.4 4 6.8 0 M-87 -86 q3.4 4 6.8 0 M-78 -86 q3.4 4 6.8 0 M-69 -86 q3.4 4 6.8 0 M-60 -86 q3.4 4 6.8 0 M-51 -86 q3.4 4 6.8 0 M-42 -86 q3.4 4 6.8 0 M-33 -86 q3.4 4 6.8 0 M-24 -86 q3.4 4 6.8 0 M-104 -78 q3.4 4 6.8 0 M-95 -78 q3.4 4 6.8 0 M-86 -78 q3.4 4 6.8 0 M-77 -78 q3.4 4 6.8 0 M-68 -78 q3.4 4 6.8 0 M-59 -78 q3.4 4 6.8 0 M-50 -78 q3.4 4 6.8 0 M-41 -78 q3.4 4 6.8 0 M-32 -78 q3.4 4 6.8 0 M-23 -78 q3.4 4 6.8 0"/>
+      <!-- the neck and the head: the house proper, whitewashed gable, green shutters -->
+      <path class="o" fill="#a8503a" d="M-6 -88 L30 -88 L30 -52 L-6 -52 Z"/>
+      <path class="o" fill="#c4563c" d="M-6 -106 L30 -106 L30 -84 L-10 -84 Z"/>
+      <path class="o" fill="#b85c44" d="M28 -96 L106 -96 L106 -52 L28 -52 Z"/>
+      <path class="n" fill="#cf7a60" d="M30.4 -93 L36 -93 L36 -54 L30.4 -54 Z"/>
+      <path class="o" fill="#c4563c" d="M34 -126 L98 -126 L112 -92 L22 -92 Z"/>
+      <path class="n" fill="#dd7355" d="M37 -123 L52 -123 L42 -95 L27 -95 Z"/>
+      <path class="t" style="stroke:#96402b;stroke-width:1.4" d="M52 -115 L102 -115 M48 -106 L106 -106 M46 -98 L108 -98"/>
+      <!-- the windows; the big one is hers -->
+      <path class="o" fill="#ffffff" d="M38 -86 L62 -86 L62 -58 L38 -58 Z"/>
+      <path class="o" style="stroke-width:1.8" fill="#ffe9a8" d="M41 -83 L59 -83 L59 -61 L41 -61 Z"/>
+      <path class="o" fill="#ffffff" d="M84 -86 L101 -86 L101 -62 L84 -62 Z"/>
+      <path class="o" style="stroke-width:1.8" fill="#ffe9a8" d="M87 -83 L98 -83 L98 -65 L87 -65 Z"/>
+      <path class="t" d="M92.5 -83 L92.5 -65 M87 -74 L98 -74"/>
+      <path class="o" style="stroke-width:2" fill="#1f6b46" d="M30.6 -86 L37 -86 L37 -58 L30.6 -58 Z M63 -86 L69.4 -86 L69.4 -58 L63 -58 Z"/>
+      <path class="o" style="stroke-width:2" fill="#ffd94a" d="M4 -80 L18 -80 L18 -64 L4 -64 Z"/>
+      <!-- the cracks, and what was done about them -->
+      <path class="t" style="stroke-width:2.2" d="M72 -92 L76 -84 L71 -76 L77 -68 L73 -60 L76 -53"/><path class="t" style="stroke-width:2.2" d="M-40 -70 L-36 -63 L-41 -57 L-38 -53"/><path class="t" style="stroke-width:1.8" d="M10 -62 L14 -57 L11 -53"/><g transform="translate(74 -72) rotate(28) scale(0.8)"><rect class="o" style="stroke-width:1.8" fill="#f3cfa4" x="-12" y="-4.6" width="24" height="9.2" rx="4.6"/><rect class="n" fill="#e0b184" x="-4" y="-3.6" width="8" height="7.2"/><circle class="n" fill="#c99a6c" cx="-8" cy="0" r="0.9"/><circle class="n" fill="#c99a6c" cx="8" cy="0" r="0.9"/></g><g transform="translate(-38 -61) rotate(-24) scale(0.72)"><rect class="o" style="stroke-width:1.8" fill="#f3cfa4" x="-12" y="-4.6" width="24" height="9.2" rx="4.6"/><rect class="n" fill="#e0b184" x="-4" y="-3.6" width="8" height="7.2"/><circle class="n" fill="#c99a6c" cx="-8" cy="0" r="0.9"/><circle class="n" fill="#c99a6c" cx="8" cy="0" r="0.9"/></g><g transform="translate(-44 -96) rotate(-16) scale(1)"><rect class="o" style="stroke-width:1.8" fill="#f3cfa4" x="-12" y="-4.6" width="24" height="9.2" rx="4.6"/><rect class="n" fill="#e0b184" x="-4" y="-3.6" width="8" height="7.2"/><circle class="n" fill="#c99a6c" cx="-8" cy="0" r="0.9"/><circle class="n" fill="#c99a6c" cx="8" cy="0" r="0.9"/></g>
+      <!-- a prop from the frame to the gable -->
+      <path class="t" style="stroke-width:8.4" d="M112 -48 L99 -88"/>
+      <path fill="none" stroke="#ffd21f" stroke-width="4.8" d="M112 -48 L99 -88"/>
+      <path fill="none" stroke="#2b1b16" stroke-width="4.8" stroke-dasharray="6 8" d="M112 -48 L99 -88"/>
+    </g>
+  </g>
+
+  <!-- The chimney, loose. Joint at its foot. -->
+  <g id="chimney" data-parent="body" transform="translate(72 -124)">
+    <path class="o" fill="#a8503a" d="M-6 2 L-6 -9 L6 -9 L6 2 Z"/>
+    <path class="o" style="stroke-width:2" fill="#efe6d2" d="M-8 -11 L8 -11 L8 -8 L-8 -8 Z"/>
+  </g>
+
+  <!-- Grandmother at the window, cup in hand. Joint at the sill. -->
+  <g id="oma" data-parent="body" transform="translate(50 -61)">
+    <path class="n" fill="#7d5aa6" d="M-8 0 Q-8 -8 0 -8.6 Q8 -8 8 0 Z"/>
+    <circle class="o" style="stroke-width:1.8" fill="#efc6a8" cx="0" cy="-13" r="6.6"/>
+    <path class="o" style="stroke-width:1.6" fill="#e4e0d8" d="M-7 -12 Q-8 -21 0 -21 Q8 -21 7 -13 Q3 -17 -1 -16 Q-5 -15 -7 -12 Z"/>
+    <circle class="n" fill="#2b1b16" cx="0.6" cy="-13" r="0.9"/><circle class="n" fill="#2b1b16" cx="4.4" cy="-13" r="0.9"/>
+    <path class="t" style="stroke-width:1.2" d="M0.8 -9.6 Q2.6 -8.4 4.4 -9.6"/>
+    <path class="o" style="stroke-width:1.4" fill="#ffffff" d="M1.6 -6 L8 -6 L7 -0.6 L2.4 -0.6 Z"/>
+  </g>
+</svg>

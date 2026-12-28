@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-52 -138 114 144" data-rig="humanoid">
+  <title>Stut-Stiena: oranje helm, vering onder haar schoenen en een stut die langer is dan zijzelf</title>
+  <style>
+    .o { stroke: #2b1b16; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+    .t { stroke: #2b1b16; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+    .n { stroke: none; }
+  </style>
+
+  <g id="hips" transform="translate(0 -38)"/>
+
+  <!-- Two spare props on her back. Joint between her shoulders. -->
+  <g id="spare" data-parent="torso" transform="translate(-12 -62)">
+    <g transform="rotate(-20)">
+      <path class="t" style="stroke-width:9" d="M-6 26 L-6 -42 M4 28 L4 -36"/>
+      <path fill="none" stroke="#ffd21f" stroke-width="5" d="M-6 26 L-6 -42 M4 28 L4 -36"/>
+      <path fill="none" stroke="#2b1b16" stroke-width="5" stroke-dasharray="6 9" d="M-6 22 L-6 -42 M4 24 L4 -36"/>
+      <path class="o" style="stroke-width:2" fill="#c9d0d4" d="M-12 -46 L0 -46 L0 -42 L-12 -42 Z M-2 -40 L10 -40 L10 -36 L-2 -36 Z"/>
+    </g>
+  </g>
+
+  <g id="arm_back" data-parent="torso" transform="translate(-10 -72)">
+    <path class="o" fill="#d9762a" d="M-6 -3 Q-9 8 -4 14 L9 21 L13 13 L4 6 Q6 -1 5 -3 Z"/>
+    <circle class="o" fill="#d9a07a" cx="14" cy="20" r="5.2"/>
+  </g>
+
+  <!-- Work trousers with knee pads; under each boot a spring. -->
+  <g id="leg_back" data-parent="hips" transform="translate(-6 -38)">
+    <path class="o" fill="#35506e" d="M-8 -3 L8 -3 L6.6 16 L-6.6 16 Z"/>
+    <path class="t" style="stroke-width:5.4" d="M-6.5 27 L6.5 29 L-6.5 31 L6.5 33 L-6.5 35"/><path fill="none" stroke="#9aa7b0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" d="M-6.5 27 L6.5 29 L-6.5 31 L6.5 33 L-6.5 35"/>
+    <path class="o" style="stroke-width:2.2" fill="#c9d0d4" d="M-10 34.6 L13 34.6 L13 38 L-10 38 Z"/>
+    <path class="o" fill="#a86f35" d="M-7.6 13 L7 13 L7 19 Q14 20 15 27 L-7.6 27 Z"/>
+    <path class="n" fill="#c98f52" d="M-5 15 L-1.6 15 L-1.6 23 L-5 23 Z"/>
+  </g>
+  <g id="leg_front" data-parent="hips" transform="translate(6 -38)">
+    <path class="o" fill="#44658a" d="M-8 -3 L8 -3 L6.6 16 L-6.6 16 Z"/>
+    <path class="o" style="stroke-width:1.8" fill="#2b2e36" d="M-4 3 L7 3 L6.4 11 L-3.6 11 Z"/>
+    <path class="t" style="stroke-width:5.4" d="M-6.5 27 L6.5 29 L-6.5 31 L6.5 33 L-6.5 35"/><path fill="none" stroke="#9aa7b0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" d="M-6.5 27 L6.5 29 L-6.5 31 L6.5 33 L-6.5 35"/>
+    <path class="o" style="stroke-width:2.2" fill="#c9d0d4" d="M-10 34.6 L13 34.6 L13 38 L-10 38 Z"/>
+    <path class="o" fill="#c98a45" d="M-7.6 13 L7 13 L7 19 Q14 20 15 27 L-7.6 27 Z"/>
+    <path class="n" fill="#e6ad6a" d="M-5 15 L-1.6 15 L-1.6 23 L-5 23 Z"/>
+  </g>
+
+  <!-- A high-visibility vest over an orange jacket. -->
+  <g id="torso" data-parent="hips" transform="translate(0 -40)">
+    <path class="o" fill="#f08a34" d="M-17 7 Q-20 -12 -16 -29 Q-12 -37 0 -37 Q13 -37 17 -29 Q20 -12 17 7 Z"/>
+    <path class="o" fill="#d8ee3f" d="M-17.4 7 Q-19.6 -12 -13 -33 L-5 -36 L2 -22 L8 -36 L14 -33 Q19.6 -12 17.4 7 Z"/>
+    <path class="n" fill="#eaf98a" d="M-13 -26 Q-11 -31 -7 -33 Q-10 -20 -10 5 L-14.6 5 Q-16 -12 -13 -26 Z"/>
+    <path class="n" fill="#dfe5e8" d="M-18 -12 L18.2 -12 L18.2 -6.6 L-18.2 -6.6 Z M-18 0 L18 0 L17.8 5 L-17.8 5 Z"/>
+    <path class="t" style="stroke-width:1.4" d="M2 -22 L2 6"/>
+    <!-- a spirit level in the pocket; the bubble is never in the middle -->
+    <path class="o" style="stroke-width:1.8" fill="#e8543f" d="M7 -27 L12 -27 L12 -13 L7 -13 Z"/>
+    <rect class="n" fill="#cdf6a4" x="8" y="-23" width="3" height="6"/>
+  </g>
+
+  <g id="head" data-parent="torso" transform="translate(1 -76)">
+    <rect class="o" fill="#cf9470" x="-5" y="-6" width="10" height="9" rx="2"/>
+    <!-- a plait down her back -->
+    <path class="o" fill="#e8c24a" d="M-13 -18 Q-24 -12 -21 -3 Q-24 4 -18 9 Q-14 4 -14 -2 Q-10 -8 -8 -14 Z"/>
+    <path class="t" style="stroke:#b8922a;stroke-width:1.4" d="M-20 -8 L-12 -8 M-20 -1 L-14 0"/>
+    <path class="o" style="stroke-width:1.8" fill="#c8323c" d="M-21 2 L-14.6 3 L-15 6 L-21 5 Z"/>
+    <ellipse class="o" fill="#efc19c" cx="2" cy="-21" rx="17.5" ry="17.5"/>
+    <ellipse class="o" fill="#efc19c" cx="-9" cy="-17" rx="3.4" ry="4.6"/>
+    <path class="o" fill="#e8c24a" d="M-14 -20 Q-16 -32 -4 -32 L10 -30 Q4 -25 -4 -25 Q-9 -24 -10 -18 Z"/>
+    <ellipse class="n" fill="#e0604a" fill-opacity="0.45" cx="6" cy="-13.6" rx="4.6" ry="3"/>
+    <path class="n" fill="#c98a5e" d="M4 -16 h1.6 v1.6 h-1.6 Z M8 -15 h1.6 v1.6 h-1.6 Z M6 -12 h1.4 v1.4 h-1.4 Z"/>
+    <circle class="n" fill="#2b1b16" cx="10.4" cy="-20" r="2"/>
+    <circle class="n" fill="#2b1b16" cx="18" cy="-20" r="1.8"/>
+    <path class="t" style="stroke-width:2.2" d="M6.6 -24.6 L13 -24 M16 -24 L20.4 -24.8"/>
+    <path class="o" fill="#efc19c" d="M19.4 -18.6 Q25 -15.6 19.6 -12.6"/>
+    <path class="t" style="stroke-width:2" d="M7 -8.6 Q12 -5 17.4 -8.8"/>
+    <!-- the helmet, with an ear cup and a sticker -->
+    <path class="o" fill="#ff7a2e" d="M-17 -27 Q-18 -48 2 -48.6 Q21 -48 21 -29 Z"/>
+    <path class="n" fill="#ffa266" d="M-12 -32 Q-10 -43 1 -45 Q-5 -40 -5 -30 Z"/>
+    <path class="o" fill="#ff7a2e" d="M-19 -29 L22 -29 Q30 -28.6 30 -24.6 L-18 -24.6 Z"/>
+    <path class="t" style="stroke:#c9541a;stroke-width:2" d="M2 -47 L3 -30"/>
+    <path class="o" style="stroke-width:1.6" fill="#1f8a4c" d="M8 -41 h8 v6 h-8 Z"/>
+    <path class="n" fill="#ffffff" d="M11.2 -40.4 h1.6 v4.8 h-1.6 Z M8.6 -38.8 h6.8 v1.6 h-6.8 Z"/>
+  </g>
+
+  <!-- The prop. Joint in her front hand. -->
+  <g id="stut" data-parent="arm_front" transform="translate(26 -52)">
+    <g transform="rotate(16)">
+      <path class="t" style="stroke-width:11.6" d="M0 40 L0 -48"/>
+      <path fill="none" stroke="#ffd21f" stroke-width="7" d="M0 40 L0 -48"/>
+      <path fill="none" stroke="#2b1b16" stroke-width="7" stroke-dasharray="8 11" d="M0 36 L0 -48"/>
+      <path class="t" style="stroke-width:7" d="M0 -48 L0 -66"/>
+      <path fill="none" stroke="#c9d0d4" stroke-width="3.4" d="M0 -48 L0 -66"/>
+      <path class="o" style="stroke-width:2.2" fill="#c9d0d4" d="M-9 -71 L9 -71 L9 -66 L-9 -66 Z M-9 40 L9 40 L9 45 L-9 45 Z"/>
+      <circle class="o" style="stroke-width:1.8" fill="#8d9aa3" cx="0" cy="-48" r="5"/>
+    </g>
+  </g>
+
+  <g id="arm_front" data-parent="torso" transform="translate(10 -72)">
+    <path class="o" fill="#f08a34" d="M-6 -4 Q-8 6 -3 12 L11 21 L17 13 L5 2 Q3 -5 -6 -4 Z"/>
+    <path class="n" fill="#dfe5e8" d="M4 13.6 L9 6.4 L12.4 9 L7.4 16 Z"/>
+    <circle class="o" fill="#efc19c" cx="16" cy="20" r="5.8"/>
+  </g>
+</svg>

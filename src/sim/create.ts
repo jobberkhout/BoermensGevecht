@@ -32,6 +32,7 @@ function createSide(faction: FactionId, seed: number): SideState {
     rushUntil: 0,
     shelterUntil: 0,
     shelterPercent: 100,
+    ceilingUntil: 0,
     luck: seed >>> 0,
   };
 }

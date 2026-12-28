@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-122 -134 244 140" data-rig="vehicle">
+  <title>Vierkant Groen: drie fietsers die tegelijk groen kregen en sindsdien een voertuig zijn. Het stoplicht is meegekomen</title>
+  <style>
+    .o { stroke: #2b1b16; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+    .t { stroke: #2b1b16; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+    .n { stroke: none; }
+  </style>
+
+  <g id="chassis" transform="translate(0 0)"/>
+
+  <!-- The traffic light they took along. Joint at the foot of its pole. -->
+  <g id="light" data-parent="body" transform="translate(-36 -40)">
+    <path class="t" style="stroke-width:7" d="M0 0 L0 -52"/>
+    <path fill="none" stroke="#c9d0d4" stroke-width="3.4" stroke-linecap="round" d="M0 0 L0 -52"/>
+    <rect class="o" fill="#2b2e36" x="-10" y="-90" width="20" height="42" rx="4"/>
+    <circle class="o" style="stroke-width:1.6" fill="#5c1f1c" cx="0" cy="-82" r="5"/>
+    <circle class="o" style="stroke-width:1.6" fill="#5e4a18" cx="0" cy="-69.4" r="5"/>
+    <circle class="o" style="stroke-width:1.6" fill="#47e06a" cx="0" cy="-56.6" r="5.4"/>
+    <circle class="n" fill="#d3ffd9" cx="-1.6" cy="-58.4" r="1.8"/>
+  </g>
+  <g id="glow" data-parent="light" transform="translate(-36 -96.6)">
+    <circle fill="none" stroke="#47e06a" stroke-width="2.6" cx="0" cy="0" r="10"/>
+  </g>
+
+  <g id="wheel_back" data-parent="chassis" transform="translate(-90 -21)">
+    <circle fill="none" stroke="#2b1b16" stroke-width="6.4" cx="0" cy="0" r="17.6"/>
+    <circle fill="none" stroke="#5a6068" stroke-width="2" cx="0" cy="0" r="17.6"/>
+    <path fill="none" stroke="#8a929a" stroke-width="1.2" d="M0 0 L17.5 0.0 M0 0 L15.2 8.7 M0 0 L8.8 15.2 M0 0 L0.0 17.5 M0 0 L-8.7 15.2 M0 0 L-15.2 8.7 M0 0 L-17.5 0.0 M0 0 L-15.2 -8.7 M0 0 L-8.8 -15.2 M0 0 L-0.0 -17.5 M0 0 L8.8 -15.2 M0 0 L15.2 -8.8"/>
+    <circle class="o" style="stroke-width:2" fill="#c9d0d4" cx="0" cy="0" r="3.4"/>
+    <path class="n" fill="#ff9d2e" d="M-2 -13.6 L2 -13.6 L2 -10.4 L-2 -10.4 Z M-2 13.6 L2 13.6 L2 10.4 L-2 10.4 Z"/>
+  </g>
+  <g id="wheel_b" data-parent="chassis" transform="translate(-30 -21)">
+    <circle fill="none" stroke="#2b1b16" stroke-width="6.4" cx="0" cy="0" r="17.6"/>
+    <circle fill="none" stroke="#5a6068" stroke-width="2" cx="0" cy="0" r="17.6"/>
+    <path fill="none" stroke="#8a929a" stroke-width="1.2" d="M0 0 L17.5 0.0 M0 0 L15.2 8.7 M0 0 L8.8 15.2 M0 0 L0.0 17.5 M0 0 L-8.7 15.2 M0 0 L-15.2 8.7 M0 0 L-17.5 0.0 M0 0 L-15.2 -8.7 M0 0 L-8.8 -15.2 M0 0 L-0.0 -17.5 M0 0 L8.8 -15.2 M0 0 L15.2 -8.8"/>
+    <circle class="o" style="stroke-width:2" fill="#c9d0d4" cx="0" cy="0" r="3.4"/>
+    <path class="n" fill="#ff9d2e" d="M-2 -13.6 L2 -13.6 L2 -10.4 L-2 -10.4 Z M-2 13.6 L2 13.6 L2 10.4 L-2 10.4 Z"/>
+  </g>
+  <g id="wheel_c" data-parent="chassis" transform="translate(30 -21)">
+    <circle fill="none" stroke="#2b1b16" stroke-width="6.4" cx="0" cy="0" r="17.6"/>
+    <circle fill="none" stroke="#5a6068" stroke-width="2" cx="0" cy="0" r="17.6"/>
+    <path fill="none" stroke="#8a929a" stroke-width="1.2" d="M0 0 L17.5 0.0 M0 0 L15.2 8.7 M0 0 L8.8 15.2 M0 0 L0.0 17.5 M0 0 L-8.7 15.2 M0 0 L-15.2 8.7 M0 0 L-17.5 0.0 M0 0 L-15.2 -8.7 M0 0 L-8.8 -15.2 M0 0 L-0.0 -17.5 M0 0 L8.8 -15.2 M0 0 L15.2 -8.8"/>
+    <circle class="o" style="stroke-width:2" fill="#c9d0d4" cx="0" cy="0" r="3.4"/>
+    <path class="n" fill="#ff9d2e" d="M-2 -13.6 L2 -13.6 L2 -10.4 L-2 -10.4 Z M-2 13.6 L2 13.6 L2 10.4 L-2 10.4 Z"/>
+  </g>
+  <g id="wheel_front" data-parent="chassis" transform="translate(90 -21)">
+    <circle fill="none" stroke="#2b1b16" stroke-width="6.4" cx="0" cy="0" r="17.6"/>
+    <circle fill="none" stroke="#5a6068" stroke-width="2" cx="0" cy="0" r="17.6"/>
+    <path fill="none" stroke="#8a929a" stroke-width="1.2" d="M0 0 L17.5 0.0 M0 0 L15.2 8.7 M0 0 L8.8 15.2 M0 0 L0.0 17.5 M0 0 L-8.7 15.2 M0 0 L-15.2 8.7 M0 0 L-17.5 0.0 M0 0 L-15.2 -8.7 M0 0 L-8.8 -15.2 M0 0 L-0.0 -17.5 M0 0 L8.8 -15.2 M0 0 L15.2 -8.8"/>
+    <circle class="o" style="stroke-width:2" fill="#c9d0d4" cx="0" cy="0" r="3.4"/>
+    <path class="n" fill="#ff9d2e" d="M-2 -13.6 L2 -13.6 L2 -10.4 L-2 -10.4 Z M-2 13.6 L2 13.6 L2 10.4 L-2 10.4 Z"/>
+  </g>
+
+  <!-- Three frames, grown together. Joint in the middle. -->
+  <g id="body" data-parent="chassis" transform="translate(0 -40)">
+    <g transform="translate(0 40)">
+      <path class="t" style="stroke-width:7.4" d="M-90 -21 L-74 -50 L-62 -22 L-90 -21 M-62 -22 L-42 -52 M-44 -58 L-30 -21"/>
+      <path fill="none" stroke="#1f8a4c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="M-90 -21 L-74 -50 L-62 -22 L-90 -21 M-62 -22 L-42 -52 M-44 -58 L-30 -21"/>
+      <path class="t" style="stroke-width:7.4" d="M90 -21 L78 -58 M76 -52 L56 -22 L30 -21 L46 -50 L56 -22"/>
+      <path fill="none" stroke="#2f6db4" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="M90 -21 L78 -58 M76 -52 L56 -22 L30 -21 L46 -50 L56 -22"/>
+      <path class="t" style="stroke-width:7.4" d="M30 -21 L14 -50 L2 -22 L30 -21 M2 -22 L-18 -52 M-16 -58 L-30 -21"/>
+      <path fill="none" stroke="#d63a2f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="M30 -21 L14 -50 L2 -22 L30 -21 M2 -22 L-18 -52 M-16 -58 L-30 -21"/>
+      <!-- saddles and handlebars -->
+      <path class="o" style="stroke-width:2.2" fill="#3a3029" d="M-84 -54 L-64 -54 Q-62 -50 -66 -49.6 L-80 -49 Z M36 -54 L56 -54 Q58 -50 54 -49.6 L40 -49 Z M4 -54 L24 -54 L20 -49 L6 -49.6 Q2 -50 4 -54 Z"/>
+      <path class="t" style="stroke-width:4" d="M-44 -58 L-36 -62 M-16 -58 L-24 -62 M78 -58 L86 -62"/>
+      <!-- somebody's lock, holding all of it together now -->
+      <path class="t" style="stroke-width:6.4" d="M-34 -44 Q-24 -36 -14 -46"/>
+      <path fill="none" stroke="#f0b429" stroke-width="3" stroke-linecap="round" d="M-34 -44 Q-24 -36 -14 -46"/>
+      <!-- luggage carrier with a crate of eggs -->
+      <path class="o" fill="#e8543f" d="M-116 -52 L-88 -52 L-90 -36 L-114 -36 Z"/>
+      <path class="t" style="stroke:#a8321f" d="M-114 -46 L-90 -46 M-113 -41 L-91 -41"/>
+      <!-- the big front crate: supper -->
+      <g transform="translate(94 -58)"><g transform="scale(0.62)">
+        <ellipse class="o" style="stroke-width:3.54839" fill="#c07a2c" cx="0" cy="0" rx="12" ry="11"/>
+        <path class="n" fill="#dc9a44" d="M-9 -3 Q-6 -9 1 -9 Q-4 -5 -6 1 Z"/>
+        <circle class="n" fill="#94591c" cx="3" cy="-5" r="1.3"/><circle class="n" fill="#94591c" cx="-3" cy="4" r="1.3"/><circle class="n" fill="#94591c" cx="5" cy="4" r="1.2"/><circle class="n" fill="#94591c" cx="-7" cy="1" r="1"/>
+      </g></g><g transform="translate(106 -58)"><g transform="scale(0.62)">
+        <ellipse class="o" style="stroke-width:3.54839" fill="#c07a2c" cx="0" cy="0" rx="12" ry="11"/>
+        <path class="n" fill="#dc9a44" d="M-9 -3 Q-6 -9 1 -9 Q-4 -5 -6 1 Z"/>
+        <circle class="n" fill="#94591c" cx="3" cy="-5" r="1.3"/><circle class="n" fill="#94591c" cx="-3" cy="4" r="1.3"/><circle class="n" fill="#94591c" cx="5" cy="4" r="1.2"/><circle class="n" fill="#94591c" cx="-7" cy="1" r="1"/>
+      </g></g><g transform="translate(100 -64)"><g transform="scale(0.62)">
+        <ellipse class="o" style="stroke-width:3.54839" fill="#c07a2c" cx="0" cy="0" rx="12" ry="11"/>
+        <path class="n" fill="#dc9a44" d="M-9 -3 Q-6 -9 1 -9 Q-4 -5 -6 1 Z"/>
+        <circle class="n" fill="#94591c" cx="3" cy="-5" r="1.3"/><circle class="n" fill="#94591c" cx="-3" cy="4" r="1.3"/><circle class="n" fill="#94591c" cx="5" cy="4" r="1.2"/><circle class="n" fill="#94591c" cx="-7" cy="1" r="1"/>
+      </g></g>
+      <path class="o" fill="#b98a4e" d="M84 -56 L117 -56 L114 -38 L87 -38 Z"/>
+      <path class="t" style="stroke:#8a6236" d="M85.4 -50 L115.6 -50 M86.4 -44 L114.8 -44"/>
+    </g>
+  </g>
+
+  <!-- A: yellow raincoat, whatever the weather. Joint at the saddle. -->
+  <g id="leg_a" data-parent="body" transform="translate(-72 -54)">
+    <g transform="scale(1 1)">
+      <path class="o" fill="#3d5a80" d="M-6 -5 L5 -6 Q17 -2 18 6 L15 28 L7 28 L8 9 L-4 6 Z"/>
+      <path class="o" fill="#fbfbf6" d="M6 27 L15 27 Q23 28 23 33 L6 33 Z"/>
+    </g>
+  </g>
+
+  <g id="rider_a" data-parent="body" transform="translate(-72 -54)">
+    <path class="o" fill="#ffc53a" d="M-13 5 Q-16 -18 -7 -31 Q3 -35 9 -29 Q14 -14 10 5 Z"/>
+    <path class="n" fill="#ffd976" d="M-10 2 Q-12 -16 -5 -28 Q-3 -18 -4 2 Z"/>
+    <path class="o" fill="#ffc53a" d="M-2 -25 Q5 -28 8 -22 L31 -14 L30 -7 L4 -12 Z"/>
+    <circle class="o" fill="#efbd95" cx="32" cy="-10" r="4.2"/>
+    <circle class="o" fill="#efbd95" cx="4" cy="-44" r="12"/>
+    <path class="o" fill="#ffc53a" d="M-6 -32 Q-14 -42 -9 -52 Q-2 -60 9 -57 L8 -50 Q-1 -50 -1 -42 Q-1 -36 3 -32 Z"/>
+    <circle class="n" fill="#2b1b16" cx="9.6" cy="-45" r="1.6"/>
+    <path class="t" style="stroke-width:2" d="M6.6 -49.4 L12.4 -48"/>
+    <path class="o" fill="#efbd95" d="M15 -46 Q21 -43 15.6 -40"/>
+    <path class="o" style="stroke-width:1.6" fill="#7a2a20" d="M7 -38 Q11 -40.6 14 -37.6 Q11 -34 7 -38 Z"/>
+  </g>
+
+  <!-- B: going the other way, and in the right. Joint at the saddle. -->
+  <g id="leg_b" data-parent="body" transform="translate(12 -54)">
+    <g transform="scale(-1 1)">
+      <path class="o" fill="#2b2e36" d="M-6 -5 L5 -6 Q17 -2 18 6 L15 28 L7 28 L8 9 L-4 6 Z"/>
+      <path class="o" fill="#e8543f" d="M6 27 L15 27 Q23 28 23 33 L6 33 Z"/>
+    </g>
+  </g>
+
+  <g id="rider_b" data-parent="body" transform="translate(12 -54)">
+    <g transform="scale(-1 1)">
+      <path class="o" fill="#2f8f7c" d="M-12 5 Q-15 -18 -7 -31 Q3 -35 9 -29 Q14 -14 10 5 Z"/>
+      <path class="n" fill="#4db29d" d="M-9.6 2 Q-12 -16 -5 -28 Q-3 -18 -4 2 Z"/>
+      <circle class="o" fill="#a8683f" cx="4" cy="-44" r="12"/>
+      <path class="o" fill="#2e211c" d="M-7 -36 Q-16 -40 -12 -50 Q-10 -60 3 -59 Q14 -59 15 -50 Q6 -52 0 -46 Q-3 -40 -7 -36 Z"/>
+      <!-- headphones: did not hear a thing -->
+      <path fill="none" stroke="#2b1b16" stroke-width="5.4" d="M-3 -42 Q-6 -60 6 -58.6"/>
+      <path fill="none" stroke="#ff7ab0" stroke-width="2.6" d="M-3 -42 Q-6 -60 6 -58.6"/>
+      <circle class="o" style="stroke-width:2" fill="#ff7ab0" cx="-2" cy="-42" r="4.4"/>
+      <circle class="n" fill="#2b1b16" cx="9.4" cy="-45" r="1.6"/>
+      <path class="t" style="stroke-width:2" d="M6 -48.6 L12.6 -50"/>
+      <path class="o" fill="#a8683f" d="M15 -46 Q21 -43 15.6 -40"/>
+      <path class="o" style="stroke-width:1.6" fill="#7a2a20" d="M6 -38.6 Q10 -34 14.6 -38.6 Q10 -37 6 -38.6 Z"/>
+    </g>
+  </g>
+  <!-- Her arm, pointing out whose turn it was. Joint at her shoulder. -->
+  <g id="arm_b" data-parent="rider_b" transform="translate(8 -78)">
+    <path class="o" fill="#2f8f7c" d="M4 -4 Q-2 -7 -5 -2 L-22 -8 L-24 -1 L-3 9 Q5 6 4 -4 Z"/>
+    <circle class="o" fill="#a8683f" cx="-25" cy="-6" r="4.2"/>
+    <path class="t" style="stroke-width:5" d="M-28 -8 L-34 -11"/>
+    <path fill="none" stroke="#a8683f" stroke-width="2.6" stroke-linecap="round" d="M-28 -8 L-34 -11"/>
+  </g>
+
+  <!-- C: suit, tie over the shoulder, late. Joint at the saddle. -->
+  <g id="leg_c" data-parent="body" transform="translate(47 -54)">
+    <g transform="scale(1 1)">
+      <path class="o" fill="#4c5364" d="M-6 -5 L5 -6 Q17 -2 18 6 L15 28 L7 28 L8 9 L-4 6 Z"/>
+      <path class="o" fill="#2b2320" d="M6 27 L15 27 Q23 28 23 33 L6 33 Z"/>
+    </g>
+  </g>
+
+  <g id="rider_c" data-parent="body" transform="translate(47 -54)">
+    <path class="o" fill="#5d667a" d="M-13 5 Q-16 -18 -7 -31 Q3 -35 9 -29 Q14 -14 10 5 Z"/>
+    <path class="n" fill="#7a8499" d="M-10 2 Q-12 -16 -5 -28 Q-3 -18 -4 2 Z"/>
+    <path class="o" style="stroke-width:2" fill="#ffffff" d="M2 -32 L10 -29 L8 -20 Z"/>
+    <path class="o" style="stroke-width:1.8" fill="#d63a2f" d="M4 -31 Q-8 -34 -18 -26 L-15 -21 Q-6 -27 5 -27 Z"/>
+    <path class="o" fill="#5d667a" d="M-2 -25 Q5 -28 8 -22 L32 -13 L31 -6 L4 -12 Z"/>
+    <circle class="o" fill="#e3a57d" cx="34" cy="-9" r="4.2"/>
+    <circle class="o" fill="#e3a57d" cx="4" cy="-44" r="12"/>
+    <path class="o" fill="#4a3426" d="M-8 -40 Q-14 -56 2 -57.6 Q14 -58 15 -50 Q8 -52 2 -49 Q-4 -46 -4 -40 Z"/>
+    <circle class="n" fill="#2b1b16" cx="10" cy="-45" r="1.6"/>
+    <path class="t" style="stroke-width:2.2" d="M6 -49 L13 -47.4"/>
+    <path class="o" fill="#e3a57d" d="M15 -46 Q21 -43 15.6 -40"/>
+    <path class="t" style="stroke-width:2" d="M8 -37 L14 -37.6"/>
+  </g>
+</svg>

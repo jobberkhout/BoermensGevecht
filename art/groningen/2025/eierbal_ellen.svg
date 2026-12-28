@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -136 112 142" data-rig="humanoid">
+  <title>Eierbal-Ellen: papieren muts, geel schort, een frituurmand in de ene hand en een eierbal in de andere</title>
+  <style>
+    .o { stroke: #2b1b16; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+    .t { stroke: #2b1b16; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+    .n { stroke: none; }
+  </style>
+
+  <g id="hips" transform="translate(0 -38)"/>
+
+  <!-- The frying basket, still dripping. Joint in her far hand. -->
+  <g id="basket" data-parent="arm_back" transform="translate(-24 -50)">
+    <path class="t" style="stroke-width:5.6" d="M0 0 L-3 -16"/>
+    <path fill="none" stroke="#e8543f" stroke-width="2.8" stroke-linecap="round" d="M0 0 L-3 -16"/>
+    <g transform="translate(-14 -29)"><g transform="scale(0.72)">
+        <ellipse class="o" style="stroke-width:3.05556" fill="#c07a2c" cx="0" cy="0" rx="12" ry="11"/>
+        <path class="n" fill="#dc9a44" d="M-9 -3 Q-6 -9 1 -9 Q-4 -5 -6 1 Z"/>
+        <circle class="n" fill="#94591c" cx="3" cy="-5" r="1.3"/><circle class="n" fill="#94591c" cx="-3" cy="4" r="1.3"/><circle class="n" fill="#94591c" cx="5" cy="4" r="1.2"/><circle class="n" fill="#94591c" cx="-7" cy="1" r="1"/>
+      </g></g>
+    <g transform="translate(2 -30)"><g transform="scale(0.72)">
+        <ellipse class="o" style="stroke-width:3.05556" fill="#c07a2c" cx="0" cy="0" rx="12" ry="11"/>
+        <path class="n" fill="#dc9a44" d="M-9 -3 Q-6 -9 1 -9 Q-4 -5 -6 1 Z"/>
+        <circle class="n" fill="#94591c" cx="3" cy="-5" r="1.3"/><circle class="n" fill="#94591c" cx="-3" cy="4" r="1.3"/><circle class="n" fill="#94591c" cx="5" cy="4" r="1.2"/><circle class="n" fill="#94591c" cx="-7" cy="1" r="1"/>
+      </g></g>
+    <g transform="translate(-6 -35)"><g transform="scale(0.72)">
+        <ellipse class="o" style="stroke-width:3.05556" fill="#c07a2c" cx="0" cy="0" rx="12" ry="11"/>
+        <path class="n" fill="#dc9a44" d="M-9 -3 Q-6 -9 1 -9 Q-4 -5 -6 1 Z"/>
+        <circle class="n" fill="#94591c" cx="3" cy="-5" r="1.3"/><circle class="n" fill="#94591c" cx="-3" cy="4" r="1.3"/><circle class="n" fill="#94591c" cx="5" cy="4" r="1.2"/><circle class="n" fill="#94591c" cx="-7" cy="1" r="1"/>
+      </g></g>
+    <path class="o" fill="#d5dde2" d="M-26 -30 L14 -30 L9 -13 L-21 -13 Z"/>
+    <path class="t" style="stroke:#8a979f;stroke-width:1.3" d="M-19 -29 L-15 -14 M-12 -29 L-10 -14 M-5 -29 L-5 -14 M2 -29 L1 -14 M9 -29 L6 -14 M-25 -24 L13 -24 M-23.6 -19 L11 -19"/>
+  </g>
+
+  <g id="arm_back" data-parent="torso" transform="translate(-10 -72)">
+    <path class="o" fill="#d9dfe4" d="M-6 -3 Q-14 4 -16 12 L-7 17 Q-1 9 5 2 Z"/>
+    <path class="o" fill="#d9a07a" d="M-17 11 L-7 16 L-10 23 L-18 20 Z"/>
+    <circle class="o" fill="#d9a07a" cx="-14" cy="22" r="5.4"/>
+  </g>
+
+  <!-- Black trousers, white clogs from the canteen shop. -->
+  <g id="leg_back" data-parent="hips" transform="translate(-6 -38)">
+    <path class="o" fill="#2f333d" d="M-7.5 -3 L7.5 -3 L6.5 30 L-6.5 30 Z"/>
+    <path class="o" fill="#dfe3e6" d="M-8 38 L-8 32 Q-7 28.6 -2 28.6 L5 29 Q14 30 15 35 L15 38 Z"/>
+  </g>
+  <g id="leg_front" data-parent="hips" transform="translate(6 -38)">
+    <path class="o" fill="#3d424f" d="M-7.5 -3 L7.5 -3 L6.5 30 L-6.5 30 Z"/>
+    <path class="o" fill="#ffffff" d="M-8 38 L-8 32 Q-7 28.6 -2 28.6 L5 29 Q14 30 15 35 L15 38 Z"/>
+    <path class="n" fill="#c3ccd2" d="M-7 35.6 L14 35.6 L14 37 L-7 37 Z"/>
+  </g>
+
+  <!-- White tunic, a yellow apron with an eierbal on it. -->
+  <g id="torso" data-parent="hips" transform="translate(0 -40)">
+    <path class="o" fill="#f3f5f6" d="M-18 8 Q-22 -10 -17 -27 Q-13 -37 0 -37 Q14 -37 18 -27 Q23 -10 19 8 Z"/>
+    <path class="n" fill="#d9dfe4" d="M-15 6 Q-19 -10 -14 -26 Q-11 -30 -9 -31 Q-12 -14 -10 6 Z"/>
+    <path class="o" fill="#ffc53a" d="M-9 -26 L12 -26 L13 -13 Q20 -4 19 12 L-13 12 Q-14 -4 -9 -13 Z"/>
+    <path class="n" fill="#ffd976" d="M-7 -24 L-3 -24 L-3.6 -13 Q-9 -4 -9 10 L-11.6 10 Q-12 -4 -7 -13 Z"/>
+    <path class="t" style="stroke:#e8543f;stroke-width:2.4" d="M-12.6 8 L18.4 8"/>
+    <circle class="o" style="stroke-width:1.8" fill="#c07a2c" cx="4" cy="-6" r="7"/>
+    <path class="n" fill="#ffffff" d="M4 -12 Q10 -11 10.4 -5 Q10 0 5 1 Q1 -5 4 -12 Z"/>
+    <circle class="n" fill="#ffb81f" cx="7" cy="-5.6" r="2.4"/>
+    <path class="t" style="stroke-width:2.6;stroke:#ffc53a" d="M-8 -26 L-7 -35 M11 -26 L10 -35"/>
+    <path class="n" fill="#c98a2c" fill-opacity="0.7" d="M-6 0 Q-3 -3 -1 0 Q-3 3 -6 0 Z M13 3 Q15 0 17 3 Q15 5 13 3 Z"/>
+  </g>
+
+  <g id="head" data-parent="torso" transform="translate(1 -76)">
+    <rect class="o" fill="#d49a72" x="-5" y="-6" width="10" height="9" rx="2"/>
+    <!-- a bun as big as an eierbal -->
+    <circle class="o" fill="#d9662c" cx="-15" cy="-30" r="9"/>
+    <path class="n" fill="#ee8a4e" d="M-20 -32 Q-17 -38 -11 -37 Q-15 -33 -16 -29 Z"/>
+    <ellipse class="o" fill="#f1c3a0" cx="2" cy="-21" rx="17.5" ry="17.5"/>
+    <path class="o" fill="#d9662c" d="M-14.4 -14 Q-20 -36 0 -38 Q18 -38 19 -26 Q8 -31 -2 -27 Q-9 -23 -10 -13 Q-12.6 -10 -14.4 -14 Z"/>
+    <!-- the paper hat -->
+    <path class="o" fill="#ffffff" d="M-14 -33 L17 -36 L14 -50 Q0 -53 -12 -47 Z"/>
+    <path class="n" fill="#e8543f" d="M-13.4 -36 L16.4 -39 L15.8 -42.4 L-13 -39.4 Z"/>
+    <path class="t" style="stroke:#c9d0d4;stroke-width:1.4" d="M-3 -49 L-2 -40 M6 -50 L7 -41"/>
+    <!-- big hoop, big lashes, a grin that knows your order -->
+    <circle fill="none" stroke="#2b1b16" stroke-width="4" cx="-9" cy="-11" r="4.6"/>
+    <circle fill="none" stroke="#ffd21f" stroke-width="2" cx="-9" cy="-11" r="4.6"/>
+    <ellipse class="n" fill="#e0604a" fill-opacity="0.45" cx="5" cy="-13.4" rx="4.4" ry="2.8"/>
+    <circle class="n" fill="#2b1b16" cx="10" cy="-20" r="2"/>
+    <circle class="n" fill="#2b1b16" cx="18" cy="-20" r="1.8"/>
+    <path class="t" style="stroke-width:2" d="M5.6 -22.6 Q9.6 -26 13.4 -22.4 M15.6 -22.6 Q18 -25.4 20.6 -23 M5.6 -22.6 L3 -24.4"/>
+    <path class="n" fill="#5aa6b8" fill-opacity="0.7" d="M6 -24 Q9.6 -28.6 13.6 -24.4 Q9.6 -26 6 -24 Z"/>
+    <path class="o" fill="#f1c3a0" d="M19.4 -18.6 Q25 -15.6 19.6 -12.6"/>
+    <path class="o" style="stroke-width:1.8" fill="#c22f3f" d="M6 -9.6 Q12 -2.6 18.6 -9.6 Q12 -7.6 6 -9.6 Z"/>
+  </g>
+
+  <!-- The one she is about to throw. Joint in her hand. -->
+  <g id="ball" data-parent="arm_front" transform="translate(32 -62)">
+    <g transform="translate(2 -4)"><g transform="scale(1)">
+        <ellipse class="o" style="stroke-width:2.2" fill="#c07a2c" cx="0" cy="0" rx="12" ry="11"/>
+        <path class="n" fill="#dc9a44" d="M-9 -3 Q-6 -9 1 -9 Q-4 -5 -6 1 Z"/>
+        <circle class="n" fill="#94591c" cx="3" cy="-5" r="1.3"/><circle class="n" fill="#94591c" cx="-3" cy="4" r="1.3"/><circle class="n" fill="#94591c" cx="5" cy="4" r="1.2"/><circle class="n" fill="#94591c" cx="-7" cy="1" r="1"/>
+      </g></g>
+    <path class="t" style="stroke:#d8cbb4;stroke-width:1.6" d="M-3 -17 Q-6 -21 -3 -25 M5 -17 Q8 -21 5 -25"/>
+  </g>
+  <g id="arm_front" data-parent="torso" transform="translate(10 -72)">
+    <path class="o" fill="#f3f5f6" d="M-6 -4 Q-8 5 -3 10 L7 13 L11 3 Q4 -5 -6 -4 Z"/>
+    <path class="o" fill="#f1c3a0" d="M5 12 L9 3 L21 5 L20 13 Z"/>
+    <circle class="o" fill="#f1c3a0" cx="21" cy="9" r="5.6"/>
+    <circle data-mount="hand" fill="none" cx="24" cy="6" r="1"/>
+  </g>
+</svg>

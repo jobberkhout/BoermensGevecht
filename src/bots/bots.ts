@@ -54,6 +54,7 @@ function special(s: SimState, side: Side): Command | null {
     case 'barrage':
     case 'conga':
     case 'slow':
+    case 'stench':
       worth = foe.units.length >= 3;
       break;
     case 'blind':
@@ -123,6 +124,14 @@ function special(s: SimState, side: Side): Command | null {
       worth = theirs !== undefined && (theirs.pos >= (LANE * 6) / 10 || (foe.units.length >= 3 && fighting >= 2));
       break;
     }
+    case 'ceiling':
+      // Worth it against whatever flies: throwers on the lane, or an army of its own under the enemy's turrets.
+      worth = foe.units.filter((u) => unitDef(u.def).shot || unitDef(u.def).toss).length >= 2 || (foe.turrets.some((t) => t) && me.units.filter((u) => u.pos >= LANE / 2).length >= 3);
+      break;
+    case 'quake':
+      // It hits everyone, so only with clearly more of them on the lane, and never with a base that could not take the crack.
+      worth = foe.units.length >= me.units.length + 2 && foe.units.length >= 3 && me.baseHp * 5 >= me.baseMaxHp;
+      break;
     case 'shelter':
       // The storm barrier: for a fight that is on.
       worth = fighting >= 2 && foe.units.length >= 2;

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-46 -132 108 138" data-rig="humanoid">
+  <title>Rooier Reint: een blauwe overall, een pet, een bietenvork en aan elke klomp een halve akker klei</title>
+  <style>
+    .o { stroke: #2b1b16; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+    .t { stroke: #2b1b16; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+    .n { stroke: none; }
+  </style>
+
+  <g id="hips" transform="translate(0 -38)"/>
+
+  <!-- The far arm, thumb behind his braces. No hurry. -->
+  <g id="arm_back" data-parent="torso" transform="translate(-10 -72)">
+    <g transform="rotate(16)">
+      <path class="o" fill="#8d9ba8" d="M-6 -3 Q-8 9 -6 19 L6 19 Q8 9 6 -3 Z"/>
+      <circle class="o" fill="#d99a72" cx="0" cy="24" r="5.6"/>
+    </g>
+  </g>
+
+  <!-- Blue overall legs, brown up to the knee. -->
+  <g id="leg_back" data-parent="hips" transform="translate(-6 -38)">
+    <path class="o" fill="#33588c" d="M-8.5 -3 L8.5 -3 L7.5 29 L-7.5 29 Z"/>
+    <path class="n" fill="#6d5140" d="M-6.6 15 Q-3 11 0 15 Q3 18 6.8 14 L6.4 27.6 L-6.4 27.6 Z"/>
+    <path class="o" fill="#c08a45" d="M-9.5 34 Q-10 26.6 -4 26.6 L4 27 Q12 28 17 26 Q20 27.6 18.6 32 Q17 36 11 36.4 L-7 36.4 Z"/>
+    <path class="n" fill="#d9a860" d="M3 28.6 Q11 30 16.4 28 Q14 31.4 4 31 Z"/>
+    <!-- half a field of clay -->
+    <path class="o" fill="#5c4433" d="M-13.5 38 Q-16 32 -10.6 30.6 Q-6 31 -4 34 Q1 31 6 34.4 Q11 31.4 16 34 Q22 34 20 38 Z"/>
+    <path class="n" fill="#7a5c46" d="M-11.6 33.4 Q-8 31.6 -5.6 35 Q-9 35 -11.6 35.6 Z M8 35 Q12 33 15.6 35.4 Q12 36.4 8.6 36.6 Z"/>
+  </g>
+  <g id="leg_front" data-parent="hips" transform="translate(6 -38)">
+    <path class="o" fill="#4070ad" d="M-8.5 -3 L8.5 -3 L7.5 29 L-7.5 29 Z"/>
+    <path class="n" fill="#7a5c46" d="M-6.8 13 Q-4 17 -1 13.4 Q3 9 6.9 14 L6.4 27.6 L-6.4 27.6 Z"/>
+    <path class="t" style="stroke:#2e5285" d="M1 0 L1 11"/>
+    <path class="o" fill="#e0ab5a" d="M-9.5 34 Q-10 26.6 -4 26.6 L4 27 Q12 28 17 26 Q20 27.6 18.6 32 Q17 36 11 36.4 L-7 36.4 Z"/>
+    <path class="n" fill="#f2c97f" d="M3 28.6 Q11 30 16.4 28 Q14 31.4 4 31 Z"/>
+    <!-- half a field of clay -->
+    <path class="o" fill="#6d5140" d="M-13.5 38 Q-16 32 -10.6 30.6 Q-6 31 -4 34 Q1 31 6 34.4 Q11 31.4 16 34 Q22 34 20 38 Z"/>
+    <path class="n" fill="#8d6d55" d="M-11.6 33.4 Q-8 31.6 -5.6 35 Q-9 35 -11.6 35.6 Z M8 35 Q12 33 15.6 35.4 Q12 36.4 8.6 36.6 Z"/>
+  </g>
+
+  <!-- A checked shirt under the bib. -->
+  <g id="torso" data-parent="hips" transform="translate(0 -40)">
+    <path class="o" fill="#aebac4" d="M-17 8 Q-21 -14 -17 -30 Q-13 -38 0 -38 Q14 -38 18 -30 Q22 -14 18 8 Z"/>
+    <path class="t" style="stroke:#7f8f9c;stroke-width:1.2" d="M-17 -26 L17 -26 M-18.6 -18 L19 -18 M-14 -34 L-15 -12 M15 -34 L16 -12"/>
+    <path class="o" fill="#4070ad" d="M-18 8 Q-19.6 -4 -18.4 -11 L-11 -11 L-10 -28 L12 -28 L13 -11 L19.6 -11 Q21 -2 18.6 8 Z"/>
+    <path class="n" fill="#5c8bc6" d="M-8 -26 L10 -26 L10.2 -22 L-8.2 -22 Z"/>
+    <path class="t" style="stroke:#2e5285" d="M-4 -19 L7 -19 L7 -10 Q1.6 -7 -4 -10 Z"/>
+    <path class="o" fill="#4070ad" d="M-10 -28 L-11 -37 L-6.6 -37.6 L-6 -28 Z"/>
+    <path class="o" fill="#4070ad" d="M8 -28 L9 -37.6 L13 -37 L12 -28 Z"/>
+    <circle class="o" style="stroke-width:1.4" fill="#d9dfe3" cx="-8" cy="-27" r="2"/>
+    <circle class="o" style="stroke-width:1.4" fill="#d9dfe3" cx="10" cy="-27" r="2"/>
+    <!-- a red handkerchief out of the bib pocket, and a splash of field -->
+    <path class="o" style="stroke-width:1.8" fill="#d63a2f" d="M-2 -19 L0 -25 L2.4 -21 L5 -25.4 L6 -19 Z"/>
+    <path class="n" fill="#7a5c46" d="M-15 2 Q-10 -3 -6 2 Q-9 7 -15 6 Z M9 0 Q13 -3 15.6 1 Q13 5 9.6 3.6 Z"/>
+  </g>
+
+  <g id="head" data-parent="torso" transform="translate(1 -76)">
+    <rect class="o" fill="#c4825c" x="-5" y="-6" width="11" height="9" rx="2"/>
+    <ellipse class="o" fill="#e3a57d" cx="2" cy="-21" rx="18.5" ry="17.5"/>
+    <ellipse class="o" fill="#e3a57d" cx="-9" cy="-18" rx="3.6" ry="5"/>
+    <ellipse class="n" fill="#dd5f48" fill-opacity="0.55" cx="6" cy="-13.6" rx="5" ry="3.2"/>
+    <!-- grey stubble -->
+    <path class="n" fill="#8f8378" fill-opacity="0.55" d="M-6 -12 Q-2 -4 6 -3.6 Q15 -3.6 19.6 -11 Q14 -7 8 -7.6 Q0 -8 -6 -12 Z"/>
+    <!-- the cap, worn since confirmation -->
+    <path class="o" fill="#4a5a48" d="M-18 -24 Q-21 -42 0 -43 Q16 -43.4 20 -30 L29 -26 Q30.4 -22.6 26 -22.4 Q8 -28 -18 -24 Z"/>
+    <path class="n" fill="#64775f" d="M-13 -33 Q-6 -40.6 8 -39.6 Q-3 -37.6 -10 -29 Z"/>
+    <path class="t" style="stroke:#35432f" d="M-17 -27 Q4 -32 20 -28.6"/>
+    <!-- eyes that have seen worse -->
+    <path class="n" fill="#ffffff" d="M7 -20 Q10 -23.4 13.4 -20 Q10 -17.4 7 -20 Z M16 -20 Q18.4 -23 20.4 -20 Q18.4 -17.6 16 -20 Z"/>
+    <circle class="n" fill="#2b1b16" cx="10.8" cy="-19.8" r="1.7"/>
+    <circle class="n" fill="#2b1b16" cx="18.8" cy="-19.8" r="1.6"/>
+    <path class="t" style="stroke-width:2" d="M6.4 -21 L14 -21.4 M15.6 -21.4 L20.8 -21"/>
+    <path class="o" fill="#d88f66" d="M19 -19 Q27 -15 20 -11.4"/>
+    <!-- a flat mouth and a straw in it -->
+    <path class="t" style="stroke-width:2.2" d="M6 -8.4 L17 -8.4"/>
+    <path fill="none" stroke="#e8c24a" stroke-width="2.2" stroke-linecap="round" d="M15 -8 L27 -5"/>
+  </g>
+
+  <!-- The beet fork, planted beside him. Joint in his hand. -->
+  <g id="fork" data-parent="arm_front" transform="translate(28 -50)">
+    <g transform="rotate(13)">
+    <path class="t" style="stroke-width:6.6" d="M0 46 L0 -42"/>
+    <path fill="none" stroke="#c79a5c" stroke-width="3.4" stroke-linecap="round" d="M0 46 L0 -42"/>
+    <path class="t" style="stroke-width:6" d="M-12 -46 L12 -46 M-12 -46 L-12 -70 M-4 -46 L-4 -72 M4 -46 L4 -72 M12 -46 L12 -70"/>
+    <path fill="none" stroke="#a9b2b8" stroke-width="2.6" stroke-linecap="round" d="M-12 -46 L12 -46 M-12 -46 L-12 -70 M-4 -46 L-4 -72 M4 -46 L4 -72 M12 -46 L12 -70"/>
+    <!-- little knobs on the tines, so the beets stay whole -->
+    <circle class="o" style="stroke-width:1.6" fill="#a9b2b8" cx="-12" cy="-71" r="2.6"/>
+    <circle class="o" style="stroke-width:1.6" fill="#a9b2b8" cx="-4" cy="-73" r="2.6"/>
+    <circle class="o" style="stroke-width:1.6" fill="#a9b2b8" cx="4" cy="-73" r="2.6"/>
+    <circle class="o" style="stroke-width:1.6" fill="#a9b2b8" cx="12" cy="-71" r="2.6"/>
+    <path class="n" fill="#6d5140" d="M-10 -50 Q-6 -56 -2 -50 Q3 -55 9 -49 Q0 -44 -10 -50 Z"/>
+    </g>
+  </g>
+
+  <!-- The near arm, his hand round the handle. -->
+  <g id="arm_front" data-parent="torso" transform="translate(10 -72)">
+    <path class="o" fill="#c3cdd6" d="M-6 -4 Q-7 6 -2 12 L12 20 Q17 18 16 12 L6 1 Q4 -5 -6 -4 Z"/>
+    <path class="t" style="stroke:#7f8f9c;stroke-width:1.2" d="M-3 1 L6 -1 M1 9 L10 4"/>
+    <path class="o" fill="#e3a57d" d="M9 13 L14 10 L21 19 L16 25 Z"/>
+    <circle class="o" fill="#e3a57d" cx="18" cy="22" r="6"/>
+  </g>
+</svg>

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-46 -138 106 144" data-rig="humanoid">
+  <title>De Schade-expert: bezoekershelm, regenjas, een vergrootglas voor de scheuren en een map voor het antwoord</title>
+  <style>
+    .o { stroke: #2b1b16; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+    .t { stroke: #2b1b16; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+    .n { stroke: none; }
+  </style>
+
+  <g id="hips" transform="translate(0 -38)"/>
+
+  <g id="leg_back" data-parent="hips" transform="translate(-6 -38)">
+    <path class="o" fill="#3a3f4c" d="M-7 -3 L7 -3 L6 31 L-6 31 Z"/>
+    <path class="o" fill="#5c3a24" d="M-7.6 38 L-7.6 32 Q-6 30 -3 30 L4 30 Q13 31 15 35.4 L15 38 Z"/>
+  </g>
+  <g id="leg_front" data-parent="hips" transform="translate(6 -38)">
+    <path class="o" fill="#4a5060" d="M-7 -3 L7 -3 L6 31 L-6 31 Z"/>
+    <!-- shoe covers: he will not take the clay home -->
+    <path class="o" fill="#a9d4ea" d="M-9 38 L-9 31 Q-8 28 -3 28 L5 28.6 Q14 30 16 35 L16 38 Z"/>
+    <path class="t" style="stroke:#6fa8c4;stroke-width:1.4" d="M-8 31 L6 31"/>
+  </g>
+  <!-- The raincoat, belted, a tape measure on the belt. -->
+  <g id="torso" data-parent="hips" transform="translate(0 -40)">
+    <path class="o" fill="#d6b98a" d="M-18 24 Q-21 -6 -16.6 -28 Q-12 -37 0 -37 Q13 -37 17 -28 Q21 -6 19 24 Z"/>
+    <path class="n" fill="#e8d1a8" d="M-13 -26 Q-10 -33 -3 -34 Q-9 -24 -10.6 21 L-15 21 Q-17 -6 -13 -26 Z"/>
+    <path class="o" style="stroke-width:2" fill="#ffffff" d="M-3 -37 L10 -36 L6 -21 Z"/>
+    <path class="o" style="stroke-width:1.8" fill="#2f6db4" d="M3 -36 L7.4 -35.6 L8 -22 L5.4 -18 L3 -22 Z"/>
+    <path class="o" fill="#d6b98a" d="M-6 -37 L4 -20 L-3 -16 L-11 -34 Z M11 -36.6 L7 -20 L13 -17 L16 -31 Z"/>
+    <path class="t" style="stroke:#a98a58" d="M5 -14 L5 23"/>
+    <path class="o" style="stroke-width:2" fill="#a98a58" d="M-19.4 -6 L19.4 -6 L19.6 0 L-19.6 0 Z"/>
+    <rect class="o" style="stroke-width:1.8" fill="#ffd21f" x="-14" y="-5" width="11" height="11" rx="2.4"/>
+    <circle class="n" fill="#2b1b16" cx="-8.6" cy="0.6" r="2"/>
+    <path class="t" style="stroke:#a98a58" d="M10 8 L17 7"/>
+  </g>
+
+  <g id="head" data-parent="torso" transform="translate(1 -76)">
+    <rect class="o" fill="#d49a72" x="-5" y="-6" width="10" height="9" rx="2"/>
+    <ellipse class="o" fill="#f1c9a8" cx="2" cy="-21" rx="17" ry="17.5"/>
+    <ellipse class="o" fill="#f1c9a8" cx="-9" cy="-18" rx="3.4" ry="4.8"/>
+    <path class="o" fill="#5a4634" d="M-14 -19 Q-16 -32 -6 -32 L4 -30 Q-5 -27 -8 -20 Q-11 -23 -14 -19 Z"/>
+    <circle class="n" fill="#2b1b16" cx="10" cy="-19.6" r="1.7"/>
+    <path class="t" style="stroke-width:2.2" d="M5 -25.4 L12 -26.8 M15.6 -26.8 L20 -26"/>
+    <path class="o" fill="#f1c9a8" d="M19 -18.4 Q25.6 -14.6 19.4 -11.6"/>
+    <!-- lips pressed together: that is not in the protocol -->
+    <path class="t" style="stroke-width:2.2" d="M8 -7.6 Q12 -9.4 16.6 -7.4"/>
+    <!-- the white visitor's helmet, on top of the hair rather than over it -->
+    <path class="o" fill="#ffffff" d="M-15 -31 Q-15 -50 3 -50 Q20 -50 20 -31 Z"/>
+    <path class="n" fill="#dfe5e8" d="M12 -48 Q18.6 -44 18.6 -32 L11 -32 Q14 -40 12 -48 Z"/>
+    <path class="o" fill="#ffffff" d="M-17 -33 L21 -33 Q28 -32.4 28 -28.6 L-16 -28.6 Z"/>
+    <path class="n" fill="#e0493b" d="M-1 -44 h9 v3 h-9 Z M-1 -39.4 h6 v2.4 h-6 Z"/>
+  </g>
+
+  <!-- The magnifying glass in front of his other eye. Joint at his far shoulder; the arm comes along. -->
+  <g id="arm_back" data-parent="torso" transform="translate(-6 -70)">
+    <path class="o" fill="#c4a572" d="M-4 -4 Q-8 6 0 9 L22 3 L31 -8 L25 -13 L17 -6 L4 -6 Z"/>
+    <circle class="o" fill="#f1c9a8" cx="29" cy="-13" r="5"/>
+    <path class="t" style="stroke-width:6.4" d="M29 -16 L28 -22"/>
+    <circle class="o" fill="#d9f1fb" cx="27" cy="-32" r="11.4"/>
+    <circle fill="none" stroke="#8d9aa3" stroke-width="2" cx="27" cy="-32" r="9"/>
+    <!-- the eye in it, four times as big -->
+    <ellipse class="n" fill="#ffffff" cx="27" cy="-32" rx="7.4" ry="6.6"/>
+    <circle class="n" fill="#4f7f5a" cx="28.4" cy="-31.6" r="4.4"/>
+    <circle class="n" fill="#2b1b16" cx="28.8" cy="-31.6" r="2.4"/>
+    <circle class="n" fill="#ffffff" cx="27.4" cy="-33.4" r="1.2"/>
+  </g>
+
+  <!-- The file. Joint in his hand. -->
+  <g id="file" data-parent="arm_front" transform="translate(27 -48)">
+    <g transform="rotate(-8)">
+      <path class="o" style="stroke-width:2" fill="#ffffff" d="M-4 -25 L20 -26 L21 1 L-4 1 Z"/>
+      <path class="o" fill="#eec878" d="M-7 -22 L2 -22 L5 -19 L23 -19 L23 4 L-7 4 Z"/>
+      <path class="n" fill="#f8dc9c" d="M-5 -20 L1 -20 L4 -17 L21 -17 L21 -14.4 L-5 -14.4 Z"/>
+      <path class="t" style="stroke:#d63a2f;stroke-width:3.4" d="M4 -11 L14 -1 M14 -11 L4 -1"/>
+    </g>
+  </g>
+  <g id="arm_front" data-parent="torso" transform="translate(10 -72)">
+    <path class="o" fill="#d6b98a" d="M-6 -4 Q-9 7 -4 14 L10 24 L16 16 L5 5 Q4 -5 -6 -4 Z"/>
+    <path class="n" fill="#e8d1a8" d="M-3 0 Q1 -2 3 4 L11 11 L9 14 L-1 6 Z"/>
+    <circle class="o" fill="#f1c9a8" cx="17" cy="24" r="5.4"/>
+    <circle data-mount="hand" fill="none" cx="24" cy="18" r="1"/>
+  </g>
+</svg>

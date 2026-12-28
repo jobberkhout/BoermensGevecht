@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-56 -146 106 152" data-rig="humanoid">
+  <title>Automatiek-Annie duwt de hele muur voor zich uit. Twee luikjes zijn al leeg</title>
+  <style>
+    .o { stroke: #2b1b16; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+    .t { stroke: #2b1b16; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+    .n { stroke: none; }
+  </style>
+
+  <g id="hips" transform="translate(-20 -38)"/>
+
+  <g id="arm_back" data-parent="torso" transform="translate(-26 -72)">
+    <path class="o" fill="#2f6d9c" d="M-6 -3 Q-6 8 0 14 L18 10 L16 2 L6 0 Q5 -4 -6 -3 Z"/>
+    <circle class="o" fill="#c98b63" cx="21" cy="6" r="5"/>
+  </g>
+
+  <g id="leg_back" data-parent="hips" transform="translate(-25 -38)">
+    <path class="o" fill="#c98b63" d="M-5 4 L5 4 L4.4 30 L-4.4 30 Z"/>
+    <path class="o" fill="#e4e8ea" d="M-7.6 38 L-7.6 32 Q-7 29 -2 29 L4 29 Q12 30 13 35 L13 38 Z"/>
+  </g>
+  <g id="leg_front" data-parent="hips" transform="translate(-15 -38)">
+    <path class="o" fill="#e0a87f" d="M-5 4 L5 4 L4.4 30 L-4.4 30 Z"/>
+    <path class="o" fill="#ffffff" d="M-7.6 38 L-7.6 32 Q-7 29 -2 29 L4 29 Q12 30 13 35 L13 38 Z"/>
+  </g>
+
+  <!-- A blue-checked overall with short sleeves. -->
+  <g id="torso" data-parent="hips" transform="translate(-20 -40)">
+    <path class="o" fill="#3a83b8" d="M-17 20 Q-20 -10 -16 -29 Q-12 -37 0 -37 Q12 -37 16 -29 Q19 -10 17 20 Z"/>
+    <path class="n" fill="#61a3d2" d="M-13 -27 Q-9 -34 -2 -34 Q-9 -26 -10 16 L-14.4 16 Q-16 -10 -13 -27 Z"/>
+    <path class="t" style="stroke:#2a668f;stroke-width:1.3" d="M-17 -14 L17 -14 M-18 0 L18 0 M-17.4 12 L17.4 12"/>
+    <path class="o" fill="#ffffff" d="M-7 -36.6 L9 -36.6 L4 -27 L-1 -27 Z"/>
+    <path class="o" style="stroke-width:1.8" fill="#ffc53a" d="M-11 -10 L3 -10 L2 3 L-10 3 Z"/>
+    <circle class="n" fill="#2a668f" cx="7" cy="-18" r="1.5"/>
+    <circle class="n" fill="#2a668f" cx="7" cy="-6" r="1.5"/>
+    <circle class="n" fill="#2a668f" cx="7" cy="6" r="1.5"/>
+  </g>
+
+  <g id="head" data-parent="torso" transform="translate(-19 -76)">
+    <rect class="o" fill="#cf9470" x="-5" y="-6" width="10" height="9" rx="2"/>
+    <!-- a perm of the grandest kind, under a hairnet -->
+    <path class="o" fill="#b9b2bd" d="M-13 -8 Q-22 -10 -20 -19 Q-26 -28 -18 -34 Q-16 -44 -5 -43 Q4 -49 12 -42 Q22 -41 21 -31 Q12 -31 2 -28 Q-8 -24 -8 -12 Z"/>
+    <path class="t" style="stroke:#8d8493;stroke-width:1.2" d="M-18 -20 Q-8 -30 6 -44 M-20 -30 Q-10 -36 -4 -43 M-14 -10 Q-6 -26 16 -40 M-19 -34 Q-10 -22 -9 -14 M-8 -42 Q0 -34 2 -29 M2 -45 Q10 -38 11 -31"/>
+    <ellipse class="o" fill="#eabb97" cx="4" cy="-19" rx="15.4" ry="16"/>
+    <path class="o" fill="#b9b2bd" d="M-10 -24 Q-4 -36 8 -35 Q19 -34 19.6 -26 Q10 -29 2 -26 Q-6 -24 -8 -17 Z"/>
+    <!-- reading glasses on a chain -->
+    <circle class="o" style="stroke-width:2" fill="#ffffff" fill-opacity="0.65" cx="9.6" cy="-18.6" r="4.6"/>
+    <circle class="o" style="stroke-width:2" fill="#ffffff" fill-opacity="0.65" cx="18.4" cy="-18.6" r="3.8"/>
+    <circle class="n" fill="#2b1b16" cx="10.4" cy="-18.2" r="1.7"/>
+    <circle class="n" fill="#2b1b16" cx="18.8" cy="-18.2" r="1.5"/>
+    <path class="t" style="stroke:#e8c12a;stroke-width:1.4" d="M5 -18 Q-6 -14 -6 -5"/>
+    <path class="o" fill="#eabb97" d="M18.4 -15 Q23 -12.6 18.6 -10"/>
+    <path class="t" style="stroke-width:2" d="M8 -7.4 Q12 -9 16 -7.6"/>
+  </g>
+
+  <!-- The wall of hatches on its little wheels: this is the shield. Joint at the axle. -->
+  <g id="wall" data-parent="hips" transform="translate(16 -8)">
+    <g transform="translate(-16 8)">
+      <circle class="o" fill="#3a3a3a" cx="6" cy="-5" r="5"/>
+      <circle class="o" fill="#3a3a3a" cx="36" cy="-5" r="5"/>
+      <rect class="o" fill="#c9d3d9" x="-1.5" y="-126" width="45" height="118" rx="3"/>
+      <path class="n" fill="#e6ecef" d="M0 -124 L2 -124 L2 -10 L0 -10 Z"/>
+      <!-- the lit sign: an eierbal between two stars -->
+      <path class="o" fill="#e8543f" d="M-4 -140 L46 -140 L44 -124 L-2 -124 Z"/>
+      <path class="n" fill="#ff8a70" d="M-1.6 -138 L43.6 -138 L43.2 -135 L-1.2 -135 Z"/>
+      <circle class="o" style="stroke-width:1.6" fill="#ffcf4a" cx="21" cy="-131" r="5"/>
+      <path class="n" fill="#fff3c4" d="M6 -135 l1.6 3 l3.4 0.4 l-2.6 2.2 l0.8 3.4 l-3.2 -1.8 l-3.2 1.8 l0.8 -3.4 l-2.6 -2.2 l3.4 -0.4 Z M36 -135 l1.6 3 l3.4 0.4 l-2.6 2.2 l0.8 3.4 l-3.2 -1.8 l-3.2 1.8 l0.8 -3.4 l-2.6 -2.2 l3.4 -0.4 Z"/>
+      <rect class="o" style="stroke-width:2" fill="#ffe9a8" x="2.5" y="-120.0" width="17" height="22.6" rx="1.5"/>
+      <circle class="o" style="stroke-width:1.6" fill="#c07a2c" cx="11.0" cy="-104.0" r="5"/><path class="n" fill="#dc9a44" d="M7.9 -106.0 q1.6 -3.4 4.6 -3 q-2.6 1.4 -3 4 Z"/>
+      <path class="n" fill="#ffffff" fill-opacity="0.55" d="M4.5 -118.0 L9.5 -118.0 L6.1 -108.0 L4.5 -108.0 Z"/>
+      <path class="n" fill="#2b1b16" d="M15.9 -117.0 h1.8 v5 h-1.8 Z"/>
+      <rect class="o" style="stroke-width:2" fill="#ffe9a8" x="22.5" y="-120.0" width="17" height="22.6" rx="1.5"/>
+      <rect class="o" style="stroke-width:1.6" fill="#b06a24" x="25.5" y="-107.4" width="11.6" height="7" rx="3.4"/>
+      <path class="n" fill="#ffffff" fill-opacity="0.55" d="M24.5 -118.0 L29.5 -118.0 L26.1 -108.0 L24.5 -108.0 Z"/>
+      <path class="n" fill="#2b1b16" d="M35.9 -117.0 h1.8 v5 h-1.8 Z"/>
+      <rect class="o" style="stroke-width:2" fill="#ffe9a8" x="2.5" y="-94.4" width="17" height="22.6" rx="1.5"/>
+      <rect class="o" style="stroke-width:1.6" fill="#b06a24" x="5.5" y="-81.80000000000001" width="11.6" height="7" rx="3.4"/>
+      <path class="n" fill="#ffffff" fill-opacity="0.55" d="M4.5 -92.4 L9.5 -92.4 L6.1 -82.4 L4.5 -82.4 Z"/>
+      <path class="n" fill="#2b1b16" d="M15.9 -91.4 h1.8 v5 h-1.8 Z"/>
+      <rect class="o" style="stroke-width:2" fill="#ffe9a8" x="22.5" y="-94.4" width="17" height="22.6" rx="1.5"/>
+      <circle class="o" style="stroke-width:1.6" fill="#c07a2c" cx="31.0" cy="-78.4" r="5"/><path class="n" fill="#dc9a44" d="M27.9 -80.4 q1.6 -3.4 4.6 -3 q-2.6 1.4 -3 4 Z"/>
+      <path class="n" fill="#ffffff" fill-opacity="0.55" d="M24.5 -92.4 L29.5 -92.4 L26.1 -82.4 L24.5 -82.4 Z"/>
+      <path class="n" fill="#2b1b16" d="M35.9 -91.4 h1.8 v5 h-1.8 Z"/>
+      <rect class="o" style="stroke-width:2" fill="#ffe9a8" x="2.5" y="-68.8" width="17" height="22.6" rx="1.5"/>
+      <path class="t" style="stroke:#c98a2c;stroke-width:1.3" d="M6.5 -48.8 L15.5 -48.8"/>
+      <path class="n" fill="#ffffff" fill-opacity="0.55" d="M4.5 -66.8 L9.5 -66.8 L6.1 -56.8 L4.5 -56.8 Z"/>
+      <path class="n" fill="#2b1b16" d="M15.9 -65.8 h1.8 v5 h-1.8 Z"/>
+      <rect class="o" style="stroke-width:2" fill="#ffe9a8" x="22.5" y="-68.8" width="17" height="22.6" rx="1.5"/>
+      <circle class="o" style="stroke-width:1.6" fill="#c07a2c" cx="31.0" cy="-52.8" r="5"/><path class="n" fill="#dc9a44" d="M27.9 -54.8 q1.6 -3.4 4.6 -3 q-2.6 1.4 -3 4 Z"/>
+      <path class="n" fill="#ffffff" fill-opacity="0.55" d="M24.5 -66.8 L29.5 -66.8 L26.1 -56.8 L24.5 -56.8 Z"/>
+      <path class="n" fill="#2b1b16" d="M35.9 -65.8 h1.8 v5 h-1.8 Z"/>
+      <rect class="o" style="stroke-width:2" fill="#ffe9a8" x="2.5" y="-43.19999999999999" width="17" height="22.6" rx="1.5"/>
+      <circle class="o" style="stroke-width:1.6" fill="#c07a2c" cx="11.0" cy="-27.19999999999999" r="5"/><path class="n" fill="#dc9a44" d="M7.9 -29.19999999999999 q1.6 -3.4 4.6 -3 q-2.6 1.4 -3 4 Z"/>
+      <path class="n" fill="#ffffff" fill-opacity="0.55" d="M4.5 -41.19999999999999 L9.5 -41.19999999999999 L6.1 -31.19999999999999 L4.5 -31.19999999999999 Z"/>
+      <path class="n" fill="#2b1b16" d="M15.9 -40.19999999999999 h1.8 v5 h-1.8 Z"/>
+      <rect class="o" style="stroke-width:2" fill="#ffe9a8" x="22.5" y="-43.19999999999999" width="17" height="22.6" rx="1.5"/>
+      <path class="t" style="stroke:#c98a2c;stroke-width:1.3" d="M26.5 -23.19999999999999 L35.5 -23.19999999999999"/>
+      <path class="n" fill="#ffffff" fill-opacity="0.55" d="M24.5 -41.19999999999999 L29.5 -41.19999999999999 L26.1 -31.19999999999999 L24.5 -31.19999999999999 Z"/>
+      <path class="n" fill="#2b1b16" d="M35.9 -40.19999999999999 h1.8 v5 h-1.8 Z"/>
+      <!-- the coin slot, and a dent -->
+      <path class="o" style="stroke-width:1.8" fill="#8d9aa3" d="M12 -16.6 L30 -16.6 L30 -10.6 L12 -10.6 Z"/>
+      <path class="t" style="stroke-width:1.8" d="M18 -13.6 L24 -13.6"/>
+    </g>
+  </g>
+
+  <!-- The near arm, bare below the sleeve, against the wall. -->
+  <g id="arm_front" data-parent="torso" transform="translate(-10 -72)">
+    <path class="o" fill="#3a83b8" d="M-6 -4 Q-8 6 -4 10 L4 9 L6 0 Q3 -5 -6 -4 Z"/>
+    <path class="o" fill="#e0a87f" d="M2 9 L5 0 L10 0 L10 8 Z"/>
+    <circle class="o" fill="#e0a87f" cx="10" cy="4" r="5.4"/>
+  </g>
+</svg>

@@ -1,6 +1,7 @@
 import { homeOf } from '../defs/index.ts';
 import type { FactionId } from '../defs/types.ts';
 import { achterhoek } from './factions/achterhoek.ts';
+import { groningen } from './factions/groningen.ts';
 import { havermelk } from './factions/havermelk.ts';
 import type { FactionText } from './factions/types.ts';
 import { zuidas } from './factions/zuidas.ts';
@@ -15,7 +16,7 @@ import { rotterdam } from './factions/rotterdam.ts';
  * in ui/factions/<faction>.ts; what they all share is here. Change a name in
  * one of those files and it changes everywhere.
  */
-const TEXT: Record<FactionId, FactionText> = { havermelk, achterhoek, zuidas, gasten, toeristen, friezen, carnaval, rotterdam };
+const TEXT: Record<FactionId, FactionText> = { havermelk, achterhoek, zuidas, gasten, toeristen, friezen, carnaval, rotterdam, groningen };
 
 /** One value per faction, looked up by faction id. Every faction, also one that cannot be picked yet. */
 function perFaction<T>(pick: (text: FactionText) => T): Record<string, T> {
@@ -127,6 +128,8 @@ export const NL = {
     squatted: 'Gekraakt!',
     /** VR-Vik getting up again, */
     respawned: 'Extra leven!',
+    /** and a horse that was dead already (sim/grunnen.ts has the rest of Grunnen's rules), */
+    undead: 'Toch nog niet dood!',
     /** De jongste bediende's career, a word per promotion, */
     promoted: ['Kassier!', 'Teamleider!', 'Manager!', 'Directrice!', 'Commissaris!'],
     /** the colleague of a beaten Nachtploeg, */
@@ -135,6 +138,18 @@ export const NL = {
     burnout: 'Burn-out!',
     /** and the suitcase Rolkoffer-Rita left behind. */
     luggage: 'Onbeheerde koffer!',
+    /** Grunnen (sim/grunnen.ts): the enemy under the smell of the beet factory, */
+    stunk: 'Wat stinkt hier zo?',
+    /** whatever flew at Groningen and did not get over it, */
+    grounded: ['Niets boven!', 'Tok!', 'Mooi niet.'],
+    /** the earthquake, */
+    quaked: 'Voelde jij dat ook?',
+    /** whoever is stuck in Rooier Reint's clay, */
+    clayed: 'Vast in de klei!',
+    /** a student who was nearly beaten, */
+    snacked: 'Eerst een eierbal.',
+    /** and Stut-Stiena at work. */
+    propped: 'Stut eronder!',
     /** What a super unit says when an enemy special passes it by, per faction. */
     unmoved: perFaction((text) => text.unmoved),
   },

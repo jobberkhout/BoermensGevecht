@@ -424,6 +424,15 @@ export class Game {
           case 'shelter':
             this.sound.barrier();
             break;
+          case 'stench':
+            this.sound.groan();
+            break;
+          case 'ceiling':
+            this.sound.bell();
+            break;
+          case 'quake':
+            this.sound.quake();
+            break;
         }
         break;
       case 'boomed':
@@ -447,6 +456,18 @@ export class Game {
       case 'mudslung':
       case 'held':
         this.sound.slip();
+        break;
+      case 'grounded':
+        this.sound.clang();
+        break;
+      case 'clayed':
+        this.sound.slip();
+        break;
+      case 'snacked':
+        this.sound.mend();
+        break;
+      case 'propped':
+        this.sound.built();
         break;
       case 'respawned':
       case 'booked':

@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-122 -132 244 138" data-rig="vehicle">
+  <title>'t Peerd van Ome Loeks: een trekpaard met een kar vol bieten. Volgens het lied is het dood, vandaar het stralenkransje</title>
+  <style>
+    .o { stroke: #2b1b16; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+    .t { stroke: #2b1b16; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+    .n { stroke: none; }
+  </style>
+
+  <g id="chassis" transform="translate(0 0)"/>
+
+  <!-- The far legs, darker. -->
+  <g id="leg_back_far" data-parent="horse" transform="translate(24 -52)">
+    <path class="o" fill="#8a4a22" d="M-10 -6 L10 -6 Q9 10 6 22 L6 36 L-6 36 L-6 22 Q-10 10 -10 -6 Z"/>
+    <path class="o" fill="#d9cbb4" d="M-7 30 L7 30 Q11 40 9 46 L-10 46 Q-11 40 -7 30 Z"/>
+    <path class="t" style="stroke:#c9bba6;stroke-width:1.2" d="M-4 34 L-5.4 44 M0 33 L0 44 M4 34 L5 44"/>
+    <path class="o" fill="#3a3029" d="M-8 45 L9 45 L11 52 L-10 52 Z"/>
+  </g>
+  <g id="leg_front_far" data-parent="horse" transform="translate(80 -52)">
+    <path class="o" fill="#8a4a22" d="M-10 -6 L10 -6 Q9 10 6 22 L6 36 L-6 36 L-6 22 Q-10 10 -10 -6 Z"/>
+    <path class="o" fill="#d9cbb4" d="M-7 30 L7 30 Q11 40 9 46 L-10 46 Q-11 40 -7 30 Z"/>
+    <path class="t" style="stroke:#c9bba6;stroke-width:1.2" d="M-4 34 L-5.4 44 M0 33 L0 44 M4 34 L5 44"/>
+    <path class="o" fill="#3a3029" d="M-8 45 L9 45 L11 52 L-10 52 Z"/>
+  </g>
+
+  <!-- The cart: side boards, a heap of beets, and Ome Loeks on the box. Joint in the middle of the bed. -->
+  <g id="body" data-parent="chassis" transform="translate(-62 -34)">
+    <g transform="translate(62 34)">
+      <!-- the shaft along the horse -->
+      <path class="t" style="stroke-width:7" d="M-24 -38 L60 -50"/>
+      <path fill="none" stroke="#a37840" stroke-width="3.6" stroke-linecap="round" d="M-24 -38 L60 -50"/>
+      <!-- the heap -->
+      <path class="o" fill="#d6c79c" d="M-112 -58 Q-100 -82 -76 -86 Q-54 -84 -44 -58 Z"/>
+      <g transform="translate(-100 -66) rotate(-30) scale(1)">
+        <path class="o" style="stroke-width:2" fill="#5aa648" d="M-5 -6 Q-9 -14 -4 -16 L0 -9 L4 -16 Q9 -14 5 -6 Z"/>
+        <path class="o" style="stroke-width:2" fill="#efe6cb" d="M-8 -5 Q0 -10 8 -5 Q9 3 3 9 Q1.4 12 0 15 Q-1.4 12 -3 9 Q-9 3 -8 -5 Z"/>
+        <path class="n" fill="#d6c79c" d="M2 -5 Q7 -4 6 0 Q5 6 1 11 Q3 3 2 -5 Z"/>
+      </g><g transform="translate(-86 -78) rotate(14) scale(1)">
+        <path class="o" style="stroke-width:2" fill="#5aa648" d="M-5 -6 Q-9 -14 -4 -16 L0 -9 L4 -16 Q9 -14 5 -6 Z"/>
+        <path class="o" style="stroke-width:2" fill="#efe6cb" d="M-8 -5 Q0 -10 8 -5 Q9 3 3 9 Q1.4 12 0 15 Q-1.4 12 -3 9 Q-9 3 -8 -5 Z"/>
+        <path class="n" fill="#d6c79c" d="M2 -5 Q7 -4 6 0 Q5 6 1 11 Q3 3 2 -5 Z"/>
+      </g><g transform="translate(-68 -84) rotate(-10) scale(1)">
+        <path class="o" style="stroke-width:2" fill="#5aa648" d="M-5 -6 Q-9 -14 -4 -16 L0 -9 L4 -16 Q9 -14 5 -6 Z"/>
+        <path class="o" style="stroke-width:2" fill="#efe6cb" d="M-8 -5 Q0 -10 8 -5 Q9 3 3 9 Q1.4 12 0 15 Q-1.4 12 -3 9 Q-9 3 -8 -5 Z"/>
+        <path class="n" fill="#d6c79c" d="M2 -5 Q7 -4 6 0 Q5 6 1 11 Q3 3 2 -5 Z"/>
+      </g><g transform="translate(-54 -72) rotate(34) scale(1)">
+        <path class="o" style="stroke-width:2" fill="#5aa648" d="M-5 -6 Q-9 -14 -4 -16 L0 -9 L4 -16 Q9 -14 5 -6 Z"/>
+        <path class="o" style="stroke-width:2" fill="#efe6cb" d="M-8 -5 Q0 -10 8 -5 Q9 3 3 9 Q1.4 12 0 15 Q-1.4 12 -3 9 Q-9 3 -8 -5 Z"/>
+        <path class="n" fill="#d6c79c" d="M2 -5 Q7 -4 6 0 Q5 6 1 11 Q3 3 2 -5 Z"/>
+      </g><g transform="translate(-78 -66) rotate(-6) scale(1)">
+        <path class="o" style="stroke-width:2" fill="#5aa648" d="M-5 -6 Q-9 -14 -4 -16 L0 -9 L4 -16 Q9 -14 5 -6 Z"/>
+        <path class="o" style="stroke-width:2" fill="#efe6cb" d="M-8 -5 Q0 -10 8 -5 Q9 3 3 9 Q1.4 12 0 15 Q-1.4 12 -3 9 Q-9 3 -8 -5 Z"/>
+        <path class="n" fill="#d6c79c" d="M2 -5 Q7 -4 6 0 Q5 6 1 11 Q3 3 2 -5 Z"/>
+      </g><g transform="translate(-62 -64) rotate(20) scale(1)">
+        <path class="o" style="stroke-width:2" fill="#5aa648" d="M-5 -6 Q-9 -14 -4 -16 L0 -9 L4 -16 Q9 -14 5 -6 Z"/>
+        <path class="o" style="stroke-width:2" fill="#efe6cb" d="M-8 -5 Q0 -10 8 -5 Q9 3 3 9 Q1.4 12 0 15 Q-1.4 12 -3 9 Q-9 3 -8 -5 Z"/>
+        <path class="n" fill="#d6c79c" d="M2 -5 Q7 -4 6 0 Q5 6 1 11 Q3 3 2 -5 Z"/>
+      </g>
+      <path class="n" fill="#6d5140" d="M-96 -60 Q-92 -66 -87 -61 Q-90 -57 -96 -60 Z M-72 -74 Q-68 -78 -64 -73 Q-68 -70 -72 -74 Z"/>
+      <!-- the bed and its boards -->
+      <path class="o" fill="#3d7a4c" d="M-118 -62 L-30 -62 L-33 -34 L-115 -34 Z"/>
+      <path class="n" fill="#5c9c6a" d="M-115.6 -60 L-32.4 -60 L-32.8 -55.6 L-115.2 -55.6 Z"/>
+      <path class="t" style="stroke:#2a5836" d="M-116.6 -48 L-31.4 -48"/>
+      <path class="o" style="stroke-width:2" fill="#c8323c" d="M-117.8 -63.6 L-112.6 -63.6 L-111 -33 L-115.6 -33 Z M-78 -63.6 L-72.6 -63.6 L-72.6 -33 L-78 -33 Z M-36 -63.6 L-30.6 -63.6 L-32.8 -33 L-37.4 -33 Z"/>
+      <path class="o" fill="#5c4433" d="M-114 -34 L-34 -34 L-34 -28 L-114 -28 Z"/>
+      <!-- the box he sits on -->
+      <path class="o" fill="#a37840" d="M-38 -58 L-16 -58 L-18 -38 L-34 -38 Z"/>
+    </g>
+  </g>
+
+  <!-- Ome Loeks: a black Sunday cap, a pipe, the reins loose. Joint at his seat. -->
+  <g id="loeks" data-parent="body" transform="translate(-28 -58)">
+    <path class="o" fill="#2e3440" d="M-2 -8 L14 -8 Q18 -5 16 0 L14 14 L6 14 L6 1 L-6 1 Z"/>
+    <path class="o" fill="#33261d" d="M5 13 L14 13 L20 17 L20 20 L5 20 Z"/>
+    <path class="o" fill="#3c4454" d="M-10 0 Q-13 -18 -7 -29 Q2 -33 9 -28 Q14 -16 10 0 Z"/>
+    <path class="n" fill="#525c70" d="M-8 -4 Q-10 -18 -5.6 -26 Q-3 -18 -4 -4 Z"/>
+    <path class="o" style="stroke-width:2" fill="#c8323c" d="M0 -30 Q6 -32 9 -28 L6 -23 Z"/>
+    <path class="o" fill="#3c4454" d="M-3 -24 Q4 -27 6 -21 L18 -14 L15 -8 L0 -13 Z"/>
+    <circle class="o" fill="#e3a57d" cx="18" cy="-11" r="4"/>
+    <circle class="o" fill="#e3a57d" cx="3" cy="-40" r="11.4"/>
+    <path class="o" fill="#e3a57d" d="M13 -41 Q19 -38.6 13.6 -35.6"/>
+    <path class="o" style="stroke-width:2" fill="#f0ece2" d="M-8 -40 Q-10 -30 0 -28.6 Q8 -28 12 -33 Q4 -32 -1 -36 Q-4 -40 -8 -40 Z"/>
+    <path class="o" fill="#23272f" d="M-9.6 -42 Q-11 -54 3 -54.6 Q13 -54 14 -46 L20 -43 Q20 -40.6 17 -41 Q4 -45 -9.6 -42 Z"/>
+    <path class="t" style="stroke-width:1.8" d="M7 -40.6 L11 -40.6"/>
+    <path class="t" style="stroke-width:3.4" d="M11 -33.6 L20 -31.4"/>
+    <path class="o" style="stroke-width:1.8" fill="#7d4a26" d="M18 -36 L24.6 -36 L23.6 -30 L19 -30 Z"/>
+  </g>
+
+  <g id="wheel_back" data-parent="chassis" transform="translate(-94 -19)">
+    <circle class="o" fill="#8a5a2c" cx="0" cy="0" r="18"/>
+    <circle class="o" style="stroke-width:2" fill="#5c4433" cx="0" cy="0" r="13.4"/>
+    <path class="t" style="stroke:#c08a45;stroke-width:3.4" d="M0 0 L14.0 0.0 M0 0 L9.9 9.9 M0 0 L0.0 14.0 M0 0 L-9.9 9.9 M0 0 L-14.0 0.0 M0 0 L-9.9 -9.9 M0 0 L-0.0 -14.0 M0 0 L9.9 -9.9"/>
+    <circle class="o" style="stroke-width:2" fill="#e0ab5a" cx="0" cy="0" r="4.4"/>
+  </g>
+  <g id="wheel_front" data-parent="chassis" transform="translate(-44 -19)">
+    <circle class="o" fill="#8a5a2c" cx="0" cy="0" r="18"/>
+    <circle class="o" style="stroke-width:2" fill="#5c4433" cx="0" cy="0" r="13.4"/>
+    <path class="t" style="stroke:#c08a45;stroke-width:3.4" d="M0 0 L14.0 0.0 M0 0 L9.9 9.9 M0 0 L0.0 14.0 M0 0 L-9.9 9.9 M0 0 L-14.0 0.0 M0 0 L-9.9 -9.9 M0 0 L-0.0 -14.0 M0 0 L9.9 -9.9"/>
+    <circle class="o" style="stroke-width:2" fill="#e0ab5a" cx="0" cy="0" r="4.4"/>
+  </g>
+
+  <!-- The horse itself: a barrel of a body. Joint in its middle. -->
+  <g id="horse" data-parent="chassis" transform="translate(52 -64)">
+    <g transform="translate(-52 64)">
+      <path class="o" fill="#e9d9bd" d="M12 -80 Q-2 -78 -4 -60 Q-6 -46 0 -36 Q6 -46 8 -56 Q12 -66 18 -72 Z"/>
+      <path class="o" fill="#b0622f" d="M10 -76 Q18 -90 40 -88 Q58 -84 76 -92 Q96 -92 100 -74 Q104 -54 90 -44 Q56 -34 22 -42 Q6 -52 10 -76 Z"/>
+      <path class="n" fill="#c97a42" d="M16 -76 Q24 -86 42 -84 Q58 -80 74 -88 Q60 -72 40 -74 Q24 -74 16 -66 Z"/>
+      <path class="n" fill="#914e24" d="M20 -47 Q56 -38 90 -47 Q56 -34 24 -42 Z"/>
+      <!-- the collar and the girth -->
+      <path class="o" fill="#5a2f1a" d="M72 -92 Q84 -96 90 -88 Q98 -70 90 -50 Q84 -44 78 -48 Q86 -70 72 -92 Z"/>
+      <path class="n" fill="#e8c12a" d="M80 -89 Q84 -90 86 -86 Q92 -70 86 -54 Q84 -52 82.4 -53 Q88 -70 80 -89 Z"/>
+      <path class="t" style="stroke:#5a2f1a;stroke-width:4" d="M46 -86 Q42 -62 46 -41"/>
+      <!-- a plaster: it has been through things -->
+      <g transform="rotate(-18 28 -62)">
+        <rect class="o" style="stroke-width:1.8" fill="#f3cfa4" x="18" y="-66" width="20" height="8" rx="4"/>
+        <rect class="n" fill="#e0b184" x="25" y="-65" width="6" height="6"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- The near legs. -->
+  <g id="leg_back" data-parent="horse" transform="translate(14 -52)">
+    <path class="o" fill="#b0622f" d="M-10 -6 L10 -6 Q9 10 6 22 L6 36 L-6 36 L-6 22 Q-10 10 -10 -6 Z"/>
+    <path class="o" fill="#f3e8d4" d="M-7 30 L7 30 Q11 40 9 46 L-10 46 Q-11 40 -7 30 Z"/>
+    <path class="t" style="stroke:#c9bba6;stroke-width:1.2" d="M-4 34 L-5.4 44 M0 33 L0 44 M4 34 L5 44"/>
+    <path class="o" fill="#4a3d33" d="M-8 45 L9 45 L11 52 L-10 52 Z"/>
+  </g>
+  <g id="leg_front" data-parent="horse" transform="translate(90 -52)">
+    <path class="o" fill="#b0622f" d="M-10 -6 L10 -6 Q9 10 6 22 L6 36 L-6 36 L-6 22 Q-10 10 -10 -6 Z"/>
+    <path class="o" fill="#f3e8d4" d="M-7 30 L7 30 Q11 40 9 46 L-10 46 Q-11 40 -7 30 Z"/>
+    <path class="t" style="stroke:#c9bba6;stroke-width:1.2" d="M-4 34 L-5.4 44 M0 33 L0 44 M4 34 L5 44"/>
+    <path class="o" fill="#4a3d33" d="M-8 45 L9 45 L11 52 L-10 52 Z"/>
+  </g>
+
+  <!-- Neck and head, eyes half shut, tongue out. Joint at the bottom of the neck. -->
+  <g id="neck" data-parent="horse" transform="translate(86 -74)">
+    <g transform="translate(-86 74)">
+      <path class="o" fill="#b0622f" d="M70 -84 Q74 -106 88 -116 Q98 -118 104 -110 L118 -86 Q120 -76 112 -74 Q104 -74 98 -84 Q100 -72 92 -62 Q80 -64 70 -84 Z"/>
+      <path class="n" fill="#c97a42" d="M80 -92 Q84 -106 92 -110 Q90 -98 92 -80 Q86 -82 80 -92 Z"/>
+      <!-- the blaze and the soft nose -->
+      <path class="n" fill="#f3e8d4" d="M99.6 -110.6 L103 -108 L115 -88 L109 -87 Z"/>
+      <path class="o" style="stroke-width:2" fill="#e6bfa6" d="M108 -89 Q114 -92 118.6 -86 Q120 -76 112 -74 Q104 -76 108 -89 Z"/>
+      <circle class="n" fill="#2b1b16" cx="114.6" cy="-83.6" r="1.6"/>
+      <!-- the tongue -->
+      <path class="o" style="stroke-width:1.8" fill="#e76f74" d="M108 -75 Q113 -73 114 -68 Q113 -62.6 109 -64 Q106 -68 108 -75 Z"/>
+      <!-- a very tired eye -->
+      <path class="n" fill="#ffffff" d="M97 -99 Q101 -102 104.6 -98 Q101 -95 97 -99 Z"/>
+      <circle class="n" fill="#2b1b16" cx="102" cy="-97.6" r="1.7"/>
+      <path class="t" style="stroke-width:2.6" d="M95.6 -99.6 Q101 -103 106 -98.4"/>
+      <!-- ear, mane, bridle -->
+      <path class="o" fill="#b0622f" d="M88 -115 Q86 -125 91 -127 Q97 -122 96 -114 Z"/>
+      <path class="o" fill="#e9d9bd" d="M92 -119 Q80 -118 73 -104 Q68 -94 70 -82 Q75 -86 76 -92 Q80 -90 81 -96 Q86 -96 86 -103 Q92 -104 92 -110 Q98 -110 100 -106 Q102 -114 92 -119 Z"/>
+      <path class="t" style="stroke:#5a2f1a;stroke-width:3" d="M94 -90 L106 -96 M105 -108 L107 -93"/>
+    </g>
+  </g>
+
+  <!-- The halo, on account of the song. Joint in its middle. -->
+  <g id="halo" data-parent="neck" transform="translate(84 -126)">
+    <ellipse class="t" style="stroke-width:5.6" cx="0" cy="0" rx="13" ry="4"/>
+    <ellipse fill="none" stroke="#ffd94a" stroke-width="2.8" cx="0" cy="0" rx="13" ry="4"/>
+  </g>
+</svg>

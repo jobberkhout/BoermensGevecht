@@ -735,6 +735,21 @@ export const CROWD = { reach: px(150), dmgPercent: 25, max: 4 } as const;
 /** De Tijdslot-hosser (Carnaval, 2050) has booked: from his first blow on, nothing can hurt him for this long. */
 export const TIMESLOT = { ticks: sec(2.5) } as const;
 
+/** Rooier Reint (Grunnen, 1975) brings half the field along: the first to hit him up close is stuck in it for this long, feet only. */
+export const KLEI = { ticks: sec(2) } as const;
+
+/** 't Peerd van Ome Loeks (Grunnen, 1975) is dead, says the song. Beaten, it gets up once more, with this share of its hit points. */
+export const PEERD = { hpPercent: 30, dazeTicks: sec(1.2) } as const;
+
+/** De Eeuwige Student (Grunnen, 2025) first eats an eierbal: below `belowPercent` of his hit points, once, he stops for `chewTicks` and has `healPercent` back. */
+export const EIERBAL = { belowPercent: 40, healPercent: 60, chewTicks: sec(0.5) } as const;
+
+/**
+ * Stut-Stiena (Grunnen, 2050) props up the bigger ones: every `every` ticks the nearest unit of her own
+ * within `reach` that is not a light one takes `percent` of every hit for `ticks`. A crowd of her alone props nobody.
+ */
+export const STUT = { every: sec(4), ticks: sec(2.5), reach: px(150), percent: 50 } as const;
+
 /**
  * Bootwerker Aad (Rotterdam, 1975) puts his shoulder to it: once every `every` ticks his blow does
  * `dmgPercent` and shoves the enemy `shove` back. Whoever was shoved stands firm for `steady` ticks.
@@ -944,4 +959,24 @@ export const SPECIAL = {
    * base is not covered. Mine, the same day.
    */
   kering: { ticks: sec(8), percent: 50 },
+  /**
+   * 1975, Grunnen: the beet factory is running. Every enemy unit on the lane
+   * has a hand over its nose and does `dmgPercent` of its damage for this long;
+   * at home nobody notices. Mine, 28 December 2026.
+   */
+  bietenlucht: { ticks: sec(7), dmgPercent: 50 },
+  /**
+   * 2025, Grunnen: "Er gaat niets boven Groningen", the owner's pick, meant
+   * literally: for this long throws, turret shots and drones drop out of the air
+   * before they reach the side's units or base. The rule is mine, the same day.
+   */
+  nietsBoven: { ticks: sec(8) },
+  /**
+   * 2050, Grunnen: the earthquake, the owner's idea: it "does damage to your own
+   * units as well". Everyone on the lane takes `dmg` (half of what a light unit
+   * can take) and stands still for `ticks`; both bases lose `baseDmg`, never
+   * their last hit point, and every turret is silent for `quietTicks`. Super
+   * units do not feel it. The numbers are mine.
+   */
+  beving: { ticks: sec(1), dmg: 320, baseDmg: 400, quietTicks: sec(3) },
 } as const;

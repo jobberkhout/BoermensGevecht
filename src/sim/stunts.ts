@@ -34,9 +34,10 @@ export function sticky(s: SimState, u: Unit): boolean {
 /**
  * How far a walking unit gets in a tick: its speed, at the pace of its side,
  * faster before a skater's crash and to the beat of a big drum, half while
- * glued, a crawl while hung over.
+ * glued, a crawl while hung over, and nowhere at all in clay.
  */
 export function walkSpeed(s: SimState, u: Unit, def: UnitDef, pacePercent: number): number {
+  if ((u.clayUntil ?? 0) > s.tick) return 0; // up to the ankles in clay (sim/grunnen.ts)
   let percent = pacePercent;
   if (def.charge && !u.charged) percent = Math.floor((percent * def.charge.speedPercent) / 100);
   if ((u.beatUntil ?? 0) > s.tick) percent = Math.floor((percent * (u.beatPercent ?? 100)) / 100);

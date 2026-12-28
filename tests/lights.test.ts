@@ -36,7 +36,7 @@ const hits = (events: SimEvent[], id: number): number[] => of(events, 'hit').fil
 const LIGHTS = FACTION_IDS.flatMap((f) => FACTIONS[f].eras.map((e) => e.units[0]!));
 const TRICKS: (keyof UnitDef)[] = [
   'squat', 'respawn', 'giant', 'mud', 'promote', 'hold', 'farewell', 'relief', 'haircut', 'crowd', 'timeslot', 'shoulder',
-  'toss', 'charge', 'vault', 'returns', 'peel', 'tempo',
+  'toss', 'charge', 'vault', 'returns', 'peel', 'tempo', 'clay', 'snack', 'prop',
 ];
 
 describe('nobody wastes a blow', () => {

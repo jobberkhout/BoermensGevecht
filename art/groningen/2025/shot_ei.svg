@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-18 -18 36 36" data-rig="static">
+  <title>Een gekookt ei. Ieder ei is verschillend; dit is ze</title>
+  <style>
+    .o { stroke: #2b1b16; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+    .t { stroke: #2b1b16; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+    .n { stroke: none; }
+  </style>
+
+  <!-- (0,0) is the middle: it spins around it. -->
+  <g id="egg" transform="translate(0 0)">
+    <path class="o" fill="#fff9ec" d="M-13 0 Q-12 -10.4 2 -10 Q14 -8 14 0 Q14 8 2 10 Q-12 10.4 -13 0 Z"/>
+    <path class="n" fill="#e6dcc6" d="M-10 4 Q-2 8.4 4 7.6 Q11 6 12 1.6 Q12.4 7 2 8.6 Q-7 8.8 -10 4 Z"/>
+    <path class="n" fill="#ffffff" d="M-9 -3 Q-6 -7.6 0 -7.6 Q-4 -4.6 -5 -1 Z"/>
+    <path class="t" style="stroke:#c2b391;stroke-width:1.4" d="M4 -9 L6 -5 L4 -2 L7 1"/>
+  </g>
+</svg>

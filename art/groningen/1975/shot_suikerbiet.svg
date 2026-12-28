@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -20 48 40" data-rig="static">
+  <title>Een suikerbiet, wit en puntig, met het loof er nog aan</title>
+  <style>
+    .o { stroke: #2b1b16; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+    .t { stroke: #2b1b16; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+    .n { stroke: none; }
+  </style>
+
+  <!-- (0,0) is the middle: it spins around it. -->
+  <g id="beet" transform="translate(0 0)">
+    <g transform="rotate(-18)">
+      <!-- the leaves -->
+      <path class="o" fill="#4f9a3f" d="M-6 -3 Q-14 -14 -21 -12 Q-20 -5 -8 1 Z"/>
+      <path class="o" fill="#67b553" d="M-7 0 Q-17 -4 -22 1 Q-18 7 -7 3 Z"/>
+      <path class="o" fill="#4f9a3f" d="M-6 3 Q-13 13 -20 13 Q-20 6 -8 -1 Z"/>
+      <!-- the beet itself -->
+      <path class="o" fill="#efe6cb" d="M-8 -9 Q2 -13 9 -5 Q14 -1 22 1 Q14 4 9 7 Q1 13 -8 9 Q-12 0 -8 -9 Z"/>
+      <path class="n" fill="#d6c79c" d="M-7 6 Q2 9 9 4 Q13 2 19 1.4 Q13 3.4 8.6 6 Q1 11.4 -7 7.8 Z"/>
+      <path class="t" style="stroke:#b7a475" d="M-3 -6 Q3 -8 7 -4 M-1 2 Q5 1 11 1 M-4 5 Q0 6.4 4 6"/>
+      <!-- and the clay that came along -->
+      <path class="n" fill="#7a5c42" d="M8 -4 Q12 -4 13 0 Q9 1 7 -1 Z M-6 7 Q-3 4 1 7.6 Q-2 10 -6 8.6 Z"/>
+    </g>
+  </g>
+</svg>

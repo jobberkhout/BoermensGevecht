@@ -54,6 +54,8 @@ export function trickedDamage(s: SimState, side: Side, u: Unit, def: UnitDef, am
     percent += dmgPercent * Math.min(max, near);
   }
   if ((u.shyUntil ?? 0) > s.tick) percent = Math.floor((percent * (u.shyPercent ?? 100)) / 100);
+  // With a hand over its nose it fights with the other one (sim/grunnen.ts).
+  if ((u.stinkUntil ?? 0) > s.tick) percent = Math.floor((percent * (u.stinkPercent ?? 100)) / 100);
   return Math.floor((amount * percent) / 100);
 }
 
