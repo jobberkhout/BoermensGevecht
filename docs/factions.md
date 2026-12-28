@@ -1850,8 +1850,8 @@ The owner, 28 December 2026: "Groningen needs to be added as a faction. e.g. Gru
 and relatable." Asked for by name: "er gaat niets boven groningen" as a special in current times, earthquakes
 ("a thing in groningen and sort of a meme"), units with "very high HP and slow", an earthquake special that "does
 damage to your own units as well", bieten and eierballen, and a line "starting like farmers and such and end in
-like earthquake territory". Everything else here is mine. The owner's brother lives there and will play it: his
-word on the Gronings goes above this page.
+like earthquake territory". Everything else here is mine. The word of someone who speaks
+Gronings goes above this page.
 
 | | |
 |---|---|
@@ -2101,7 +2101,7 @@ not looked up. The 2050 eras are extrapolations, mine and the researchers'.
 **Grunnen**
 
 - "Kon minder": https://www.meetingmagazine.nl/magazine/artikel/1363/26503/column-wouter-olland---groningen-conventions:-kon-minder
-- Phrases and spellings: https://www.igogroningen.nl/groningen/gronings-dialect/ and http://www.sillius.nl/groningana/groningsvoorbeginners.html (the owner's brother, who lives there, has the last word on them)
+- Phrases and spellings: https://www.igogroningen.nl/groningen/gronings-dialect/ and http://www.sillius.nl/groningana/groningsvoorbeginners.html (someone who speaks Gronings has the last word on them)
 - The eierbal machine, the subsidy and "ieder ei is verschillend": https://nos.nl/l/2510712
 - "Die bal is van ons": https://www.hartvannederland.nl/advies-en-tips/eten/artikelen/amersfoort-maakt-kopie-van-eierbal-groningse-politiek-boos-bal-is-van-ons
 - The smell of the beet campaign: https://noorderbreedte.nl/2009/09/30/neuzen-in-het-noorden-2/
