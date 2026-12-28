@@ -1,4 +1,4 @@
-import { SPECIAL, type Temper } from './balance.ts';
+import { HAIRCUT, SLIPPER, SPECIAL, type Temper } from './balance.ts';
 import { makeEra } from './make.ts';
 import type { FactionDef } from './types.ts';
 
@@ -30,6 +30,7 @@ export const gasten: FactionDef = {
       key: '1975',
       year: 1975,
       light: 'nachtploeg',
+      lightLeaves: 'relief',
       ranged: 'de_tolk',
       rangedShot: { rig: 'shot_envelop', arc: 34, spin: 2, splash: '#c8a26a' },
       heavy: 'imperiaal',
@@ -43,6 +44,7 @@ export const gasten: FactionDef = {
       key: '2025',
       year: 2025,
       light: 'de_gastvrouw',
+      lightTosses: { shot: { rig: 'shot_slipper', arc: 90, spin: 2.5, splash: '#ffffff' }, ...SLIPPER },
       ranged: 'donerbaas',
       rangedShot: { rig: 'shot_pita', arc: 30, spin: 3, splash: '#f0d9a8' },
       heavy: 'fatbike',
@@ -68,6 +70,7 @@ export const gasten: FactionDef = {
       // A bit more of him than of a Kapbot, and between two swats a voice message.
       summonedStats: { hp: SPECIAL.familieApp.hp },
       summonedTosses: { shot: { rig: 'shot_spraakbericht', arc: 30, spin: 0, splash: '#9fe8ff' }, ...SPECIAL.familieApp.toss },
+      perks: { light: { haircut: { ...HAIRCUT } } },
     }, TEMPER),
   ],
 };

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -14 48 28" data-rig="static">
+  <title>De slipper van De Gastvrouw, onderweg. Hij mist nooit</title>
+  <style>
+    .o { stroke: #2b1b16; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+    .n { stroke: none; }
+  </style>
+  <g id="slipper" transform="translate(0 0)">
+    <g transform="rotate(90)">
+      <path class="o" fill="#6b4a3a" d="M-6.5 14 Q-8 6 -8 -3 Q-9 -17 0 -20 Q9 -17 8 -3 Q8 6 6.5 14 Q4 20 0 20 Q-4 20 -6.5 14 Z"/>
+      <path class="o" style="stroke-width:1.6" fill="#f1e4cc" d="M-5 13 Q-6.2 6 -6.4 -2 L6.4 -2 Q6.2 6 5 13 Q3 17.5 0 17.5 Q-3 17.5 -5 13 Z"/>
+      <path class="o" fill="#9b3a4a" d="M-7.5 -5 Q-9 -16 0 -19.5 Q9 -16 7.5 -5 Q0 -2 -7.5 -5 Z"/>
+      <path class="n" fill="#b8566a" d="M-4.5 -14 Q-1 -18 2 -17.5 Q-2 -15 -3.5 -10 Z"/>
+      <path class="o" style="stroke-width:1.8" fill="#ffffff" d="M-8 -4 Q-6.5 -7 -4.5 -5 Q-2.5 -8 0 -5.5 Q2.5 -8 4.5 -5 Q6.5 -7 8 -4 Q6.5 -1 4.5 -2.5 Q2.5 0 0 -2.5 Q-2.5 0 -4.5 -2.5 Q-6.5 -1 -8 -4 Z"/>
+    </g>
+  </g>
+</svg>

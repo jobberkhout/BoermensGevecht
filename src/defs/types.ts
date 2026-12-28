@@ -44,6 +44,8 @@ export interface UnitDef {
   turretPercent: number;
   /** Enemy turrets that can reach it fire at it, wherever it stands, instead of at the foremost unit. */
   drawsFire: boolean;
+  /** The chance that a blow up close misses it, in percent: light units. Not while it is stunned. Throws and turrets always hit. See sim/lights.ts. */
+  dodge: number;
   /** Present on ranged units: they launch this instead of hitting directly. */
   shot?: ShotDef;
   /**
@@ -76,9 +78,10 @@ export interface UnitDef {
    * bikes. Every `every` ticks, if the enemy's foremost unit (or, with none
    * left, the base) is within `range`, a shot of `dmg` flies off, whether the
    * unit itself is walking or hitting. Its own blows are those of its role.
-   * See TOSS in defs/balance.ts and sim/step.ts.
+   * See TOSS in defs/balance.ts and sim/step.ts. With `atThrowers` it goes over the front to the
+   * nearest enemy thrower in range, if there is one: De Gastvrouw's slipper.
    */
-  toss?: { dmg: number; range: number; every: number; shot: ShotDef };
+  toss?: { dmg: number; range: number; every: number; shot: ShotDef; atThrowers?: true };
   /**
    * The pole vaulter, De Fierljepper: when it reaches the enemy's front and a
    * thrower stands at most `reach` further on, it vaults over the close
@@ -153,6 +156,32 @@ export interface UnitDef {
    * De Kraan. See HIJS and sim/haven.ts.
    */
   lift?: { every: number; shove: number; dmgPercent: number };
+
+  // The tricks of the light units. Numbers and who has which: defs/balance.ts; rules: sim/lights.ts.
+  /** Once a life it silences the first enemy turret that can reach it for `ticks`: Kraker Sjors. */
+  squat?: { ticks: number };
+  /** Beaten the first time, it gets up again after `dazeTicks` with `hpPercent` of its hit points: VR-Vik. */
+  respawn?: { hpPercent: number; dazeTicks: number };
+  /** Its blow does `dmgPercent` on a heavy or a super unit: the Mepperinks. */
+  giant?: { dmgPercent: number };
+  /** Every `every` ticks its blow blinds the enemy throwers within `reach` for `ticks`: Quadink. */
+  mud?: { every: number; ticks: number; reach: number };
+  /** Every unit beaten with its blow heals it and adds `dmgPercent` to its damage, up to `max` times: De jongste bediende. */
+  promote?: { dmgPercent: number; max: number };
+  /** The first enemy it hits stands still for `ticks`, a heavy or a super unit for `bigTicks`: Bodywarmer-Bas, Rugzak-Robin, De Poetsrobot. */
+  hold?: { ticks: number; bigTicks: number };
+  /** When it is beaten, every enemy within `reach` of it takes `dmg` and freezes for `dazeTicks`: De Stagebot, Rolkoffer-Rita. */
+  farewell?: { reach: number; dmg: number; dazeTicks: number };
+  /** When it is beaten, a `unit` comes out of its side's gate: De Nachtploeg. */
+  relief?: { unit: string };
+  /** Whoever it hits does `dmgPercent` of its damage for `ticks`: De Kapbot. */
+  haircut?: { dmgPercent: number; ticks: number };
+  /** Every other one of its kind within `reach` adds `dmgPercent` to its blow, up to `max` of them: De Hosser. */
+  crowd?: { reach: number; dmgPercent: number; max: number };
+  /** From its first blow on nothing hurts it for `ticks`: De Tijdslot-hosser. */
+  timeslot?: { ticks: number };
+  /** Once every `every` ticks its blow does `dmgPercent` and shoves the enemy `shove` back, who then stands firm for `steady` ticks: Bootwerker Aad. */
+  shoulder?: { every: number; dmgPercent: number; shove: number; steady: number };
 }
 
 export interface TurretDef {

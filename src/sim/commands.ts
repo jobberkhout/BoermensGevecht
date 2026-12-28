@@ -166,9 +166,11 @@ export function applyCommand(s: SimState, side: Side, cmd: Command, events: SimE
       me.progress -= progressNeeded(s, side)!; // what was gathered beyond the need counts for the next era
       me.era += 1;
       const next = eraOf(me.faction, me.era);
-      const gain = next.baseHp - me.baseMaxHp;
+      // Damage carries over as a share: a base at 60% is at 60% of the stronger one. It used to keep
+      // the damage in hit points, so half of a base of 1975 was an eleventh of one of 2050, and hitting
+      // early counted for next to nothing against someone who sat still and saved (28 December 2026).
+      me.baseHp = Math.ceil((me.baseHp * next.baseHp) / me.baseMaxHp);
       me.baseMaxHp = next.baseHp;
-      me.baseHp += Math.max(0, gain);
       events.push({ t: 'eraUp', side, era: me.era });
       return;
     }

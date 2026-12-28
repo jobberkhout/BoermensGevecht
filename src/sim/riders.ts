@@ -1,6 +1,7 @@
 import { LANE, ROWS } from '../defs/balance.ts';
 import { unitDef } from '../defs/index.ts';
 import { unitDamagePercent } from './overtime.ts';
+import { trickedDamage } from './lights.ts';
 import { posed } from './tourists.ts';
 import { BASE, SIDES, other, type Damage, type Rider, type Side, type SimEvent, type SimState, type Unit } from './types.ts';
 
@@ -54,7 +55,7 @@ function blowBack(s: SimState, side: Side, u: Unit): number {
   const def = unitDef(u.def);
   if (def.poser) return 0; // she films it going by
   const fired = me.buffUntil > s.tick ? Math.floor((def.dmg * me.buffDmgPercent) / 100) : def.dmg;
-  return posed(u, Math.floor((fired * unitDamagePercent(s.tick)) / 100));
+  return posed(u, trickedDamage(s, side, u, def, Math.floor((fired * unitDamagePercent(s.tick)) / 100)));
 }
 
 /** The foremost rider of `riders` that a turret reaching `range` from its gate can hit, if any. */

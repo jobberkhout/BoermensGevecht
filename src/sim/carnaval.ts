@@ -35,9 +35,9 @@ export function dancing(s: SimState, u: Unit): boolean {
   return (u.congaUntil ?? 0) > s.tick;
 }
 
-/** True while a unit has confetti in its eyes, so what it throws misses. */
+/** True while a unit has confetti in its eyes, or Quadink's mud (sim/lights.ts), so what it throws misses. */
 export function blinded(s: SimState, u: Unit): boolean {
-  return (u.blindUntil ?? 0) > s.tick;
+  return Math.max(u.blindUntil ?? 0, u.mudUntil ?? 0) > s.tick;
 }
 
 /**

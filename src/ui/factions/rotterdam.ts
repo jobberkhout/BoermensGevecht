@@ -35,7 +35,7 @@ export const rotterdam: FactionText = {
   },
 
   blurbs: {
-    'rt.1975.light': 'Platte pet, mouwen opgestroopt, een kraanhaak. Deelt een Rotterdamse fooi uit.',
+    'rt.1975.light': 'Zet er steeds zijn schouder onder: om de paar klappen dubbel zo hard, en de vijand gaat achteruit.',
     'rt.1975.ranged': 'Draagt op elke schouder een baal en smijt ze er een voor een af.',
     'rt.1975.heavy': 'Hoog op zijn poten, met een container eronder. Lekt olie, maar hij werkt.',
     'rt.1975.shield': 'Torens raken alleen zijn staalplaat. Wie hem van dichtbij slaat, brandt zich aan de vonken.',
@@ -47,7 +47,7 @@ export const rotterdam: FactionText = {
     'rt.2025.shield': 'Torens mikken op zijn bekisting. De stad is nooit af, dus hij is altijd onderweg.',
     'rt.2025.turret': 'Een scheve kubuswoning. Alles glijdt, dus de bewoners gooien de meubels naar buiten.',
     'rt.2025.special': 'Een zeecontainer valt op de voorste vijand. Vijf tellen lang komt niemand erlangs.',
-    'rt.2050.light': 'Geleverd met de mouwen al opgerold. Praat niet, poetst: speciale acties doen hem niks.',
+    'rt.2050.light': 'Praat niet, poetst: zijn eerste vijand glijdt uit op de natte vloer. Speciale acties doen hem niks.',
     'rt.2050.ranged': 'De laatste mens op de kade, in een tilharnas. Stapelt kistjes en smijt ze.',
     'rt.2050.heavy': 'Een lap drijvende wijk onder zeil, stadsstrand en al.',
     'rt.2050.super': 'Tilt de voorste vijand op en laat hem op de volgende vallen. Torens en acties doen hem niks.',

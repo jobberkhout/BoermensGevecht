@@ -1,4 +1,4 @@
-import { SPECIAL, type Temper } from './balance.ts';
+import { HOLD, PROMOTE, SPECIAL, type Temper } from './balance.ts';
 import { makeEra } from './make.ts';
 import type { FactionDef } from './types.ts';
 
@@ -51,6 +51,7 @@ export const zuidas: FactionDef = {
         speedPercent: SPECIAL.gong.speedPercent,
         rig: 'special_gong',
       },
+      perks: { light: { promote: { ...PROMOTE } } },
     }, TEMPER),
     // The mirror palace: bodywarmers, invoices and a lease car.
     makeEra('za', 'zuidas', {
@@ -64,12 +65,14 @@ export const zuidas: FactionDef = {
       turret: 'turret_vrijmibo',
       turretShot: { rig: 'shot_bitterbal', arc: 100, spin: 1.5, splash: '#b5722f' },
       special: { kind: 'convert', rig: 'special_overname' },
+      perks: { light: { hold: { ...HOLD } } },
     }, TEMPER),
     // In the cloud: bots, tokens, a meeting that never ends, and a fee who collects on everything.
     makeEra('za', 'zuidas', {
       key: '2050',
       year: 2050,
       light: 'stagebot',
+      lightLeaves: 'burnout',
       ranged: 'cryptobro',
       rangedShot: { rig: 'shot_token', arc: 60, spin: 2, splash: '#ffd21f' },
       heavy: 'vergaderpod',

@@ -34,7 +34,8 @@ describe('De Succesfee', () => {
     const special = eraOf('zuidas', ERA.y2050).special;
     expect(special.kind).toBe('divert');
     expect(TICKS % INCOME_EVERY).toBe(0);
-    expect(PAYMENTS).toBeGreaterThanOrEqual(5);
+    // It was five seconds, and with those the giant hand paid for the next one: three since 28 December 2026.
+    expect(PAYMENTS).toBe(3);
   });
 
   it('says in its description how long it lasts', () => {

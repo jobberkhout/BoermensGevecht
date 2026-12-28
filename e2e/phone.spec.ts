@@ -36,6 +36,20 @@ test.describe('on a phone', () => {
   test.skip(({ browserName }) => browserName !== 'chromium', 'only Chromium plays a phone');
   test.use({ ...pixel, viewport: { width: 915, height: 412 } });
 
+  test('a tap on a picture says what it is and does, in every era', async ({ page }) => {
+    await page.goto('/?test=1');
+    await page.waitForSelector('body[data-ready="1"]');
+    const left = page.locator('.side:not(.right)');
+    await expect(left.locator('.about')).toContainText('Kraker Sjors');
+    await left.locator('.pic').nth(5).tap();
+    await expect(left.locator('.about')).toContainText('Love-in');
+    // The last era: the same place in the row is its own special now.
+    await left.locator('.era').nth(2).tap();
+    await expect(left.locator('.about b')).not.toHaveText('Love-in');
+    await left.locator('.pic').nth(3).tap();
+    await expect(left.locator('.about')).toContainText('super');
+  });
+
   test('alone against the computer, with big buttons and fingers', async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', (err) => errors.push(err.message));

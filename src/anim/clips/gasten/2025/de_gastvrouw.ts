@@ -49,6 +49,20 @@ const deGastvrouw: ClipSet = {
     },
   },
 
+  // Off comes the slipper and away it goes, over everyone's head. She always has another one.
+  toss: {
+    loop: false,
+    seconds: 0.55,
+    tracks: {
+      torso: { rot: [[0, 0], [0.2, -8, 'out'], [0.38, 10, 'in'], [1, 0, 'inOut']] },
+      arm_front: { rot: [[0, 0], [0.2, -70, 'out'], [0.38, 60, 'in'], [0.6, 40, 'out'], [1, 0, 'inOut']] },
+      slipper: {
+        sx: [[0, 1], [0.36, 0, 'hold'], [0.8, 0, 'hold'], [1, 1, 'backOut']],
+        sy: [[0, 1], [0.36, 0, 'hold'], [0.8, 0, 'hold'], [1, 1, 'backOut']],
+      },
+    },
+  },
+
   hit: flinch({
     // Whatever hits her, the stack stays level.
     arm_back: { rot: STILL },

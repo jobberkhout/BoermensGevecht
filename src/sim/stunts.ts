@@ -221,7 +221,7 @@ export function regrow(s: SimState, side: Side, events: SimEvent[]): void {
  */
 export function feed(s: SimState, dmg: readonly Damage[], events: SimEvent[]): void {
   const eaten = new Map<number, number>();
-  for (const d of dmg) if (d.from !== undefined && d.unit >= 0 && d.amount > 0) eaten.set(d.from, (eaten.get(d.from) ?? 0) + d.amount);
+  for (const d of dmg) if (d.from !== undefined && d.unit >= 0 && d.amount > 0 && !d.dodged) eaten.set(d.from, (eaten.get(d.from) ?? 0) + d.amount);
   for (const side of SIDES) {
     for (const u of s.sides[side].units) {
       const meal = eaten.get(u.id);

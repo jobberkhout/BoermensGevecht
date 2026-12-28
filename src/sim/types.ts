@@ -82,6 +82,28 @@ export interface Unit {
   partyAt?: number;
   /** Tick from which De Reuzenprins may take an enemy turret again (UnitDef.keys). */
   keyAt?: number;
+
+  /** Its target was gone before the blow fell: it keeps the swing, wound up, for the next one. */
+  cocked?: true;
+  /** It left the spot before the pause after its last blow was over, and may not start another before this tick. */
+  restUntil?: number;
+
+  // The tricks of the light units, sim/lights.ts.
+  /** It has used a trick it has only once: a turret squatted, an enemy held up, a life spent. */
+  tricked?: true;
+  /** Tick from which its trick may be used again: mud, a shoulder. */
+  trickAt?: number;
+  /** Promotions so far (UnitDef.promote). */
+  rank?: number;
+  /** Mud in its eyes until this tick: whatever it throws misses. */
+  mudUntil?: number;
+  /** Ashamed of its haircut until this tick: it does `shyPercent` of its damage. */
+  shyUntil?: number;
+  shyPercent?: number;
+  /** It cannot be held up or shouldered before this tick. */
+  steadyUntil?: number;
+  /** Nothing hurts it until this tick (UnitDef.timeslot). Set at its first blow. */
+  slotUntil?: number;
 }
 
 /**
@@ -146,6 +168,8 @@ export interface Turret {
    */
   heldBy?: number;
   heldUntil?: number;
+  /** Squatted by Kraker Sjors: it does not fire until this tick. */
+  quietUntil?: number;
 }
 
 export interface SideState {
@@ -199,6 +223,12 @@ export interface SideState {
   /** Until this tick this side's units take `shelterPercent` of every blow, throw and shot: De kering sluit. */
   shelterUntil: number;
   shelterPercent: number;
+  /**
+   * State of this side's own stream of chance, which decides the blows its
+   * light units dodge. Both sides start with the same one, so identical play
+   * has identical luck.
+   */
+  luck: number;
 }
 
 export interface Shot {
@@ -298,6 +328,8 @@ export interface SimState {
   barrages: Barrage[];
   /** Containers on the lane. */
   blocks: Block[];
+  /** What units that were beaten last tick leave behind for this one: a burnt-out Stagebot's bang, a suitcase nobody dares go near. */
+  echoes: Damage[];
 }
 
 /** `unit` value that means "the base". */
@@ -323,7 +355,11 @@ export interface Damage {
   shove?: number;
   /** The unit is glued with sugar for this many ticks. */
   sticky?: number;
-  /** Id of the unit whose blow this is, when that unit feeds on what it hits (UnitDef.feeds). */
+  /** A blow up close, which a light unit may dodge (sim/lights.ts). */
+  melee?: true;
+  /** It was dodged: nothing of it lands. */
+  dodged?: true;
+  /** Id of the unit whose blow this is, when that unit gains something by it (UnitDef.feeds, promote, hold, shoulder). */
   from?: number;
   /** Pulled into the polonaise: it dances back home for this many ticks. */
   conga?: number;
@@ -333,6 +369,16 @@ export interface Damage {
   slip?: number;
   /** The shove is a lift: the crane picks the unit up and drops it further back (UnitDef.lift). Looks only. */
   lift?: true;
+  /** Held up by a light unit: it stands still for this many ticks (UnitDef.hold). */
+  hold?: number;
+  /** After this shove it stands firm for so many ticks (UnitDef.shoulder). */
+  steady?: number;
+  /** It gets a haircut and does less damage for a while (UnitDef.haircut). */
+  haircut?: { dmgPercent: number; ticks: number };
+  /** Mud in its eyes: whatever it throws misses for this many ticks (UnitDef.mud). */
+  mud?: number;
+  /** It does not dare go near an unattended suitcase, and stands still for this many ticks (UnitDef.farewell). */
+  freeze?: number;
 }
 
 /** What happened during one tick, for effects and sound. `pos` is in the frame of `side`. */
@@ -439,4 +485,24 @@ export type SimEvent =
   /** Unit `id` of `owner` brought in `amount` havengeld, paid to `side` (the other one while its earnings are diverted). */
   | { t: 'earned'; side: Side; owner: Side; id: number; amount: number }
   /** Unit `id` of `side` was lifted by the enemy's crane and dropped from `from` to `to`. */
-  | { t: 'lifted'; side: Side; id: number; from: number; to: number };
+  | { t: 'lifted'; side: Side; id: number; from: number; to: number }
+  /** Light unit `id` of `side` dodged a blow. */
+  | { t: 'dodged'; side: Side; id: number; pos: number }
+  /** Unit `id` of `side` was held up for `ticks` by an enemy unit of definition `by`. */
+  | { t: 'held'; side: Side; id: number; ticks: number; by: string }
+  /** Unit `id` of `side` got a haircut and is ashamed for `ticks`. */
+  | { t: 'shaved'; side: Side; id: number; ticks: number }
+  /** Unit `id` of `side` threw mud in the eyes of the enemy throwers `ids`. */
+  | { t: 'mudslung'; side: Side; id: number; ids: number[]; ticks: number }
+  /** Unit `id` of `side` has its time slot: nothing hurts it for `ticks`. */
+  | { t: 'booked'; side: Side; id: number; ticks: number }
+  /** The turret of `side` in `slot` was squatted by enemy unit `by` and is silent for `ticks`. */
+  | { t: 'squatted'; side: Side; slot: number; by: number; ticks: number }
+  /** Unit `id` of `side` was beaten and got up again. */
+  | { t: 'respawned'; side: Side; id: number }
+  /** Unit `id` of `side` was promoted, for the `rank`th time. */
+  | { t: 'promoted'; side: Side; id: number; rank: number }
+  /** Unit `id` of `side` was beaten, and its next shift is on its way. */
+  | { t: 'relieved'; side: Side; id: number }
+  /** Unit `id` of `side`, beaten at `pos`, leaves something behind that gets the enemy units `ids` near it. */
+  | { t: 'farewell'; side: Side; id: number; def: string; pos: number; ids: number[] };

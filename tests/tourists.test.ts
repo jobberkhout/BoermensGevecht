@@ -293,8 +293,8 @@ describe('the beer bikes toss beers', () => {
       expect(bike.toss!.shot.speed, id).toBe(ranged.shotSpeed);
       expect(bike.shot, `${id} hits as a heavy; the throw comes on top`).toBeUndefined();
     }
-    // Nobody else has anyone aboard who throws.
-    const others = Object.values(FACTIONS).flatMap((f) => f.eras.flatMap((e) => e.units)).filter((u) => u.toss);
+    // Nobody else has anyone aboard who throws. De Gastvrouw's slipper is a trick of hers (tests/lights.test.ts).
+    const others = Object.values(FACTIONS).flatMap((f) => f.eras.flatMap((e) => e.units)).filter((u) => u.toss && !u.toss.atThrowers);
     expect(others.map((u) => u.id).sort()).toEqual([BIERFIETS, ZWEEF].sort());
   });
 

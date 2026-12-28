@@ -52,7 +52,7 @@ blueprint: who they are, every unit and special per era, and the list of drawing
 |---|---|---|---|---|---|---|---|---|
 | Jaren '70 | Kraker Sjors, Bloemenkind Fleur, Flowerpowerbusje, and the schild: Matras-Marleen. Turret: De Kraakradio. Special: Love-in (heals your units) | Klein Mepperink, Smijtink (bouncing beets, see below), Groot Ploegink, and the schild: Deurink. Turret: Carbidbus. Special: Høken! (your units hit harder and move faster) | De jongste bediende, De hoekman, De directiewagen, and the schild: De brandkast. Turret: De Sociëteit. Special: De gong (your units hit harder and move faster) | De Nachtploeg, De Tolk, De Imperiaal, and the schild: De Koffer. Turret: Het Pension. Special: Eerst thee (heals your units) | Rugzak-Robin, Flitsblokje-Fien, De Touringcar, and the schild: Plattegrond-Paula. Turret: De Kaartenmolen. Special: De Dia-avond (enemy units stand still) | De Fierljepper (vaults over the fighters to a thrower, see below), De Opslagger, De Kopgroep, and the schild: Baanveger Bauke. Turret: De Leugenbank. Special: De winter van '63 (enemy units freeze and stand still) | De Hosser, De Sousafonist, De Praalwagen, and the schild: De Grote Trom (booms, see below). Turret: De Pronkzitting. Special: De Polonaise (enemy units dance home, see below) | Bootwerker Aad, Sjaak de Sjouwer, De Straddle Carrier, and the schild: Lasser Leen (sparks, see below). Turret: De Schaft. Special: Mouwen opstropen! (for eight seconds everything you train is ready at once) |
 | Jaren '20 | Padel-Pepijn (returns throws, see below), Barista Bo, Bakfiets-Babette, and the schild: Sup-Sanne. Turret: Podcaststudio. Special: Wegblokkade (enemy units stand still) | Quadink, Dronink, Giertink, and the schild: Balink. Turret: De Heitinks. Special: Trekkerkolonne (sweeps the lane) | Bodywarmer-Bas, Mr. Declarabel, De Leasebak, and the schild: De Disclaimer. Turret: De Vrijmibo. Special: Vijandige overname (buys the toughest enemy unit) | De Gastvrouw, De Dönerbaas, De Fatbike (rides through the ranks, see below), and the schild: De Trouwfilmer. Turret: De Kapperszaak. Special: De Toeterstoet (sweeps the lane) | Rolkoffer-Rita, Influencer-Ivy (poses the enemy, see below), De Bierfiets (tosses beers, see below), and the schild: Paraplu-Pam (scatters, see below). Turret: De Hype-rij. Special: Cruiseschip legt aan (eight day trippers for twenty seconds) | De Kluner (cannot brake, see below), Bakker Tjitske (sticky bread, see below), It Skûtsje, and the schild: Beppe's Koek-en-zopie (feeds her neighbours, see below). Turret: De Brugwachter. Special: De Bezemwagen (your last four beaten units come back) | Het Bananenpak (leaves his peel, see below), De Confettischutter, De Zuipwagen (drops the beat, see below), and the schild: De Verkeersregelaar. Turret: Het VIP-deck. Special: Elf Kanonschoten (enemy throws miss, see below) | Gabber Gerrie (hits faster and faster, see below), De Kapsalonkoerier (garlic sauce, see below), De AGV (earns havengeld, see below), and the schild: Bouwvakker Ben. Turret: De Kubuswoning. Special: De container (lands on the enemy's front and blocks the lane for five seconds) |
-| The future | VR-Vik, Boba-Bibi, Kweekvleesblob, and the super unit: the Havermelkreus. Turret: Livestream. Special: Het Algoritme (cancels the two toughest enemies outright) | Exo-Mepperink, Verschrikkerink, De Vreter, and the super unit: Kolossink. Turret: Melkrobot. Special: Dronezwerm (ten strikes on the foremost enemy) | De Stagebot, De Cryptobro, De Vergaderpod, and the super unit: De Gouden Handdruk. Turret: De Kwartaalcijfers. Special: De Succesfee (for five seconds everything the enemy earns is paid to you) | De Kapbot, De Prijzenvader, De Zweefimperiaal, and the super unit: Mo-Tron. Turret: Het Theeterras. Special: De Familie-app (four hologram cousins join the fight, swatting and sending voice messages) | De Robokoffer, Eénster-Eli, De Zweefbierfiets (tosses beers, see below), and the super unit: MS Kolossaal. Turret: De Sleutelkluizentoren. Special: Huurverhoging voor de locals (for twenty seconds everything the enemy buys costs double) | De Zweefschaatser, It Kokoskanon, It Tikiskûtsje, and the super unit: De Grutte. Turret: De IJscommissie. Special: Tropenrooster (for fifteen seconds the enemy's turrets do not fire) | De Tijdslot-hosser, De Robo-tonprater, De Zelfrijdende Praalwagen, and the super unit: De Reuzenprins (takes over a turret, see below). Turret: De Laatste Raad van Elf. Special: De Kater (enemy units crawl) | De Poetsrobot (specials do nothing to it, see below), Stapelaar Sjaan, De Drijvende Wijk, and the super unit: De Kraan (lifts the front enemy, see below). Turret: De Laatste Ploeg. Special: De kering sluit (for eight seconds your units take half of every hit) |
+| The future | VR-Vik, Boba-Bibi, Kweekvleesblob, and the super unit: the Havermelkreus. Turret: Livestream. Special: Het Algoritme (cancels the two toughest enemies outright) | Exo-Mepperink, Verschrikkerink, De Vreter, and the super unit: Kolossink. Turret: Melkrobot. Special: Dronezwerm (ten strikes on the foremost enemy) | De Stagebot, De Cryptobro, De Vergaderpod, and the super unit: De Gouden Handdruk. Turret: De Kwartaalcijfers. Special: De Succesfee (for three seconds everything the enemy earns is paid to you) | De Kapbot, De Prijzenvader, De Zweefimperiaal, and the super unit: Mo-Tron. Turret: Het Theeterras. Special: De Familie-app (four hologram cousins join the fight, swatting and sending voice messages) | De Robokoffer, Eénster-Eli, De Zweefbierfiets (tosses beers, see below), and the super unit: MS Kolossaal. Turret: De Sleutelkluizentoren. Special: Huurverhoging voor de locals (for twenty seconds everything the enemy buys costs double) | De Palmljepper, It Kokoskanon, It Tikiskûtsje, and the super unit: De Grutte. Turret: De IJscommissie. Special: Tropenrooster (for fifteen seconds the enemy's turrets do not fire) | De Tijdslot-hosser, De Robo-tonprater, De Zelfrijdende Praalwagen, and the super unit: De Reuzenprins (takes over a turret, see below). Turret: De Laatste Raad van Elf. Special: De Kater (enemy units crawl) | De Poetsrobot (specials do nothing to it, see below), Stapelaar Sjaan, De Drijvende Wijk, and the super unit: De Kraan (lifts the front enemy, see below). Turret: De Laatste Ploeg. Special: De kering sluit (for eight seconds your units take half of every hit) |
 
 All factions start from the same numbers for the same role in the same era. On top of those each has its
 own temperament, a small twist that is the same in every era and is shown next to its name on the title
@@ -100,6 +100,7 @@ Keys are read by position on the keyboard, so the layout does not matter.
 | Subsidie aanvragen | D | L |
 | Moderniseren | F | ; |
 | On the title screen: previous / next faction | A / D | J / L |
+| On the title screen: leaf through the eras | F | ; |
 | On the title screen: Speler or Computer | S | K |
 | Pause | Space | Space |
 | Sound: everything, effects only, off | M | M |
@@ -121,6 +122,26 @@ and the buttons get bigger.
   it.
 - Light units are fast and cheap. Ranged units throw from a distance. Heavies are slow, tough, and hit
   everything within reach at once.
+- **Nobody wastes a blow.** When whoever a unit was swinging at falls first, the swing goes to the next enemy
+  within reach, and if there is none the unit walks on with its weapon raised and lands the blow on the next
+  one it meets. Two units of one side do not both strike someone the first blow already beats. At the enemy's
+  gate a blow up close lands on the base as well as on whoever stands in the gate, so sending out one weak
+  unit now and then no longer holds up a siege.
+- **Light units dodge** one in four blows up close. Throws, turrets and specials always hit, and so does
+  anything that lands on a unit standing stunned.
+- **Every light unit has a trick.** Their hit points and damage are what they were: a crowd of light units
+  still loses to heavies with throwers behind them, and the trick is for the right moment.
+
+  | Faction | Jaren '70 | Jaren '20 | The future |
+  |---|---|---|---|
+  | Havermelkelite | Kraker Sjors squats the best turret that can reach him: silent for eight seconds, once per Sjors | Padel-Pepijn returns throws | VR-Vik has a second life |
+  | Achterhoek | Klein Mepperink hits heavies and super units for 175% | Quadink slings mud every four seconds: enemy throwers near him miss for two | Exo-Mepperink, as Klein Mepperink |
+  | De Zuidas | De jongste bediende is promoted for every unit she beats: healed, and 40% more damage, up to five times | Bodywarmer-Bas wants to spar: the first one he hits stands still for two seconds, a heavy or super unit for one | De Stagebot's burn-out hits every enemy near it when it falls, for four of its blows |
+  | De Gasten | De Nachtploeg is relieved when beaten: one colleague comes out of the gate | De Gastvrouw throws her slipper over everyone at the nearest thrower | De Kapbot's haircut: whoever it hits does half damage for three seconds |
+  | De Toeristen | Rugzak-Robin asks the way, and holds someone up as Bas does | Rolkoffer-Rita leaves her case when she falls: enemies near it stand still for a second and a half | De Robokoffer cannot brake: a crash that shoves |
+  | De Elf Steden | De Fierljepper leaps over the front to a thrower | De Kluner cannot brake | De Palmljepper leaps as his grandfather did |
+  | Carnaval | De Hosser hits 25% harder for every other one near him, up to four | Het Bananenpak leaves a peel | De Tijdslot-hosser cannot be hurt for two and a half seconds from his first blow |
+  | Rotterdam | Bootwerker Aad puts his shoulder to it every two and a half seconds: double damage and a shove | Gabber Gerrie hits faster and faster | De Poetsrobot mops: the first one it hits slips, as with Bas, and specials do nothing to it |
 - **Turrets.** Each base has two slots, and one button does it all: it fills an empty slot, then upgrades
   the turret with the lowest level. There are three levels, and each makes it hit harder (100%, 150%, 200%)
   and reach 60 pixels further. Reach is one ladder through the eras: 300, 360 and 420 pixels of the 1280
@@ -140,18 +161,20 @@ and the buttons get bigger.
   itself and faster with every unit beaten or lost, and it fills the button. Once the button is full the
   step itself costs subsidie: 500 for the Jaren '20 and 1000 for the future, about two heavy units of the
   era you are in. So it is a choice: save up and modernize, or spend on the army you have. The next era
-  brings new units, a new special and a much stronger base. A unit of the next era costs twice as much and
+  brings new units, a new special and a much stronger base. The base is as battered as it was: at half its hit
+  points before, it has half of the new ones. A unit of the next era costs twice as much and
   is well over twice as strong.
 - After modernizing, the old turrets keep firing but are a step behind. The turret button now replaces
   them one at a time with the new era's turret, back at level 1, and trades the old one in: half of what
   went into it comes off the price. A fully upgraded turret of the Jaren '70 makes the first one of the
   Jaren '20 half price.
-- Specials recharge in 50 seconds, and every era has its own.
+- Specials recharge in 50 seconds, and every era has its own. Whoever uses one gets its name and what it does
+  on their half of the screen for five seconds.
 - **Vijandige overname**, the Zuidas special of the Jaren '20, buys the toughest enemy unit on the lane. It
   turns round where it stands and fights for the buyer with the hit points it has left, wearing a keycord.
   A super unit cannot be bought.
 - **De Succesfee**, the Zuidas special of the future, is a fee in krijtstreep on a cloud (a "fee" is a
-  fairy in Dutch, and a succesfee is what a consultant charges when things go well). For five seconds
+  fairy in Dutch, and a succesfee is what a consultant charges when things go well). For three seconds
   everything the enemy earns is paid to De Zuidas instead: the income that comes in every second, and what
   they get for the units they beat. So it pays most in the middle of a fight, and best of all just before
   an expensive unit of your own goes down: its bounty comes back to you. What the enemy already has stays

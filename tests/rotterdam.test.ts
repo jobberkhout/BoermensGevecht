@@ -216,9 +216,9 @@ describe('De container', () => {
 describe('De kering sluit', () => {
   it("halves every hit on the side's own units while it lasts, and not on its base", () => {
     const s = setup('rotterdam', 'achterhoek', 2);
-    const mine = place(s, 0, 'rt.2050.heavy', px(500), 1_000_000);
+    const mine = place(s, 0, 'rt.2050.ranged', px(500), 1_000_000);
     mine.act = 'idle';
-    const hitter = place(s, 1, 'ah.2050.light', facing(px(500), px(10)));
+    const hitter = place(s, 1, 'ah.2050.light', facing(px(500), px(10)), 1_000_000);
     rich(s, 0);
     act(s, 0, SPECIAL_CMD);
     const events = run(s, 60);

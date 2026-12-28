@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { FACTION_IDS } from '../src/defs/index.ts';
 
 interface Summary {
   phase: string;
@@ -214,23 +215,23 @@ test('subsidie, turret levels and modernizing work from the keyboard', async ({ 
   expect(errors).toEqual([]);
 });
 
-test('every faction plays through all three eras, with every unit and every special', async ({ page }) => {
-  // A new faction is covered here without touching this file: the list comes from the game.
-  test.setTimeout(240_000);
-  const errors: string[] = [];
-  page.on('pageerror', (err) => errors.push(err.message));
-  page.on('console', (msg) => {
-    if (msg.type() === 'error') errors.push(msg.text());
-  });
+// Each faction once on the left and once on the right: against the next one in the list. One test each, so they
+// run side by side. A new faction is covered without touching this file: the list comes from the game's own.
+for (const [i, first] of FACTION_IDS.entries()) {
+  test(`${first} plays through all three eras, with every unit and every special`, async ({ page }) => {
+    test.setTimeout(240_000);
+    const errors: string[] = [];
+    page.on('pageerror', (err) => errors.push(err.message));
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') errors.push(msg.text());
+    });
 
-  await page.goto('/?test=1');
-  await page.waitForSelector('body[data-ready="1"]');
-  const factions = await page.evaluate(() => (window as unknown as { __game: Hooks }).__game.factions());
-  expect(factions.length).toBeGreaterThanOrEqual(2);
+    await page.goto('/?test=1');
+    await page.waitForSelector('body[data-ready="1"]');
+    const factions = await page.evaluate(() => (window as unknown as { __game: Hooks }).__game.factions());
+    expect(factions).toEqual([...FACTION_IDS]);
 
-  // Each faction once on the left and once on the right: against the next one in the list.
-  for (let i = 0; i < factions.length; i++) {
-    const pair = [factions[i]!, factions[(i + 1) % factions.length]!];
+    const pair = [first, FACTION_IDS[(i + 1) % FACTION_IDS.length]!];
     await page.evaluate(async ([left, right]) => {
       const g = (window as unknown as { __game: Hooks }).__game;
       g.quit();
@@ -271,9 +272,9 @@ test('every faction plays through all three eras, with every unit and every spec
     // The special buttons are recharging, which shows they were really used.
     await expect(page.locator('.panel.left .btn.special')).toHaveClass(/off/);
     await expect(page.locator('.panel.right .btn.special')).toHaveClass(/off/);
-  }
-  expect(errors).toEqual([]);
-});
+    expect(errors).toEqual([]);
+  });
+}
 
 test('each player picks a faction on the title card, and any pair can play', async ({ page }) => {
   const errors: string[] = [];
@@ -398,7 +399,7 @@ test('De Zuidas plays, and its takeover makes an enemy unit change sides', async
   expect(errors).toEqual([]);
 });
 
-test('De Succesfee pays De Zuidas what the enemy earns for five seconds, and both purses say so', async ({ page }) => {
+test('De Succesfee pays De Zuidas what the enemy earns for three seconds, and both purses say so', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (err) => errors.push(err.message));
   page.on('console', (msg) => {
@@ -438,11 +439,73 @@ test('De Succesfee pays De Zuidas what the enemy earns for five seconds, and bot
   await expect(page.locator('.panel.right .purse')).toHaveClass(/draining/);
   await expect(page.locator('.panel.right .purse small')).toContainText('+24/s');
 
-  // Five paydays in all go to De Zuidas; the sixth is the left player's own again.
+  // Three paydays in all go to De Zuidas; the three after that are the left player's own again.
   const after = await advance(page, 150);
-  expect(after.gold).toEqual([1012, 1132]);
+  expect(after.gold).toEqual([1036, 1108]);
   await expect(page.locator('.panel.left .purse')).not.toHaveClass(/drained/);
   await expect(page.locator('.panel.left .purse small')).toContainText('+12/s');
   await expect(page.locator('.panel.right .purse')).not.toHaveClass(/draining/);
   expect(errors).toEqual([]);
+});
+
+test('the title card leafs through the eras, and says what every unit and special does', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (err) => errors.push(err.message));
+  await page.goto('/?test=1');
+  await page.waitForSelector('body[data-ready="1"]');
+  const left = page.locator('.screen:not([hidden]) .side').first();
+  const right = page.locator('.screen:not([hidden]) .side').last();
+  await expect(left.locator('.keys b').first()).toHaveText('Kraker Sjors');
+
+  // A click on a tab shows that era, on that side only.
+  await left.locator('.era').nth(1).click();
+  await expect(left.locator('.keys b').first()).toHaveText('Padel-Pepijn');
+  await expect(right.locator('.keys b').first()).toHaveText('Klein Mepperink');
+  // So does the key that modernizes in a match, round and round.
+  await page.keyboard.press('KeyF');
+  await expect(left.locator('.keys b').first()).toHaveText('VR-Vik');
+  await page.keyboard.press('Semicolon');
+  await expect(right.locator('.keys b').first()).toHaveText('Quadink');
+  await page.keyboard.press('KeyF');
+  await expect(left.locator('.keys b').first()).toHaveText('Kraker Sjors');
+
+  // Whatever is picked and whichever era is shown, every line explains itself and the card fits the screen.
+  const report = await page.evaluate(async () => {
+    const g = (window as unknown as { __game: Hooks }).__game;
+    const mute: string[] = [];
+    let spare = Infinity;
+    for (const id of g.factions()) {
+      await g.pick(0, id);
+      await g.pick(1, id);
+      for (let era = 0; era < 3; era++) {
+        for (const side of document.querySelectorAll('.side')) side.querySelectorAll<HTMLElement>('.era')[era]!.click();
+        for (const row of document.querySelectorAll('.side .keys > div')) if ((row.querySelector('span')?.textContent ?? '').length < 10) mute.push(`${id} ${era}: ${row.textContent}`);
+        const screen = document.querySelector('.screen:not([hidden])')!;
+        spare = Math.min(spare, screen.getBoundingClientRect().height - screen.querySelector('.card')!.getBoundingClientRect().height);
+      }
+    }
+    return { mute, spare };
+  });
+  expect(report.mute).toEqual([]);
+  expect(report.spare).toBeGreaterThanOrEqual(0);
+  expect(errors).toEqual([]);
+});
+
+test('a special says what it does while it does it', async ({ page }) => {
+  await page.goto('/?test=1');
+  await page.waitForSelector('body[data-ready="1"]');
+  await page.evaluate(() => {
+    const g = (window as unknown as { __game: Hooks }).__game;
+    g.start();
+    g.charge(1);
+    g.press(1, 'special');
+    g.advance(2);
+  });
+  const note = page.locator('.note.right');
+  await expect(note).toHaveClass(/show/);
+  await expect(note).toContainText('Høken!');
+  await expect(note).toContainText('zeven tellen lang');
+  await expect(page.locator('.note.left')).not.toHaveClass(/show/);
+  await advance(page, 160);
+  await expect(note).not.toHaveClass(/show/);
 });

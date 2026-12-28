@@ -108,9 +108,39 @@ export const NL = {
     dropped: 'Drop!',
     /** and De Reuzenprins taking a turret over. */
     keyed: 'De sleutel van de stad!',
+    /** The light units' tricks (sim/lights.ts). A blow that missed one, now and then, */
+    dodged: ['Mis!', 'Gemist!', 'Hup, weg!'],
+    /** what is said to whoever is held up, by the unit that does it, */
+    held: {
+      'za.2025.light': ['Even sparren?', 'Heb je heel even?', 'Korte call?'],
+      'tr.1975.light': ['Where is the station?', 'Which way to the Dam?', 'You speak English?'],
+      'rt.2050.light': ['Pas op, nat!', 'Net gedweild!'],
+    } as Record<string, readonly string[]>,
+    heldAny: ['Eh…'],
+    /** whoever De Kapbot had in its chair, */
+    shaved: ['Nieuwe coupe!', 'Te kort!', 'Alleen de puntjes, zei ik!'],
+    /** Quadink's wheels, */
+    mud: 'Modder!',
+    /** De Tijdslot-hosser's quarter of an hour, */
+    booked: 'Tijdslot!',
+    /** a turret that Kraker Sjors squatted, */
+    squatted: 'Gekraakt!',
+    /** VR-Vik getting up again, */
+    respawned: 'Extra leven!',
+    /** De jongste bediende's career, a word per promotion, */
+    promoted: ['Kassier!', 'Teamleider!', 'Manager!', 'Directrice!', 'Commissaris!'],
+    /** the colleague of a beaten Nachtploeg, */
+    relieved: 'Volgende ploeg!',
+    /** a Stagebot that gave everything, */
+    burnout: 'Burn-out!',
+    /** and the suitcase Rolkoffer-Rita left behind. */
+    luggage: 'Onbeheerde koffer!',
     /** What a super unit says when an enemy special passes it by, per faction. */
     unmoved: perFaction((text) => text.unmoved),
   },
+
+  /** On the bed sheet that hangs over a squatted turret. */
+  sheet: 'GEKRAAKT',
 
   /** What the sound button says in each of its three positions. */
   sound: {
@@ -148,14 +178,19 @@ export const NL = {
     /** Under the two halves of the title card. */
     alone: 'Alleen? Laat de computer een kant spelen: S of K, of klik op Speler.',
     pause: 'Spatie = pauze, M = muziek of geluid uit',
-    goal: 'Sloop de basis van de ander. Torens schieten op wie vooraan loopt, behalve als er een schild meeloopt: dat vangt alles op. Na tien minuten is het overtijd: eenheden slaan harder, torens raken op.',
+    goal: 'Sloop de basis van de ander. Na tien minuten is het overtijd: eenheden slaan harder, torens raken op.',
     /** The two rows on the title card that are the same for every era. */
     subsidy: { name: 'Subsidie aanvragen', blurb: 'Kost nu geld, levert daarna elke tel meer op.' },
     eraUp: {
       name: 'Moderniseren',
       blurb: 'Vooruitgang verdien je met vechten. Is de balk vol, dan koop je het volgende tijdperk.',
     },
-    eras: "Drie tijdperken: Jaren '70, Jaren '20 en de toekomst.",
+    /** On the tabs with which a player leafs through the eras, for whoever hovers them. */
+    leaf: 'Bekijk dit tijdperk',
+    /** What each kind of unit is, on the tag next to its name. */
+    role: { light: 'licht', ranged: 'werper', heavy: 'zwaar', shield: 'schild', super: 'super', turret: 'toren', special: 'speciaal' },
+    /** The same in a line, under the two halves. */
+    roles: 'Licht ontwijkt één op de vier klappen, maar geen worpen. Zwaar raakt alles voor zich tegelijk. Een schild trekt het vuur van de torens.',
   },
 
   /** On a phone or tablet there are no keys to name: the same buttons, in words for a finger. */

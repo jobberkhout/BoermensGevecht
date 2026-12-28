@@ -62,12 +62,18 @@ interface SideParts {
   shown: string;
 }
 
+/** How long a special is explained after it was used: long enough to read two lines in the middle of a fight. */
+const NOTE_TICKS = 5 * TPS;
+
 export class Hud {
   private sides: [SideParts, SideParts];
   /** Which sides the computer plays, for their names. */
   private computer: [boolean, boolean] = [false, false];
   private clock: HTMLElement;
   private banner: HTMLElement;
+  /** What a special that was just used does, for whoever wonders what hit them: one line per side. */
+  private notes: [HTMLElement, HTMLElement];
+  private noteUntil: [number, number] = [0, 0];
   /** Last text written per element, so unchanged values never touch the page. */
   private written = new WeakMap<HTMLElement, string>();
 
@@ -110,7 +116,8 @@ export class Hud {
     const left = this.buildSide(0);
     const right = this.buildSide(1);
     top.append(left.team, middle, right.team);
-    root.append(top, this.banner, left.panel, right.panel);
+    this.notes = [el('div', 'note left'), el('div', 'note right')];
+    root.append(top, this.banner, ...this.notes, left.panel, right.panel);
     this.sides = [left.parts, right.parts];
   }
 
@@ -233,6 +240,7 @@ export class Hud {
     this.write(this.clock, `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`);
 
     for (const side of SIDES) {
+      if (s.tick >= this.noteUntil[side] || s.tick === 0) this.notes[side].classList.remove('show');
       const parts = this.sides[side];
       const state = s.sides[side];
       const era = eraOf(state.faction, state.era);
@@ -330,6 +338,16 @@ export class Hud {
         eraUp.root.classList.toggle('ready', done >= 1 && state.gold >= price);
       }
     }
+  }
+
+  /** Side `side` used special `id` at tick `tick`: its name and what it does, for a few seconds, on that side's half. */
+  explain(side: Side, id: string, tick: number): void {
+    const note = this.notes[side];
+    note.replaceChildren(el('b', '', nameOf(id)), document.createTextNode(' '), el('span', '', NL.blurbs[id] ?? ''));
+    note.classList.remove('show');
+    void note.offsetWidth; // restart the animation
+    note.classList.add('show');
+    this.noteUntil[side] = tick + NOTE_TICKS;
   }
 
   /** Shows the overtime banner with this text, or takes it away with null. It jumps whenever the text changes. */
